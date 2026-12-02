@@ -10,11 +10,19 @@ language
 description
 	original_author = <
 		["date"] = <"2026-11-29">
+		["name"] = <"Shinji Kobayashi">
+		["organisation"] = <"NPO openEHR Japan">
+		["email"] = <"skoba@moss.gr.jp">
 	>
 	lifecycle_state = <"unmanaged">
 	details = <
 		["en"] = <
 			language = <[ISO_639-1::en]>
+			purpose = <"To record how a problem or diagnosis turned out, and how and when the care provided for it by a healthcare provider came to an end.">
+			keywords = <"outcome","goal","prognosis, resolution, cured, improved, remission, died, discontinued, transfer, discharge, disposition">
+			copyright = <"Shinji Kobayashi">
+			use = <"Use to record the outcome of a problem or diagnosis as additional detail within the 'Specific details' SLOT of the EVALUATION.problem_diagnosis archetype. Use to record the course of the condition (for example cured, improved, or died), the administrative closure of care (for example discontinued or completed), and the destination of the individual when care is handed over (for example transfer to another provider or discharge home). The value set is deliberately broad; constrain it in templates to the values required by each use case, such as the outcome categories used in health insurance claims.">
+			misuse = <"Not to be used to record the current clinical status of a problem or diagnosis, such as active or inactive – use CLUSTER.problem_qualifier for this purpose. Not to be used to record goals or targets and whether they were achieved – use EVALUATION.goal for this purpose. Not to be used to record the overall outcome of an episode of care or an admission that is not tied to a single problem or diagnosis.">
 		>
 	>
 	other_details = <
@@ -23,7 +31,7 @@ description
 		["original_namespace"] = <"org.openehr">
 		["original_publisher"] = <"openEHR Foundation">
 		["custodian_namespace"] = <"org.openehr">
-		["MD5-CAM-1.0.1"] = <"0661aad6caa76907012d52713fc195c4">
+		["MD5-CAM-1.0.1"] = <"d54b669e040d51814e406d8537522a60">
 		["build_uid"] = <"3546b641-4cf2-307c-8f3c-1c729100a554">
 	>
 
@@ -36,6 +44,16 @@ definition
 					DV_CODED_TEXT matches {*}
 				}
 			}
+			ELEMENT[at0002] occurrences matches {0..1} matches {    -- Date of outcome
+				value matches {
+					DV_DATE_TIME matches {*}
+				}
+			}
+			ELEMENT[at0003] occurrences matches {0..1} matches {    -- Description
+				value matches {
+					DV_TEXT matches {*}
+				}
+			}
 		}
 	}
 
@@ -45,11 +63,19 @@ ontology
 			items = <
 				["at0000"] = <
 					text = <"Outcome of problem/diagnosis">
-					description = <"problem_diagnosis_outcome">
+					description = <"The outcome of a problem or diagnosis, and of the care provided for it.">
 				>
 				["at0001"] = <
 					text = <"Outcome">
 					description = <"">
+				>
+				["at0002"] = <
+					text = <"Date of outcome">
+					description = <"The date, or date and time, when the outcome was determined.">
+				>
+				["at0003"] = <
+					text = <"Description">
+					description = <"Narrative description of the course leading to the outcome.">
 				>
 			>
 		>
