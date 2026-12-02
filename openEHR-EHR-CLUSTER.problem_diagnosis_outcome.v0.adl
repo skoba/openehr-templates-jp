@@ -31,7 +31,7 @@ description
 		["original_namespace"] = <"org.openehr">
 		["original_publisher"] = <"openEHR Foundation">
 		["custodian_namespace"] = <"org.openehr">
-		["MD5-CAM-1.0.1"] = <"d54b669e040d51814e406d8537522a60">
+		["MD5-CAM-1.0.1"] = <"ef4f062d111f0c9e6b29107e60040735">
 		["build_uid"] = <"3546b641-4cf2-307c-8f3c-1c729100a554">
 	>
 
@@ -41,7 +41,28 @@ definition
 			ELEMENT[at0001] occurrences matches {0..1} matches {    -- Outcome
 				value matches {
 					DV_TEXT matches {*}
-					DV_CODED_TEXT matches {*}
+					DV_CODED_TEXT matches {
+						defining_code matches {
+							[local::
+							at0007,    -- Cured
+							at0008,    -- Improved
+							at0009,    -- In remission
+							at0010,    -- Unchanged
+							at0011,    -- Worsened
+							at0012,    -- Sequelae
+							at0013,    -- Died
+							at0014,    -- Discontinued
+							at0015,    -- Completed
+							at0016,    -- Ongoing
+							at0017,    -- Transferred to another provider
+							at0018,    -- Transferred to an acute care hospital
+							at0019,    -- Transferred to a long-term care hospital
+							at0020,    -- Transferred to a care facility
+							at0021,    -- Discharged home
+							at0022,    -- Other
+							at0023]    -- Unknown
+						}
+					}
 				}
 			}
 			ELEMENT[at0002] occurrences matches {0..1} matches {    -- Date of outcome
@@ -50,6 +71,21 @@ definition
 				}
 			}
 			ELEMENT[at0003] occurrences matches {0..1} matches {    -- Description
+				value matches {
+					DV_TEXT matches {*}
+				}
+			}
+			ELEMENT[at0004] occurrences matches {0..1} matches {    -- Date care started
+				value matches {
+					DV_DATE_TIME matches {*}
+				}
+			}
+			ELEMENT[at0005] occurrences matches {0..1} matches {    -- Date care ended
+				value matches {
+					DV_DATE_TIME matches {*}
+				}
+			}
+			ELEMENT[at0006] occurrences matches {0..1} matches {    -- Comment
 				value matches {
 					DV_TEXT matches {*}
 				}
@@ -67,15 +103,99 @@ ontology
 				>
 				["at0001"] = <
 					text = <"Outcome">
-					description = <"">
+					description = <"The outcome of the problem or diagnosis.">
+					comment = <"Coding with the internal value set is preferred. External terminologies may be bound to the internal codes. Free text is allowed where the outcome is better expressed as narrative, for example: 'The cough persisted but improved after two weeks'.">
 				>
 				["at0002"] = <
 					text = <"Date of outcome">
 					description = <"The date, or date and time, when the outcome was determined.">
+					comment = <"Partial dates are allowed, for example only a year, or a year and month.">
 				>
 				["at0003"] = <
 					text = <"Description">
 					description = <"Narrative description of the course leading to the outcome.">
+				>
+				["at0004"] = <
+					text = <"Date care started">
+					description = <"The date, or date and time, when care for this problem or diagnosis was started by the healthcare provider.">
+					comment = <"This is not the date of onset of the condition, which is recorded in EVALUATION.problem_diagnosis.">
+				>
+				["at0005"] = <
+					text = <"Date care ended">
+					description = <"The date, or date and time, when care for this problem or diagnosis was ended by the healthcare provider.">
+					comment = <"This is not necessarily the date of resolution of the condition. It will often be the same as 'Date of outcome'.">
+				>
+				["at0006"] = <
+					text = <"Comment">
+					description = <"Additional narrative about the outcome not captured in other fields.">
+				>
+				["at0007"] = <
+					text = <"Cured">
+					description = <"The condition has resolved completely.">
+				>
+				["at0008"] = <
+					text = <"Improved">
+					description = <"The condition has improved but has not resolved.">
+				>
+				["at0009"] = <
+					text = <"In remission">
+					description = <"The signs and symptoms have disappeared, but the condition may recur.">
+				>
+				["at0010"] = <
+					text = <"Unchanged">
+					description = <"The condition has not changed.">
+				>
+				["at0011"] = <
+					text = <"Worsened">
+					description = <"The condition has become worse.">
+				>
+				["at0012"] = <
+					text = <"Sequelae">
+					description = <"The condition has ended, leaving lasting after-effects.">
+				>
+				["at0013"] = <
+					text = <"Died">
+					description = <"The individual has died.">
+				>
+				["at0014"] = <
+					text = <"Discontinued">
+					description = <"Care for the condition was stopped before the condition resolved.">
+				>
+				["at0015"] = <
+					text = <"Completed">
+					description = <"The planned care for the condition was completed, whether or not the condition resolved.">
+				>
+				["at0016"] = <
+					text = <"Ongoing">
+					description = <"Care for the condition is continuing.">
+				>
+				["at0017"] = <
+					text = <"Transferred to another provider">
+					description = <"Care for the condition was handed over to another healthcare provider, including outpatient care.">
+				>
+				["at0018"] = <
+					text = <"Transferred to an acute care hospital">
+					description = <"The individual was transferred as an inpatient to an acute care hospital.">
+				>
+				["at0019"] = <
+					text = <"Transferred to a long-term care hospital">
+					description = <"The individual was transferred as an inpatient to a long-term care hospital.">
+				>
+				["at0020"] = <
+					text = <"Transferred to a care facility">
+					description = <"The individual moved to a nursing or residential care facility.">
+				>
+				["at0021"] = <
+					text = <"Discharged home">
+					description = <"The individual was discharged to their home or an equivalent place of residence.">
+				>
+				["at0022"] = <
+					text = <"Other">
+					description = <"An outcome not covered by the other values.">
+				>
+				["at0023"] = <
+					text = <"Unknown">
+					description = <"The outcome is not known.">
 				>
 			>
 		>
