@@ -6,6 +6,13 @@ concept
 
 language
 	original_language = <[ISO_639-1::en]>
+	translations = <
+		["ja"] = <
+			language = <[ISO_639-1::ja]>
+			author = <
+			>
+		>
+	>
 
 description
 	original_author = <
@@ -16,6 +23,10 @@ description
 	>
 	lifecycle_state = <"unmanaged">
 	details = <
+		["ja"] = <
+			language = <[ISO_639-1::ja]>
+			copyright = <"© openEHR Foundation">
+		>
 		["en"] = <
 			language = <[ISO_639-1::en]>
 			purpose = <"To record how a problem or diagnosis turned out, and how and when the care provided for it by a healthcare provider came to an end.">
@@ -31,7 +42,7 @@ description
 		["original_namespace"] = <"org.openehr">
 		["original_publisher"] = <"openEHR Foundation">
 		["custodian_namespace"] = <"org.openehr">
-		["MD5-CAM-1.0.1"] = <"ef4f062d111f0c9e6b29107e60040735">
+		["MD5-CAM-1.0.1"] = <"876a43a3146f021039f1eca89e14ad6a">
 		["build_uid"] = <"3546b641-4cf2-307c-8f3c-1c729100a554">
 	>
 
@@ -196,6 +207,110 @@ ontology
 				["at0023"] = <
 					text = <"Unknown">
 					description = <"The outcome is not known.">
+				>
+			>
+		>
+		["ja"] = <
+			items = <
+				["at0000"] = <
+					text = <"プロブレム・診断の転帰">
+					description = <"*The outcome of a problem or diagnosis, and of the care provided for it. (en)">
+				>
+				["at0001"] = <
+					text = <"*Outcome (en)">
+					description = <"*The outcome of the problem or diagnosis. (en)">
+					comment = <"*Coding with the internal value set is preferred. External terminologies may be bound to the internal codes. Free text is allowed where the outcome is better expressed as narrative, for example: 'The cough persisted but improved after two weeks'. (en)">
+				>
+				["at0002"] = <
+					text = <"*Date of outcome (en)">
+					description = <"*The date, or date and time, when the outcome was determined. (en)">
+					comment = <"*Partial dates are allowed, for example only a year, or a year and month. (en)">
+				>
+				["at0003"] = <
+					text = <"*Description (en)">
+					description = <"*Narrative description of the course leading to the outcome. (en)">
+				>
+				["at0004"] = <
+					text = <"*Date care started (en)">
+					description = <"*The date, or date and time, when care for this problem or diagnosis was started by the healthcare provider. (en)">
+					comment = <"*This is not the date of onset of the condition, which is recorded in EVALUATION.problem_diagnosis. (en)">
+				>
+				["at0005"] = <
+					text = <"*Date care ended (en)">
+					description = <"*The date, or date and time, when care for this problem or diagnosis was ended by the healthcare provider. (en)">
+					comment = <"*This is not necessarily the date of resolution of the condition. It will often be the same as 'Date of outcome'. (en)">
+				>
+				["at0006"] = <
+					text = <"*Comment (en)">
+					description = <"*Additional narrative about the outcome not captured in other fields. (en)">
+				>
+				["at0007"] = <
+					text = <"*Cured (en)">
+					description = <"*The condition has resolved completely. (en)">
+				>
+				["at0008"] = <
+					text = <"*Improved (en)">
+					description = <"*The condition has improved but has not resolved. (en)">
+				>
+				["at0009"] = <
+					text = <"*In remission (en)">
+					description = <"*The signs and symptoms have disappeared, but the condition may recur. (en)">
+				>
+				["at0010"] = <
+					text = <"*Unchanged (en)">
+					description = <"*The condition has not changed. (en)">
+				>
+				["at0011"] = <
+					text = <"*Worsened (en)">
+					description = <"*The condition has become worse. (en)">
+				>
+				["at0012"] = <
+					text = <"*Sequelae (en)">
+					description = <"*The condition has ended, leaving lasting after-effects. (en)">
+				>
+				["at0013"] = <
+					text = <"*Died (en)">
+					description = <"*The individual has died. (en)">
+				>
+				["at0014"] = <
+					text = <"*Discontinued (en)">
+					description = <"*Care for the condition was stopped before the condition resolved. (en)">
+				>
+				["at0015"] = <
+					text = <"*Completed (en)">
+					description = <"*The planned care for the condition was completed, whether or not the condition resolved. (en)">
+				>
+				["at0016"] = <
+					text = <"*Ongoing (en)">
+					description = <"*Care for the condition is continuing. (en)">
+				>
+				["at0017"] = <
+					text = <"*Transferred to another provider (en)">
+					description = <"*Care for the condition was handed over to another healthcare provider, including outpatient care. (en)">
+				>
+				["at0018"] = <
+					text = <"*Transferred to an acute care hospital (en)">
+					description = <"*The individual was transferred as an inpatient to an acute care hospital. (en)">
+				>
+				["at0019"] = <
+					text = <"*Transferred to a long-term care hospital (en)">
+					description = <"*The individual was transferred as an inpatient to a long-term care hospital. (en)">
+				>
+				["at0020"] = <
+					text = <"*Transferred to a care facility (en)">
+					description = <"*The individual moved to a nursing or residential care facility. (en)">
+				>
+				["at0021"] = <
+					text = <"*Discharged home (en)">
+					description = <"*The individual was discharged to their home or an equivalent place of residence. (en)">
+				>
+				["at0022"] = <
+					text = <"*Other (en)">
+					description = <"*An outcome not covered by the other values. (en)">
+				>
+				["at0023"] = <
+					text = <"*Unknown (en)">
+					description = <"*The outcome is not known. (en)">
 				>
 			>
 		>
