@@ -48,7 +48,7 @@ description
 		["original_namespace"] = <"org.openehr">
 		["original_publisher"] = <"openEHR Foundation">
 		["custodian_namespace"] = <"org.openehr">
-		["MD5-CAM-1.0.1"] = <"ba68ff754185ff2257393c4c4bdf5331">
+		["MD5-CAM-1.0.1"] = <"387ff8cbb558d25d16f8fa55d7a37556">
 		["build_uid"] = <"3546b641-4cf2-307c-8f3c-1c729100a554">
 	>
 
@@ -106,6 +106,7 @@ definition
 			ELEMENT[at0021] occurrences matches {0..1} matches {    -- Reason care discontinued
 				value matches {
 					DV_TEXT matches {*}
+					DV_CODED_TEXT matches {*}
 				}
 			}
 			ELEMENT[at0007] occurrences matches {0..1} matches {    -- Comment
@@ -206,7 +207,7 @@ ontology
 				>
 				["at0021"] = <
 					text = <"Reason care discontinued">
-					description = <"">
+					description = <"The reason why care for the problem or diagnosis by this healthcare provider was discontinued or ended.">
 				>
 			>
 		>
@@ -297,8 +298,8 @@ ontology
 					description = <"*The outcome is not known. (en)">
 				>
 				["at0021"] = <
-					text = <"*Reason care discontinued (en)">
-					description = <"">
+					text = <"中止の理由">
+					description = <"この医療提供者による、プロブレムまたは診断に対する診療が、中止または終了した理由。">
 				>
 			>
 		>
