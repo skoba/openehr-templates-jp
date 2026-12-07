@@ -1,0 +1,76 @@
+archetype (adl_version=1.4; uid=0b3c89cb-4877-4a75-a8e6-5be9063b928d)
+	openEHR-EHR-CLUSTER.problem_diagnosis_outcome.v0
+
+concept
+	[at0000]
+
+language
+	original_language = <[ISO_639-1::en]>
+	translations = <
+		["ja"] = <
+			language = <[ISO_639-1::ja]>
+			author = <
+				["name"] = <"Shinji KOBAYASHI">
+				["email"] = <"skoba@moss.gr.jp">
+				["organisation"] = <"NPO openEHR Japan">
+			>
+		>
+	>
+
+description
+	original_author = <
+		["date"] = <"2026-12-07">
+		["name"] = <"Shinji Kobayashi">
+		["organisation"] = <"NPO openEHR Japan">
+		["email"] = <"skoba@moss.gr.jp">
+	>
+	lifecycle_state = <"in_development">
+	details = <
+		["ja"] = <
+			language = <[ISO_639-1::ja]>
+			purpose = <"*To record how a problem or diagnosis, and the care provided for it by a healthcare provider, came to an end, and where the individual or their care went next. (en)">
+			keywords = <"*outcome, resolution, cured, improved, remission, died, discontinued, destination, transfer, discharge, disposition (en)", ...>
+			copyright = <"© openEHR Foundation">
+			use = <"*Use to record the outcome of a problem or diagnosis within the 'Specific details' SLOT of EVALUATION.problem_diagnosis. 'Outcome' records how the condition or its care concluded (for example cured, improved, died, discontinued). 'Destination category' and 'Destination details' record, independently of the outcome, where the individual or the responsibility for their care moved (for example discharge home or transfer to a long-term care hospital). The value sets are deliberately broad; constrain them in templates to the values each use case needs, such as the outcome categories of health insurance claims. (en)">
+			misuse = <"*Not to be used to record the current clinical status of a problem or diagnosis – use CLUSTER.problem_qualifier. Not to be used to record goals and whether they were achieved – use EVALUATION.goal. Not to be used to record the outcome or discharge destination of a whole episode of care or admission – use ADMIN_ENTRY.episode_institution or ADMIN_ENTRY.transfer_of_care. Not to be used to record details of a death – use CLUSTER.death_details. (en)">
+		>
+		["en"] = <
+			language = <[ISO_639-1::en]>
+			purpose = <"To record how a problem or diagnosis, and the care provided for it by a healthcare provider, came to an end, and where the individual or their care went next.">
+			keywords = <"outcome, resolution, cured, improved, remission, died, discontinued, destination, transfer, discharge, disposition", ...>
+			use = <"Use to record the outcome of a problem or diagnosis within the 'Specific details' SLOT of EVALUATION.problem_diagnosis. 'Outcome' records how the condition or its care concluded (for example cured, improved, died, discontinued). 'Destination category' and 'Destination details' record, independently of the outcome, where the individual or the responsibility for their care moved (for example discharge home or transfer to a long-term care hospital). The value sets are deliberately broad; constrain them in templates to the values each use case needs, such as the outcome categories of health insurance claims.">
+			misuse = <"Not to be used to record the current clinical status of a problem or diagnosis – use CLUSTER.problem_qualifier. Not to be used to record goals and whether they were achieved – use EVALUATION.goal. Not to be used to record the outcome or discharge destination of a whole episode of care or admission – use ADMIN_ENTRY.episode_institution or ADMIN_ENTRY.transfer_of_care. Not to be used to record details of a death – use CLUSTER.death_details.">
+		>
+	>
+	other_details = <
+		["licence"] = <"This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0/.">
+		["custodian_organisation"] = <"openEHR Foundation">
+		["original_namespace"] = <"org.openehr">
+		["original_publisher"] = <"openEHR Foundation">
+		["custodian_namespace"] = <"org.openehr">
+		["build_uid"] = <"3546b641-4cf2-307c-8f3c-1c729100a554">
+		["MD5-CAM-1.0.1"] = <"9337752761981d3f92f6178cba4c3979">
+	>
+
+definition
+	CLUSTER[at0000] matches {*}    -- Problem/Diagnosis outcome
+
+ontology
+	term_definitions = <
+		["en"] = <
+			items = <
+				["at0000"] = <
+					text = <"Problem/Diagnosis outcome">
+					description = <"The outcome of a problem or diagnosis and of the care provided for it, and the destination of the individual, or of responsibility for their care, when that care ended.">
+				>
+			>
+		>
+		["ja"] = <
+			items = <
+				["at0000"] = <
+					text = <"*Problem/Diagnosis outcome (en)">
+					description = <"*The outcome of a problem or diagnosis and of the care provided for it, and the destination of the individual, or of responsibility for their care, when that care ended. (en)">
+				>
+			>
+		>
+	>
