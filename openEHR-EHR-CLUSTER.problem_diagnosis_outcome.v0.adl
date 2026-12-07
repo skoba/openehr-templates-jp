@@ -48,7 +48,7 @@ description
 		["original_namespace"] = <"org.openehr">
 		["original_publisher"] = <"openEHR Foundation">
 		["custodian_namespace"] = <"org.openehr">
-		["MD5-CAM-1.0.1"] = <"387ff8cbb558d25d16f8fa55d7a37556">
+		["MD5-CAM-1.0.1"] = <"4d1a8f45dcd5c38c03ec410c501fa555">
 		["build_uid"] = <"3546b641-4cf2-307c-8f3c-1c729100a554">
 	>
 
@@ -86,7 +86,23 @@ definition
 			ELEMENT[at0003] occurrences matches {0..1} matches {    -- Destination category
 				value matches {
 					DV_TEXT matches {*}
-					DV_CODED_TEXT matches {*}
+					DV_CODED_TEXT matches {
+						defining_code matches {
+							[local::
+							at0022,    -- Home
+							at0023,    -- Another healthcare provider (outpatient)
+							at0024,    -- Acute care hospital
+							at0025,    -- Rehabilitation hospital or unit
+							at0026,    -- Long-term care hospital
+							at0027,    -- Psychiatric hospital
+							at0028,    -- Hospice or palliative care unit
+							at0029,    -- Long-term care facility
+							at0030,    -- Residential care
+							at0031,    -- Another department of this provider
+							at0032,    -- Other
+							at0033]    -- Unknown
+						}
+					}
 				}
 			}
 			allow_archetype CLUSTER[at0004] occurrences matches {0..*} matches {    -- Destination details
@@ -106,7 +122,19 @@ definition
 			ELEMENT[at0021] occurrences matches {0..1} matches {    -- Reason care discontinued
 				value matches {
 					DV_TEXT matches {*}
-					DV_CODED_TEXT matches {*}
+					DV_CODED_TEXT matches {
+						defining_code matches {
+							[local::
+							at0034,    -- Patient or family decision
+							at0035,    -- Loss to follow-up
+							at0036,    -- Breakdown of the care relationship
+							at0037,    -- Unpaid medical fees
+							at0038,    -- Clinical decision
+							at0039,    -- Administrative reason
+							at0040,    -- Other
+							at0041]    -- Unknown
+						}
+					}
 				}
 			}
 			ELEMENT[at0007] occurrences matches {0..1} matches {    -- Comment
@@ -209,6 +237,86 @@ ontology
 					text = <"Reason care discontinued">
 					description = <"The reason why care for the problem or diagnosis by this healthcare provider was discontinued or ended.">
 				>
+				["at0022"] = <
+					text = <"Home">
+					description = <"The individual returned to their own home or an equivalent place of residence.">
+				>
+				["at0023"] = <
+					text = <"Another healthcare provider (outpatient)">
+					description = <"Care was handed over to another healthcare provider for outpatient or primary care.">
+				>
+				["at0024"] = <
+					text = <"Acute care hospital">
+					description = <"The individual was transferred as an inpatient to an acute care hospital.">
+				>
+				["at0025"] = <
+					text = <"Rehabilitation hospital or unit">
+					description = <"The individual was transferred to a hospital or unit providing post-acute rehabilitation.">
+				>
+				["at0026"] = <
+					text = <"Long-term care hospital">
+					description = <"The individual was transferred as an inpatient to a long-term care hospital or unit.">
+				>
+				["at0027"] = <
+					text = <"Psychiatric hospital">
+					description = <"The individual was transferred to a psychiatric hospital or unit.">
+				>
+				["at0028"] = <
+					text = <"Hospice or palliative care unit">
+					description = <"The individual was transferred to a hospice or palliative care unit.">
+				>
+				["at0029"] = <
+					text = <"Long-term care facility">
+					description = <"The individual was admitted to a nursing or long-term care facility.">
+				>
+				["at0030"] = <
+					text = <"Residential care">
+					description = <"The individual moved to a residential setting with care or support services.">
+				>
+				["at0031"] = <
+					text = <"Another department of this provider">
+					description = <"Responsibility for care of the problem was transferred to another department or service of the same provider.">
+				>
+				["at0032"] = <
+					text = <"Other">
+					description = <"A destination not covered by the other values.">
+				>
+				["at0033"] = <
+					text = <"Unknown">
+					description = <"The destination is not known.">
+				>
+				["at0034"] = <
+					text = <"Patient or family decision">
+					description = <"Care was discontinued at the request of the individual or their family, including self-discharge against medical advice.">
+				>
+				["at0035"] = <
+					text = <"Loss to follow-up">
+					description = <"The individual stopped attending or could no longer be contacted.">
+				>
+				["at0036"] = <
+					text = <"Breakdown of the care relationship">
+					description = <"Care could not be continued because of the individual's conduct, such as violence, verbal abuse or other disruptive behaviour.">
+				>
+				["at0037"] = <
+					text = <"Unpaid medical fees">
+					description = <"Care was not continued because medical fees remained unpaid.">
+				>
+				["at0038"] = <
+					text = <"Clinical decision">
+					description = <"The clinician stopped care for clinical reasons, for example adverse effects, lack of effect, or the indication no longer applying.">
+				>
+				["at0039"] = <
+					text = <"Administrative reason">
+					description = <"Care was discontinued for reasons of the healthcare provider, for example departure of the responsible clinician or closure of a service.">
+				>
+				["at0040"] = <
+					text = <"Other">
+					description = <"A reason not covered by the other values.">
+				>
+				["at0041"] = <
+					text = <"Unknown">
+					description = <"The reason is not known.">
+				>
 			>
 		>
 		["ja"] = <
@@ -246,60 +354,140 @@ ontology
 					description = <"ほかの項目に入らない、転帰または行き先についての補足。">
 				>
 				["at0008"] = <
-					text = <"*Cured (en)">
-					description = <"*The condition has resolved completely. (en)">
+					text = <"治ゆ">
+					description = <"病気が完全に治った。">
 				>
 				["at0009"] = <
-					text = <"*Improved (en)">
-					description = <"*The condition has improved but has not resolved. (en)">
+					text = <"軽快">
+					description = <"改善はしたが、完治とまでは至っていない。">
 				>
 				["at0010"] = <
-					text = <"*In remission (en)">
-					description = <"*Signs and symptoms have disappeared, but the condition may recur. Use for conditions, such as leukaemia, that are described as in remission rather than cured. (en)">
+					text = <"寛解">
+					description = <"症状と所見は消えているが、再発しうる。白血病のように、治ゆではなく寛解と言う病気に使う。">
 				>
 				["at0011"] = <
-					text = <"*Unchanged (en)">
-					description = <"*The condition has not changed. (en)">
+					text = <"不変">
+					description = <"病気の状態が変わっていない。">
 				>
 				["at0012"] = <
-					text = <"*Worsened (en)">
-					description = <"*The condition has become worse. (en)">
+					text = <"悪化">
+					description = <"病気が悪くなった。">
 				>
 				["at0013"] = <
-					text = <"*Resolved with sequelae (en)">
-					description = <"*The condition has ended, leaving lasting after-effects. (en)">
+					text = <"後遺症">
+					description = <"病気は終わったが、後遺症が残った。">
 				>
 				["at0014"] = <
-					text = <"*Died (en)">
-					description = <"*The individual has died. (en)">
+					text = <"死亡">
+					description = <"対象者が亡くなった。">
 				>
 				["at0015"] = <
-					text = <"*Discontinued (en)">
-					description = <"*Care for the condition by this provider was stopped before the condition resolved, including when care was handed over to another provider. (en)">
+					text = <"中止">
+					description = <"病気が治る前に、この医療提供者がその診療をやめた（ほかへ引き継いだときを含む）。">
 				>
 				["at0016"] = <
-					text = <"*Completed (en)">
-					description = <"*The planned care for the condition was completed, whether or not the condition resolved. (en)">
+					text = <"終了">
+					description = <"病気が治ったかどうかにかかわらず、予定した診療を終えた。">
 				>
 				["at0017"] = <
-					text = <"*Ongoing (en)">
-					description = <"*Care for the condition is continuing. (en)">
+					text = <"継続">
+					description = <"その病気の診療が継続している。">
 				>
 				["at0018"] = <
-					text = <"*Ruled out (en)">
-					description = <"*The suspected condition was found not to be present. (en)">
+					text = <"否定">
+					description = <"疾患が疑われていたが、その後に否定された。">
 				>
 				["at0019"] = <
-					text = <"*Other (en)">
-					description = <"*An outcome not covered by the other values. (en)">
+					text = <"その他">
+					description = <"ほかの値にあてはまらない転帰。">
 				>
 				["at0020"] = <
-					text = <"*Unknown (en)">
-					description = <"*The outcome is not known. (en)">
+					text = <"不明">
+					description = <"転帰が分からない。">
 				>
 				["at0021"] = <
 					text = <"中止の理由">
 					description = <"この医療提供者による、プロブレムまたは診断に対する診療が、中止または終了した理由。">
+				>
+				["at0022"] = <
+					text = <"自宅等">
+					description = <"自宅、またはそれにあたる住まいに戻った。">
+				>
+				["at0023"] = <
+					text = <"他の医療機関（外来）">
+					description = <"外来・診療所など、ほかの医療提供者に診療を引き継いだ。">
+				>
+				["at0024"] = <
+					text = <"急性期の病院">
+					description = <"入院のまま、急性期の病院に移った。">
+				>
+				["at0025"] = <
+					text = <"回復期リハビリテーションの病院・病棟">
+					description = <"回復期のリハビリテーションを行う病院・病棟に移った。">
+				>
+				["at0026"] = <
+					text = <"慢性期の病院">
+					description = <"入院のまま、慢性期の病院・療養病棟に移った。">
+				>
+				["at0027"] = <
+					text = <"精神科の病院">
+					description = <"精神科の病院・病棟に移った。">
+				>
+				["at0028"] = <
+					text = <"緩和ケア病棟・ホスピス">
+					description = <"緩和ケア病棟またはホスピスに移った。">
+				>
+				["at0029"] = <
+					text = <"介護保険施設">
+					description = <"介護老人保健施設、特別養護老人ホーム、介護医療院などに入所した。">
+				>
+				["at0030"] = <
+					text = <"居住系の施設">
+					description = <"有料老人ホーム、サービス付き高齢者向け住宅、グループホームなどに移った。">
+				>
+				["at0031"] = <
+					text = <"院内他科転科">
+					description = <"同じ医療提供者の、ほかの診療科に診療の責任を移した（転科）。">
+				>
+				["at0032"] = <
+					text = <"その他">
+					description = <"ほかの値にあてはまらない行き先。">
+				>
+				["at0033"] = <
+					text = <"不明">
+					description = <"行き先が分からない。">
+				>
+				["at0034"] = <
+					text = <"*Patient or family decision (en)">
+					description = <"*Care was discontinued at the request of the individual or their family, including self-discharge against medical advice. (en)">
+				>
+				["at0035"] = <
+					text = <"*Loss to follow-up (en)">
+					description = <"*The individual stopped attending or could no longer be contacted. (en)">
+				>
+				["at0036"] = <
+					text = <"*Breakdown of the care relationship (en)">
+					description = <"*Care could not be continued because of the individual's conduct, such as violence, verbal abuse or other disruptive behaviour. (en)">
+				>
+				["at0037"] = <
+					text = <"*Unpaid medical fees (en)">
+					description = <"*Care was not continued because medical fees remained unpaid. (en)">
+				>
+				["at0038"] = <
+					text = <"*Clinical decision (en)">
+					description = <"*The clinician stopped care for clinical reasons, for example adverse effects, lack of effect, or the indication no longer applying. (en)">
+				>
+				["at0039"] = <
+					text = <"*Administrative reason (en)">
+					description = <"*Care was discontinued for reasons of the healthcare provider, for example departure of the responsible clinician or closure of a service. (en)">
+				>
+				["at0040"] = <
+					text = <"*Other (en)">
+					description = <"*A reason not covered by the other values. (en)">
+				>
+				["at0041"] = <
+					text = <"*Unknown (en)">
+					description = <"*The reason is not known. (en)">
 				>
 			>
 		>
