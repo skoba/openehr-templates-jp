@@ -49,7 +49,7 @@ description
 		["original_namespace"] = <"org.openehr">
 		["original_publisher"] = <"openEHR Foundation">
 		["custodian_namespace"] = <"org.openehr">
-		["MD5-CAM-1.0.1"] = <"af2e669b2f4ba41f1a70a56810e5a845">
+		["MD5-CAM-1.0.1"] = <"d2ccae4e69244b5960b9d29c1b9ee1fb">
 		["build_uid"] = <"3546b641-4cf2-307c-8f3c-1c729100a554">
 	>
 
@@ -157,30 +157,37 @@ ontology
 				["at0001"] = <
 					text = <"Outcome">
 					description = <"How the problem or diagnosis, or the care provided for it, was concluded.">
+					comment = <" Coding with the internal value set is preferred. Record where the individual or their care moved in 'Destination category', and why care was discontinued in 'Reason care discontinued', not here. 'In remission' is distinct from 'Cured': use it for conditions, such as leukaemia, that are described as in remission rather than cured. The current clinical status of the problem or diagnosis, including the depth of remission, is recorded in CLUSTER.problem_qualifier. Free text may be used where the outcome is better expressed as narrative, for example: 'The cough persisted but improved after two weeks'.">
 				>
 				["at0002"] = <
 					text = <"Date of outcome">
 					description = <"The date, or date and time, when the outcome was determined.">
+					comment = <"Partial dates are allowed, for example only a year, or a year and month. This will often be the same as 'Date care ended'.">
 				>
 				["at0003"] = <
 					text = <"Destination category">
 					description = <"The category of place or provider to which the individual, or the responsibility for their care, moved when care for the problem or diagnosis by this healthcare provider ended.">
+					comment = <"Record independently of 'Outcome'. For example, the condition may have improved (Outcome) while the individual was transferred to a long-term care hospital (Destination category). Do not record when care for the problem or diagnosis continues with this healthcare provider, or when the individual has died. Where a single combined value is required, for example in health insurance claims, derive it from 'Outcome' and 'Destination category'.">
 				>
 				["at0004"] = <
 					text = <"Destination details">
 					description = <"Details of the specific destination, such as the receiving organisation or address.">
+					comment = <"For example, the receiving hospital or care facility (CLUSTER.organisation), its address (CLUSTER.address), or the clinician or family member who takes over care (CLUSTER.person).">
 				>
 				["at0005"] = <
 					text = <"Date care started">
 					description = <"The date, or date and time, when care for this problem or diagnosis was started by the healthcare provider.">
+					comment = <"This is not the date of onset or the date of clinical recognition of the condition, which are recorded in EVALUATION.problem_diagnosis. It is the date when this healthcare provider started care for the problem or diagnosis.">
 				>
 				["at0006"] = <
 					text = <"Date care ended">
 					description = <"The date, or date and time, when care for this problem or diagnosis was ended by the healthcare provider.">
+					comment = <"This is not necessarily the date of resolution of the condition, which is recorded in EVALUATION.problem_diagnosis. It will often be the same as 'Date of outcome'.">
 				>
 				["at0007"] = <
 					text = <"Comment">
 					description = <"Additional narrative about the outcome or destination not captured in other fields.">
+					comment = <"For example, the circumstances leading to the outcome, or arrangements made for continuing care.">
 				>
 				["at0008"] = <
 					text = <"Cured">
@@ -237,6 +244,7 @@ ontology
 				["at0021"] = <
 					text = <"Reason care discontinued">
 					description = <"The reason why care for the problem or diagnosis by this healthcare provider was discontinued or ended.">
+					comment = <"Record when 'Outcome' is 'Discontinued' or 'Completed'. Record where the individual or their care moved in 'Destination category', not here. Do not record a detailed account of events, for example of violent behaviour, in this element; record it in 'Comment' or in a separate record, using neutral and factual wording.">
 				>
 				["at0022"] = <
 					text = <"Home">
@@ -329,30 +337,37 @@ ontology
 				["at0001"] = <
 					text = <"転帰">
 					description = <"プロブレムまたは診断、あるいはそれに対する診療が、どう決着したか。">
+					comment = <"内部の値の並びでコード化することが望ましい。対象者や診療がどこへ移ったかは「行き先の区分」に、診療をやめた理由は「中止の理由」に記録し、ここには記録しない。「寛解」は「治ゆ」とは別の値で、白血病のように、治ゆではなく寛解と言う病気に使う。寛解の深さを含む、プロブレムまたは診断のいまの臨床的な状態は、CLUSTER.problem_qualifier に記録する。文章のほうが合う転帰は、自由記載でよい。例：咳が続いたが、2 週間後に軽快した。">
 				>
 				["at0002"] = <
 					text = <"転帰日">
 					description = <"転帰が決まった日、または日時。">
+					comment = <"年だけ、年と月だけなど、一部だけの日付も記録できる。「診療終了日」と同じ日になることが多い。">
 				>
 				["at0003"] = <
 					text = <"行き先の区分">
 					description = <"この医療提供者による診療が終わったときに、対象者、または診療の責任が移った先の区分。">
+					comment = <"「転帰」とは別に記録する。例：病気は軽快し（転帰）、対象者は慢性期の病院へ転院した（行き先の区分）。この医療提供者のもとで診療が続くとき、対象者が亡くなったときは記録しない。保険請求のように 1 つにまとめた値が要るときは、「転帰」と「行き先の区分」から導く。">
 				>
 				["at0004"] = <
 					text = <"行き先の詳細">
-					description = <"*Details of the specific destination, such as the receiving organisation or address. (en)">
+					description = <"移った先の具体的な情報（受け入れた医療機関・施設、住所など）。">
+					comment = <"例：受け入れた病院や施設（CLUSTER.organisation）、その住所（CLUSTER.address）、診療や世話を引き継いだ医師や家族（CLUSTER.person）。">
 				>
 				["at0005"] = <
 					text = <"診療開始日">
 					description = <"このプロブレムまたは診断に対する診療を、医療提供者が始めた日、または日時。">
+					comment = <"発症日や臨床的に認識された日時とは別。それらは EVALUATION.problem_diagnosis に記録する。この医療提供者が、そのプロブレムまたは診断に対して保険の給付として診療を始めた日である。">
 				>
 				["at0006"] = <
 					text = <"診療終了日">
 					description = <"このプロブレムまたは診断に対する診療を、医療提供者が終えた日、または日時。">
+					comment = <"病気が治った日とは限らない。病気が治った日は EVALUATION.problem_diagnosis に記録する。「転帰日」と同じ日になることが多い。医療保険上の給付としての診療が終了した日時を意味する">
 				>
 				["at0007"] = <
 					text = <"コメント">
 					description = <"ほかの項目に入らない、転帰または行き先についての補足。">
+					comment = <"転帰に至った事情、引き継ぎのために行った調整。">
 				>
 				["at0008"] = <
 					text = <"治ゆ">
@@ -409,6 +424,7 @@ ontology
 				["at0021"] = <
 					text = <"中止の理由">
 					description = <"この医療提供者による、プロブレムまたは診断に対する診療が、中止または終了した理由。">
+					comment = <"「転帰」が中止または終了のときに記録する。対象者や診療がどこへ移ったかは、ここではなく「行き先の区分」に記録する。暴力行為などの詳しい経過は、この項目には書かず、「コメント」または別の記録に、事実を中立に書く。">
 				>
 				["at0022"] = <
 					text = <"自宅等">
