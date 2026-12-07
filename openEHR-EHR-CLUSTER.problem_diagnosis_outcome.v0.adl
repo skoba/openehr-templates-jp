@@ -28,11 +28,11 @@ description
 	details = <
 		["ja"] = <
 			language = <[ISO_639-1::ja]>
-			purpose = <"*To record how a problem or diagnosis, and the care provided for it by a healthcare provider, came to an end, and where the individual or their care went next. (en)">
-			keywords = <"*outcome, resolution, cured, improved, remission, died, discontinued, destination, transfer, discharge, disposition (en)", ...>
+			purpose = <"プロブレムまたは診断と、それに対する医療提供者の診療が、どう終わったかと、対象者またはその診療がどこへ移ったかを記録する。">
+			keywords = <"転帰, 治ゆ, 治癒, 軽快, 寛解, 死亡, 中止, 行き先, 転医, 転院, 退院, 退院先", ...>
 			copyright = <"© openEHR Foundation">
-			use = <"*Use to record the outcome of a problem or diagnosis within the 'Specific details' SLOT of EVALUATION.problem_diagnosis. 'Outcome' records how the condition or its care concluded (for example cured, improved, died, discontinued). 'Destination category' and 'Destination details' record, independently of the outcome, where the individual or the responsibility for their care moved (for example discharge home or transfer to a long-term care hospital). The value sets are deliberately broad; constrain them in templates to the values each use case needs, such as the outcome categories of health insurance claims. (en)">
-			misuse = <"*Not to be used to record the current clinical status of a problem or diagnosis – use CLUSTER.problem_qualifier. Not to be used to record goals and whether they were achieved – use EVALUATION.goal. Not to be used to record the outcome or discharge destination of a whole episode of care or admission – use ADMIN_ENTRY.episode_institution or ADMIN_ENTRY.transfer_of_care. Not to be used to record details of a death – use CLUSTER.death_details. (en)">
+			use = <"EVALUATION.problem_diagnosis の「詳細記録」スロットの中で、プロブレムまたは診断の転帰を記録するために使う。「転帰」には、病気またはその診療がどう決着したか（治ゆ、軽快、死亡、中止など）を記録する。「行き先の区分」と「行き先の詳細」には、転帰とは別に、対象者または診療の責任がどこへ移ったか（自宅等への退院、慢性期の病院への転院など）を記録する。値の並びはあえて広く取っている。保険請求の転帰区分など、場面ごとに要る値にテンプレートで絞る。">
+			misuse = <"プロブレムまたは診断のいまの臨床的な状態の記録には使わない（CLUSTER.problem_qualifier を使う）。目標とその達成の記録には使わない（EVALUATION.goal を使う）。診療のエピソードや入院全体の転帰・退院先の記録には使わない（ADMIN_ENTRY.episode_institution または ADMIN_ENTRY.transfer_of_care を使う）。死亡の詳細の記録には使わない（CLUSTER.death_details を使う）。">
 		>
 		["en"] = <
 			language = <[ISO_639-1::en]>
@@ -48,7 +48,7 @@ description
 		["original_namespace"] = <"org.openehr">
 		["original_publisher"] = <"openEHR Foundation">
 		["custodian_namespace"] = <"org.openehr">
-		["MD5-CAM-1.0.1"] = <"7bf043d01173adc1e1658e646aa9200f">
+		["MD5-CAM-1.0.1"] = <"ba68ff754185ff2257393c4c4bdf5331">
 		["build_uid"] = <"3546b641-4cf2-307c-8f3c-1c729100a554">
 	>
 
@@ -58,7 +58,24 @@ definition
 			ELEMENT[at0001] occurrences matches {0..1} matches {    -- Outcome
 				value matches {
 					DV_TEXT matches {*}
-					DV_CODED_TEXT matches {*}
+					DV_CODED_TEXT matches {
+						defining_code matches {
+							[local::
+							at0008,    -- Cured
+							at0009,    -- Improved
+							at0010,    -- In remission
+							at0011,    -- Unchanged
+							at0012,    -- Worsened
+							at0013,    -- Resolved with sequelae
+							at0014,    -- Died
+							at0015,    -- Discontinued
+							at0016,    -- Completed
+							at0017,    -- Ongoing
+							at0018,    -- Ruled out
+							at0019,    -- Other
+							at0020]    -- Unknown
+						}
+					}
 				}
 			}
 			ELEMENT[at0002] occurrences matches {0..1} matches {    -- Date of outcome
@@ -84,6 +101,11 @@ definition
 			ELEMENT[at0006] occurrences matches {0..1} matches {    -- Date care ended
 				value matches {
 					DV_DATE_TIME matches {*}
+				}
+			}
+			ELEMENT[at0021] occurrences matches {0..1} matches {    -- Reason care discontinued
+				value matches {
+					DV_TEXT matches {*}
 				}
 			}
 			ELEMENT[at0007] occurrences matches {0..1} matches {    -- Comment
@@ -130,41 +152,153 @@ ontology
 					text = <"Comment">
 					description = <"Additional narrative about the outcome or destination not captured in other fields.">
 				>
+				["at0008"] = <
+					text = <"Cured">
+					description = <"The condition has resolved completely.">
+				>
+				["at0009"] = <
+					text = <"Improved">
+					description = <"The condition has improved but has not resolved.">
+				>
+				["at0010"] = <
+					text = <"In remission">
+					description = <"Signs and symptoms have disappeared, but the condition may recur. Use for conditions, such as leukaemia, that are described as in remission rather than cured.">
+				>
+				["at0011"] = <
+					text = <"Unchanged">
+					description = <"The condition has not changed.">
+				>
+				["at0012"] = <
+					text = <"Worsened">
+					description = <"The condition has become worse.">
+				>
+				["at0013"] = <
+					text = <"Resolved with sequelae">
+					description = <"The condition has ended, leaving lasting after-effects.">
+				>
+				["at0014"] = <
+					text = <"Died">
+					description = <"The individual has died.">
+				>
+				["at0015"] = <
+					text = <"Discontinued">
+					description = <"Care for the condition by this provider was stopped before the condition resolved, including when care was handed over to another provider.">
+				>
+				["at0016"] = <
+					text = <"Completed">
+					description = <"The planned care for the condition was completed, whether or not the condition resolved.">
+				>
+				["at0017"] = <
+					text = <"Ongoing">
+					description = <"Care for the condition is continuing.">
+				>
+				["at0018"] = <
+					text = <"Ruled out">
+					description = <"The suspected condition was found not to be present.">
+				>
+				["at0019"] = <
+					text = <"Other">
+					description = <"An outcome not covered by the other values.">
+				>
+				["at0020"] = <
+					text = <"Unknown">
+					description = <"The outcome is not known.">
+				>
+				["at0021"] = <
+					text = <"Reason care discontinued">
+					description = <"">
+				>
 			>
 		>
 		["ja"] = <
 			items = <
 				["at0000"] = <
-					text = <"*Problem/Diagnosis outcome (en)">
-					description = <"*The outcome of a problem or diagnosis and of the care provided for it, and the destination of the individual, or of responsibility for their care, when that care ended. (en)">
+					text = <"プロブレム・診断の転帰">
+					description = <"プロブレムまたは診断と、それに対する診療の転帰、および、その診療が終わったときの対象者または診療の責任の行き先。">
 				>
 				["at0001"] = <
-					text = <"*Outcome (en)">
-					description = <"*How the problem or diagnosis, or the care provided for it, was concluded. (en)">
+					text = <"転帰">
+					description = <"プロブレムまたは診断、あるいはそれに対する診療が、どう決着したか。">
 				>
 				["at0002"] = <
-					text = <"*Date of outcome (en)">
-					description = <"*The date, or date and time, when the outcome was determined. (en)">
+					text = <"転帰日">
+					description = <"転帰が決まった日、または日時。">
 				>
 				["at0003"] = <
-					text = <"*Destination category (en)">
-					description = <"*The category of place or provider to which the individual, or the responsibility for their care, moved when care for the problem or diagnosis by this healthcare provider ended. (en)">
+					text = <"行き先の区分">
+					description = <"この医療提供者による診療が終わったときに、対象者、または診療の責任が移った先の区分。">
 				>
 				["at0004"] = <
-					text = <"*Destination details (en)">
-					description = <"*Details of the specific destination, such as the receiving organisation or addres (en)">
+					text = <"行き先の詳細">
+					description = <"移った先の具体的な情報（受け入れた医療機関・施設、住所など）。">
 				>
 				["at0005"] = <
-					text = <"*Date care started (en)">
-					description = <"*The date, or date and time, when care for this problem or diagnosis was started by the healthcare provider. (en)">
+					text = <"診療開始日">
+					description = <"このプロブレムまたは診断に対する診療を、医療提供者が始めた日、または日時。">
 				>
 				["at0006"] = <
-					text = <"*Date care ended (en)">
-					description = <"*The date, or date and time, when care for this problem or diagnosis was ended by the healthcare provider. (en)">
+					text = <"診療終了日">
+					description = <"このプロブレムまたは診断に対する診療を、医療提供者が終えた日、または日時。">
 				>
 				["at0007"] = <
-					text = <"*Comment (en)">
-					description = <"*Additional narrative about the outcome or destination not captured in other fields. (en)">
+					text = <"コメント">
+					description = <"ほかの項目に入らない、転帰または行き先についての補足。">
+				>
+				["at0008"] = <
+					text = <"*Cured (en)">
+					description = <"*The condition has resolved completely. (en)">
+				>
+				["at0009"] = <
+					text = <"*Improved (en)">
+					description = <"*The condition has improved but has not resolved. (en)">
+				>
+				["at0010"] = <
+					text = <"*In remission (en)">
+					description = <"*Signs and symptoms have disappeared, but the condition may recur. Use for conditions, such as leukaemia, that are described as in remission rather than cured. (en)">
+				>
+				["at0011"] = <
+					text = <"*Unchanged (en)">
+					description = <"*The condition has not changed. (en)">
+				>
+				["at0012"] = <
+					text = <"*Worsened (en)">
+					description = <"*The condition has become worse. (en)">
+				>
+				["at0013"] = <
+					text = <"*Resolved with sequelae (en)">
+					description = <"*The condition has ended, leaving lasting after-effects. (en)">
+				>
+				["at0014"] = <
+					text = <"*Died (en)">
+					description = <"*The individual has died. (en)">
+				>
+				["at0015"] = <
+					text = <"*Discontinued (en)">
+					description = <"*Care for the condition by this provider was stopped before the condition resolved, including when care was handed over to another provider. (en)">
+				>
+				["at0016"] = <
+					text = <"*Completed (en)">
+					description = <"*The planned care for the condition was completed, whether or not the condition resolved. (en)">
+				>
+				["at0017"] = <
+					text = <"*Ongoing (en)">
+					description = <"*Care for the condition is continuing. (en)">
+				>
+				["at0018"] = <
+					text = <"*Ruled out (en)">
+					description = <"*The suspected condition was found not to be present. (en)">
+				>
+				["at0019"] = <
+					text = <"*Other (en)">
+					description = <"*An outcome not covered by the other values. (en)">
+				>
+				["at0020"] = <
+					text = <"*Unknown (en)">
+					description = <"*The outcome is not known. (en)">
+				>
+				["at0021"] = <
+					text = <"*Reason care discontinued (en)">
+					description = <"">
 				>
 			>
 		>
