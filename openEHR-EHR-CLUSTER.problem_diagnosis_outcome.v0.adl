@@ -30,7 +30,7 @@ description
 			language = <[ISO_639-1::ja]>
 			purpose = <"プロブレムまたは診断と、それに対する医療提供者の診療が、どう終わったかと、対象者またはその診療がどこへ移ったかを記録する。">
 			keywords = <"転帰, 治ゆ, 治癒, 軽快, 寛解, 死亡, 中止, 行き先, 転医, 転院, 退院, 退院先", ...>
-			copyright = <"© openEHR Foundation">
+			copyright = <"*© openEHR Foundation (en)">
 			use = <"EVALUATION.problem_diagnosis の「詳細記録」スロットの中で、プロブレムまたは診断の転帰を記録するために使う。「転帰」には、病気またはその診療がどう決着したか（治ゆ、軽快、死亡、中止など）を記録する。「行き先の区分」と「行き先の詳細」には、転帰とは別に、対象者または診療の責任がどこへ移ったか（自宅等への退院、慢性期の病院への転院など）を記録する。値の並びはあえて広く取っている。保険請求の転帰区分など、場面ごとに要る値にテンプレートで絞る。">
 			misuse = <"プロブレムまたは診断のいまの臨床的な状態の記録には使わない（CLUSTER.problem_qualifier を使う）。目標とその達成の記録には使わない（EVALUATION.goal を使う）。診療のエピソードや入院全体の転帰・退院先の記録には使わない（ADMIN_ENTRY.episode_institution または ADMIN_ENTRY.transfer_of_care を使う）。死亡の詳細の記録には使わない（CLUSTER.death_details を使う）。">
 		>
@@ -38,6 +38,7 @@ description
 			language = <[ISO_639-1::en]>
 			purpose = <"To record how a problem or diagnosis, and the care provided for it by a healthcare provider, came to an end, and where the individual or their care went next.">
 			keywords = <"outcome, resolution, cured, improved, remission, died, discontinued, destination, transfer, discharge, disposition", ...>
+			copyright = <"© openEHR Foundation">
 			use = <"Use to record the outcome of a problem or diagnosis within the 'Specific details' SLOT of EVALUATION.problem_diagnosis. 'Outcome' records how the condition or its care concluded (for example cured, improved, died, discontinued). 'Destination category' and 'Destination details' record, independently of the outcome, where the individual or the responsibility for their care moved (for example discharge home or transfer to a long-term care hospital). The value sets are deliberately broad; constrain them in templates to the values each use case needs, such as the outcome categories of health insurance claims.">
 			misuse = <"Not to be used to record the current clinical status of a problem or diagnosis – use CLUSTER.problem_qualifier. Not to be used to record goals and whether they were achieved – use EVALUATION.goal. Not to be used to record the outcome or discharge destination of a whole episode of care or admission – use ADMIN_ENTRY.episode_institution or ADMIN_ENTRY.transfer_of_care. Not to be used to record details of a death – use CLUSTER.death_details.">
 		>
@@ -48,7 +49,7 @@ description
 		["original_namespace"] = <"org.openehr">
 		["original_publisher"] = <"openEHR Foundation">
 		["custodian_namespace"] = <"org.openehr">
-		["MD5-CAM-1.0.1"] = <"a75dee492cbd03b60f1d306c0b57dfdb">
+		["MD5-CAM-1.0.1"] = <"af2e669b2f4ba41f1a70a56810e5a845">
 		["build_uid"] = <"3546b641-4cf2-307c-8f3c-1c729100a554">
 	>
 
