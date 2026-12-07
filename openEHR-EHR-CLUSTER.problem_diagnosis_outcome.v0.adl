@@ -48,7 +48,7 @@ description
 		["original_namespace"] = <"org.openehr">
 		["original_publisher"] = <"openEHR Foundation">
 		["custodian_namespace"] = <"org.openehr">
-		["MD5-CAM-1.0.1"] = <"4d1a8f45dcd5c38c03ec410c501fa555">
+		["MD5-CAM-1.0.1"] = <"9232b534af95ad2ff52556feaa418364">
 		["build_uid"] = <"3546b641-4cf2-307c-8f3c-1c729100a554">
 	>
 
@@ -458,36 +458,36 @@ ontology
 					description = <"行き先が分からない。">
 				>
 				["at0034"] = <
-					text = <"*Patient or family decision (en)">
-					description = <"*Care was discontinued at the request of the individual or their family, including self-discharge against medical advice. (en)">
+					text = <"本人・家族の意思">
+					description = <"本人または家族の希望で、診療をやめた。医療者の勧めに反する自己中止・自己退院を含む。">
 				>
 				["at0035"] = <
-					text = <"*Loss to follow-up (en)">
-					description = <"*The individual stopped attending or could no longer be contacted. (en)">
+					text = <"受診の途絶">
+					description = <"来院しなくなった、または連絡が取れなくなった。">
 				>
 				["at0036"] = <
-					text = <"*Breakdown of the care relationship (en)">
-					description = <"*Care could not be continued because of the individual's conduct, such as violence, verbal abuse or other disruptive behaviour. (en)">
+					text = <"診療関係の破綻">
+					description = <"暴力、暴言、迷惑行為など、対象者の行為のために、診療を続けられなくなった。">
 				>
 				["at0037"] = <
-					text = <"*Unpaid medical fees (en)">
-					description = <"*Care was not continued because medical fees remained unpaid. (en)">
+					text = <"医療費の不払い">
+					description = <"医療費が支払われないため、診療を続けなかった。">
 				>
 				["at0038"] = <
-					text = <"*Clinical decision (en)">
-					description = <"*The clinician stopped care for clinical reasons, for example adverse effects, lack of effect, or the indication no longer applying. (en)">
+					text = <"医学的判断">
+					description = <"副作用、効果が無い、適応が無くなったなど、医学的な理由で、医療者が診療をやめた。">
 				>
 				["at0039"] = <
-					text = <"*Administrative reason (en)">
-					description = <"*Care was discontinued for reasons of the healthcare provider, for example departure of the responsible clinician or closure of a service. (en)">
+					text = <"運営上の理由">
+					description = <"担当医の退職、診療科の閉鎖など、医療提供者の事情で、診療をやめた。">
 				>
 				["at0040"] = <
-					text = <"*Other (en)">
-					description = <"*A reason not covered by the other values. (en)">
+					text = <"その他">
+					description = <"ほかの値にあてはまらない理由。">
 				>
 				["at0041"] = <
-					text = <"*Unknown (en)">
-					description = <"*The reason is not known. (en)">
+					text = <"不明">
+					description = <"理由が分からない。">
 				>
 			>
 		>
