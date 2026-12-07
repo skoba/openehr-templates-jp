@@ -48,7 +48,7 @@ description
 		["original_namespace"] = <"org.openehr">
 		["original_publisher"] = <"openEHR Foundation">
 		["custodian_namespace"] = <"org.openehr">
-		["MD5-CAM-1.0.1"] = <"afada79ce51275e43c74e467f2623f2e">
+		["MD5-CAM-1.0.1"] = <"a75dee492cbd03b60f1d306c0b57dfdb">
 		["build_uid"] = <"3546b641-4cf2-307c-8f3c-1c729100a554">
 	>
 
@@ -167,7 +167,7 @@ ontology
 				>
 				["at0004"] = <
 					text = <"Destination details">
-					description = <"Details of the specific destination, such as the receiving organisation or addres">
+					description = <"Details of the specific destination, such as the receiving organisation or address.">
 				>
 				["at0005"] = <
 					text = <"Date care started">
@@ -339,7 +339,7 @@ ontology
 				>
 				["at0004"] = <
 					text = <"行き先の詳細">
-					description = <"移った先の具体的な情報（受け入れた医療機関・施設、住所など）。">
+					description = <"*Details of the specific destination, such as the receiving organisation or address. (en)">
 				>
 				["at0005"] = <
 					text = <"診療開始日">
