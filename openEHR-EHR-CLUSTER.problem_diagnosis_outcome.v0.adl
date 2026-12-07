@@ -49,7 +49,7 @@ description
 		["original_namespace"] = <"org.openehr">
 		["original_publisher"] = <"openEHR Foundation">
 		["custodian_namespace"] = <"org.openehr">
-		["MD5-CAM-1.0.1"] = <"d33346e9e4d9a62dd69b10d46b3773a8">
+		["MD5-CAM-1.0.1"] = <"7d56c656b527e36d477fff25c4cb8b07">
 		["build_uid"] = <"3546b641-4cf2-307c-8f3c-1c729100a554">
 	>
 
@@ -177,12 +177,12 @@ ontology
 				["at0005"] = <
 					text = <"Date care started">
 					description = <"The date, or date and time, when care for this problem or diagnosis was started by the healthcare provider.">
-					comment = <"It is the date when this healthcare provider started care for the problem or diagnosis as a benefit covered by health insurance.">
+					comment = <"This is not the date of onset or the date of clinical recognition of the condition, which are recorded in EVALUATION.problem_diagnosis. It is the date when this healthcare provider started care for the problem or diagnosis as a benefit covered by health insurance.">
 				>
 				["at0006"] = <
 					text = <"Date care ended">
 					description = <"The date, or date and time, when care for this problem or diagnosis was ended by the healthcare provider.">
-					comment = <"It will often be the same as 'Date of outcome'. It means the date when care for the problem or diagnosis as a benefit covered by health insurance ended.">
+					comment = <"This is not necessarily the date of resolution of the condition, which is recorded in EVALUATION.problem_diagnosis. It will often be the same as 'Date of outcome'. It means the date when care for the problem or diagnosis as a benefit covered by health insurance ended.">
 				>
 				["at0007"] = <
 					text = <"Comment">
@@ -357,12 +357,12 @@ ontology
 				["at0005"] = <
 					text = <"診療開始日">
 					description = <"このプロブレムまたは診断に対する診療を、医療提供者が始めた日、または日時。">
-					comment = <"*It is the date when this healthcare provider started care for the problem or diagnosis as a benefit covered by health insurance. (en)">
+					comment = <"この医療提供者が、そのプロブレムまたは診断に対して保険の給付として診療を始めた日である。発症日や臨床的に認識された日時はEVALUATION.problem_diagnosis に記録する。">
 				>
 				["at0006"] = <
 					text = <"診療終了日">
 					description = <"このプロブレムまたは診断に対する診療を、医療提供者が終えた日、または日時。">
-					comment = <"*It will often be the same as 'Date of outcome'. It means the date when care for the problem or diagnosis as a benefit covered by health insurance ended. (en)">
+					comment = <"医療保険上の給付としての診療が終了した日を意味し、病気が治癒した日とは限らない。病気が治癒した日などは EVALUATION.problem_diagnosis に記録する。「転帰日」と同じ日になることが多い。">
 				>
 				["at0007"] = <
 					text = <"コメント">
