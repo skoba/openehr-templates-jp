@@ -49,7 +49,7 @@ description
 		["original_namespace"] = <"org.openehr">
 		["original_publisher"] = <"openEHR Foundation">
 		["custodian_namespace"] = <"org.openehr">
-		["MD5-CAM-1.0.1"] = <"786835a979a876032dc24c9905110e33">
+		["MD5-CAM-1.0.1"] = <"3a742c5c8d5de4e4290758bdb8a44550">
 		["build_uid"] = <"3546b641-4cf2-307c-8f3c-1c729100a554">
 	>
 
@@ -337,7 +337,7 @@ ontology
 				["at0001"] = <
 					text = <"転帰">
 					description = <"プロブレムまたは診断、あるいはそれに対する診療が、どう決着したか。">
-					comment = <"*Coding with the internal value set is preferred. Record where the individual or their care moved in 'Destination category', and why care was discontinued in 'Reason care discontinued', not here. 'In remission' is distinct from 'Cured': use it for conditions, such as leukaemia, that are described as in remission rather than cured. The current clinical status of the problem or diagnosis, including the depth of remission, is recorded in CLUSTER.problem_qualifier. Free text may be used where the outcome is better expressed as narrative, for example: 'The cough persisted but improved after two weeks'. (en)">
+					comment = <"コード化することが望ましいため、内部コードを設定した。対象者や診療がどこへ移ったかは「行き先の区分」に、診療をやめた理由は「中止の理由」に記録し、ここには記録しない。「寛解」は「治ゆ」とは別の値で、白血病のように、治ゆではなく寛解と言う病気に使う。寛解の深さを含む、プロブレムまたは診断のいまの臨床的な状態は、CLUSTER.problem_qualifier に記録する。文章のほうが合う転帰は、自由記載でよい。例：咳が続いたが、2 週間後に軽快した。">
 				>
 				["at0002"] = <
 					text = <"転帰日">
