@@ -11,8 +11,8 @@ language
 			language = <[ISO_639-1::ja]>
 			author = <
 				["name"] = <"Shinji KOBAYASHI">
-				["email"] = <"skoba@moss.gr.jp">
 				["organisation"] = <"NPO openEHR Japan">
+				["email"] = <"skoba@moss.gr.jp">
 			>
 		>
 	>
@@ -48,8 +48,8 @@ description
 		["original_namespace"] = <"org.openehr">
 		["original_publisher"] = <"openEHR Foundation">
 		["custodian_namespace"] = <"org.openehr">
+		["MD5-CAM-1.0.1"] = <"7bf043d01173adc1e1658e646aa9200f">
 		["build_uid"] = <"3546b641-4cf2-307c-8f3c-1c729100a554">
-		["MD5-CAM-1.0.1"] = <"194c2bb62a1aad14a18472f1d5ffa2c4">
 	>
 
 definition
@@ -75,6 +75,21 @@ definition
 			allow_archetype CLUSTER[at0004] occurrences matches {0..*} matches {    -- Destination details
 				include
 					archetype_id/value matches {/.*/}
+			}
+			ELEMENT[at0005] occurrences matches {0..1} matches {    -- Date care started
+				value matches {
+					DV_DATE_TIME matches {*}
+				}
+			}
+			ELEMENT[at0006] occurrences matches {0..1} matches {    -- Date care ended
+				value matches {
+					DV_DATE_TIME matches {*}
+				}
+			}
+			ELEMENT[at0007] occurrences matches {0..1} matches {    -- Comment
+				value matches {
+					DV_TEXT matches {*}
+				}
 			}
 		}
 	}
@@ -103,6 +118,18 @@ ontology
 					text = <"Destination details">
 					description = <"Details of the specific destination, such as the receiving organisation or addres">
 				>
+				["at0005"] = <
+					text = <"Date care started">
+					description = <"The date, or date and time, when care for this problem or diagnosis was started by the healthcare provider.">
+				>
+				["at0006"] = <
+					text = <"Date care ended">
+					description = <"The date, or date and time, when care for this problem or diagnosis was ended by the healthcare provider.">
+				>
+				["at0007"] = <
+					text = <"Comment">
+					description = <"Additional narrative about the outcome or destination not captured in other fields.">
+				>
 			>
 		>
 		["ja"] = <
@@ -126,6 +153,18 @@ ontology
 				["at0004"] = <
 					text = <"*Destination details (en)">
 					description = <"*Details of the specific destination, such as the receiving organisation or addres (en)">
+				>
+				["at0005"] = <
+					text = <"*Date care started (en)">
+					description = <"*The date, or date and time, when care for this problem or diagnosis was started by the healthcare provider. (en)">
+				>
+				["at0006"] = <
+					text = <"*Date care ended (en)">
+					description = <"*The date, or date and time, when care for this problem or diagnosis was ended by the healthcare provider. (en)">
+				>
+				["at0007"] = <
+					text = <"*Comment (en)">
+					description = <"*Additional narrative about the outcome or destination not captured in other fields. (en)">
 				>
 			>
 		>
