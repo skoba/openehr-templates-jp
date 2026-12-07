@@ -30,7 +30,7 @@ description
 			language = <[ISO_639-1::ja]>
 			purpose = <"プロブレムまたは診断と、それに対する医療提供者の診療が、どう終わったかと、対象者またはその診療がどこへ移ったかを記録する。">
 			keywords = <"転帰, 治ゆ, 治癒, 軽快, 寛解, 死亡, 中止, 行き先, 転医, 転院, 退院, 退院先", ...>
-			copyright = <"*© openEHR Foundation (en)">
+			copyright = <"© openEHR Foundation">
 			use = <"EVALUATION.problem_diagnosis の「詳細記録」スロットの中で、プロブレムまたは診断の転帰を記録するために使う。「転帰」には、病気またはその診療がどう決着したか（治ゆ、軽快、死亡、中止など）を記録する。「行き先の区分」と「行き先の詳細」には、転帰とは別に、対象者または診療の責任がどこへ移ったか（自宅等への退院、慢性期の病院への転院など）を記録する。値の並びはあえて広く取っている。保険請求の転帰区分など、場面ごとに要る値にテンプレートで絞る。">
 			misuse = <"プロブレムまたは診断のいまの臨床的な状態の記録には使わない（CLUSTER.problem_qualifier を使う）。目標とその達成の記録には使わない（EVALUATION.goal を使う）。診療のエピソードや入院全体の転帰・退院先の記録には使わない（ADMIN_ENTRY.episode_institution または ADMIN_ENTRY.transfer_of_care を使う）。死亡の詳細の記録には使わない（CLUSTER.death_details を使う）。">
 		>
@@ -49,7 +49,7 @@ description
 		["original_namespace"] = <"org.openehr">
 		["original_publisher"] = <"openEHR Foundation">
 		["custodian_namespace"] = <"org.openehr">
-		["MD5-CAM-1.0.1"] = <"d2ccae4e69244b5960b9d29c1b9ee1fb">
+		["MD5-CAM-1.0.1"] = <"786835a979a876032dc24c9905110e33">
 		["build_uid"] = <"3546b641-4cf2-307c-8f3c-1c729100a554">
 	>
 
@@ -157,7 +157,7 @@ ontology
 				["at0001"] = <
 					text = <"Outcome">
 					description = <"How the problem or diagnosis, or the care provided for it, was concluded.">
-					comment = <" Coding with the internal value set is preferred. Record where the individual or their care moved in 'Destination category', and why care was discontinued in 'Reason care discontinued', not here. 'In remission' is distinct from 'Cured': use it for conditions, such as leukaemia, that are described as in remission rather than cured. The current clinical status of the problem or diagnosis, including the depth of remission, is recorded in CLUSTER.problem_qualifier. Free text may be used where the outcome is better expressed as narrative, for example: 'The cough persisted but improved after two weeks'.">
+					comment = <"Coding with the internal value set is preferred. Record where the individual or their care moved in 'Destination category', and why care was discontinued in 'Reason care discontinued', not here. 'In remission' is distinct from 'Cured': use it for conditions, such as leukaemia, that are described as in remission rather than cured. The current clinical status of the problem or diagnosis, including the depth of remission, is recorded in CLUSTER.problem_qualifier. Free text may be used where the outcome is better expressed as narrative, for example: 'The cough persisted but improved after two weeks'.">
 				>
 				["at0002"] = <
 					text = <"Date of outcome">
@@ -337,7 +337,7 @@ ontology
 				["at0001"] = <
 					text = <"転帰">
 					description = <"プロブレムまたは診断、あるいはそれに対する診療が、どう決着したか。">
-					comment = <"内部の値の並びでコード化することが望ましい。対象者や診療がどこへ移ったかは「行き先の区分」に、診療をやめた理由は「中止の理由」に記録し、ここには記録しない。「寛解」は「治ゆ」とは別の値で、白血病のように、治ゆではなく寛解と言う病気に使う。寛解の深さを含む、プロブレムまたは診断のいまの臨床的な状態は、CLUSTER.problem_qualifier に記録する。文章のほうが合う転帰は、自由記載でよい。例：咳が続いたが、2 週間後に軽快した。">
+					comment = <"*Coding with the internal value set is preferred. Record where the individual or their care moved in 'Destination category', and why care was discontinued in 'Reason care discontinued', not here. 'In remission' is distinct from 'Cured': use it for conditions, such as leukaemia, that are described as in remission rather than cured. The current clinical status of the problem or diagnosis, including the depth of remission, is recorded in CLUSTER.problem_qualifier. Free text may be used where the outcome is better expressed as narrative, for example: 'The cough persisted but improved after two weeks'. (en)">
 				>
 				["at0002"] = <
 					text = <"転帰日">
