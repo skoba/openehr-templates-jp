@@ -34,7 +34,7 @@ description
 		["original_namespace"] = <"org.openehr">
 		["original_publisher"] = <"openEHR Foundation">
 		["custodian_namespace"] = <"org.openehr">
-		["MD5-CAM-1.0.1"] = <"e75e9e9dedec3f99d38233cd0031c230">
+		["MD5-CAM-1.0.1"] = <"ff6174063b3e5d6ef07f4d0124b0013c">
 		["build_uid"] = <"d8c1f490-1f9c-3968-ba1e-369e55c8ca75">
 	>
 
@@ -69,7 +69,7 @@ definition
 							DV_DATE matches {*}
 						}
 					}
-					allow_archetype CLUSTER[at0007] occurrences matches {0..*} matches {    -- Insurance
+					allow_archetype CLUSTER[at0007] occurrences matches {0..1} matches {    -- Insurance
 						include
 							archetype_id/value matches {/.*/}
 					}
@@ -173,7 +173,7 @@ ontology
 		["ja"] = <
 			items = <
 				["at0000"] = <
-					text = <"*Coverage (en)">
+					text = <"保険・公費の適用">
 					description = <"特定の期間に、対象者の医療に適用される保険と公費の組み合わせ。">
 				>
 				["at0001"] = <
