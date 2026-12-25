@@ -14,8 +14,8 @@
         <other_details id="original_namespace"></other_details>
         <other_details id="original_publisher"></other_details>
         <other_details id="custodian_namespace"></other_details>
-        <other_details id="sem_ver">0.2.0</other_details>
-        <other_details id="build_uid">357a0616-79a0-4a52-92de-e5899965d377</other_details>
+        <other_details id="sem_ver">0.2.1</other_details>
+        <other_details id="build_uid">130f7e57-44d0-4761-813b-02c594d36a65</other_details>
         <other_details id="MD5-CAM-1.0.1">0be8d3313d48ce2256ebfe6b3996ea2e</other_details>
         <other_details id="PARENT:MD5-CAM-1.0.1">45E854C074D1195F3280B279C265B7C7</other_details>
         <details>
@@ -1186,18 +1186,6 @@
                                                         <code_list>at0076</code_list>
                                                     </children>
                                                 </attributes>
-                                            </children>
-                                            <children xsi:type="C_COMPLEX_OBJECT">
-                                                <rm_type_name>DV_TEXT</rm_type_name>
-                                                <occurrences>
-                                                    <lower_included>true</lower_included>
-                                                    <upper_included>true</upper_included>
-                                                    <lower_unbounded>false</lower_unbounded>
-                                                    <upper_unbounded>false</upper_unbounded>
-                                                    <lower>1</lower>
-                                                    <upper>1</upper>
-                                                </occurrences>
-                                                <node_id></node_id>
                                             </children>
                                         </attributes>
                                     </children>
