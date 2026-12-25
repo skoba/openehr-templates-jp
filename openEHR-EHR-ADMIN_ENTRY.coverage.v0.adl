@@ -34,18 +34,29 @@ description
 		["original_namespace"] = <"org.openehr">
 		["original_publisher"] = <"openEHR Foundation">
 		["custodian_namespace"] = <"org.openehr">
+		["MD5-CAM-1.0.1"] = <"e75e9e9dedec3f99d38233cd0031c230">
 		["build_uid"] = <"d8c1f490-1f9c-3968-ba1e-369e55c8ca75">
-		["MD5-CAM-1.0.1"] = <"a65342e9d97ee0df62e452128b446653">
 	>
 
 definition
-	ADMIN_ENTRY[at0000] matches {    -- coverage
+	ADMIN_ENTRY[at0000] matches {    -- Coverage
 		data matches {
 			ITEM_TREE[at0001] matches {    -- Item tree
 				items cardinality matches {0..*; unordered} matches {
 					ELEMENT[at0003] occurrences matches {0..1} matches {    -- Coverage category
 						value matches {
-							DV_CODED_TEXT matches {*}
+							DV_CODED_TEXT matches {
+								defining_code matches {
+									[local::
+									at0012,    -- Insurance only
+									at0013,    -- Public subsidy only
+									at0014,    -- Insurance with public subsidy
+									at0015,    -- Workers' compensation
+									at0016,    -- Motor vehicle liability insurance
+									at0017,    -- Self-pay (no coverage)
+									at0018]    -- Other
+								}
+							}
 						}
 					}
 					ELEMENT[at0005] occurrences matches {0..1} matches {    -- Valid from
@@ -90,7 +101,7 @@ ontology
 		["en"] = <
 			items = <
 				["at0000"] = <
-					text = <"coverage">
+					text = <"Coverage">
 					description = <"A combination of insurance and public subsidy that applies to the healthcare of an individual during a specified period.">
 				>
 				["at0001"] = <
@@ -129,12 +140,40 @@ ontology
 					text = <"Extension">
 					description = <"">
 				>
+				["at0012"] = <
+					text = <"Insurance only">
+					description = <"">
+				>
+				["at0013"] = <
+					text = <"Public subsidy only">
+					description = <"">
+				>
+				["at0014"] = <
+					text = <"Insurance with public subsidy">
+					description = <"">
+				>
+				["at0015"] = <
+					text = <"Workers' compensation">
+					description = <"">
+				>
+				["at0016"] = <
+					text = <"Motor vehicle liability insurance">
+					description = <"">
+				>
+				["at0017"] = <
+					text = <"Self-pay (no coverage)">
+					description = <"">
+				>
+				["at0018"] = <
+					text = <"Other">
+					description = <"">
+				>
 			>
 		>
 		["ja"] = <
 			items = <
 				["at0000"] = <
-					text = <"保険・公費の適用">
+					text = <"*Coverage (en)">
 					description = <"特定の期間に、対象者の医療に適用される保険と公費の組み合わせ。">
 				>
 				["at0001"] = <
@@ -171,6 +210,34 @@ ontology
 				>
 				["at0011"] = <
 					text = <"Extension">
+					description = <"">
+				>
+				["at0012"] = <
+					text = <"保険のみ">
+					description = <"">
+				>
+				["at0013"] = <
+					text = <"公費のみ">
+					description = <"">
+				>
+				["at0014"] = <
+					text = <"保険と公費の併用">
+					description = <"">
+				>
+				["at0015"] = <
+					text = <"労災">
+					description = <"">
+				>
+				["at0016"] = <
+					text = <"自賠責">
+					description = <"">
+				>
+				["at0017"] = <
+					text = <"自費(適用保険なし)">
+					description = <"">
+				>
+				["at0018"] = <
+					text = <"その他">
 					description = <"">
 				>
 			>
