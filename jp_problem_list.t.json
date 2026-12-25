@@ -20,8 +20,8 @@
       "original_publisher" : "",
       "custodian_namespace" : "",
       "sem_ver" : "0.1.0",
-      "build_uid" : "",
-      "MD5-CAM-1.0.1" : "0be8d3313d48ce2256ebfe6b3996ea2e",
+      "build_uid" : "8dbea4d3-8115-4574-9dc2-e0febab483bd",
+      "MD5-CAM-1.0.1" : "1df12813fd01b7081afc68ff3ab7e547",
       "PARENT:MD5-CAM-1.0.1" : "45E854C074D1195F3280B279C265B7C7"
     },
     "details" : {
@@ -130,6 +130,21 @@
           "codeString" : "es"
         },
         "keywords" : [ ],
+        "originalResourceUri" : { },
+        "otherDetails" : { }
+      },
+      "ja" : {
+        "@type" : "RESOURCE_DESCRIPTION_ITEM",
+        "language" : {
+          "terminologyId" : {
+            "value" : "ISO_639-1"
+          },
+          "codeString" : "ja"
+        },
+        "purpose" : "判明した診断、対象者が抱えたプロブレム、過去に実施した処置を、一覧として管理し、永続的に記録するため。これらは臨床上の意思決定やケアの提供に影響することがある。",
+        "keywords" : [ "プロブレム", "リスト", "診断", "診断名", "処置", "プロブレムリスト", "病名", "既往歴" ],
+        "use" : "判明した診断、対象者が抱えたプロブレム、過去に実施した処置を、一覧として管理し、永続的に記録するために用いる。あるいは、既往歴について、既知の除外診断を明示的に述べる記述や、情報の欠落を述べる記述を記録するために用いる。\r\n\r\nこの一覧は、情報交換のための最新の既往歴データの情報源として、また意思決定支援の基盤としても利用できる。\r\n\r\nこの一覧は、次の3種類の記述で構成できる。それぞれを特定のarchetypeで表す。\r\n- プロブレム、診断、過去の処置があることを肯定的に述べる記述は、EVALUATION.problem_diagnosis archetype、ACTION.procedure archetypeの一方または両方を用いて記録する。または\r\n- プロブレム、診断、過去の処置が除外されることを明示的に述べる記述は、専用の EVALUATION.exclusion-problem_diagnosis archetypeまたは EVALUATION.exclusion-procedure archetypeを用いて記録できる。例：「重要なプロブレムや診断なし」「重要な手術や処置の既往なし」。または\r\n- 情報が得られないこと、つまり、プロブレム、診断、実施した処置があるとも、ないとも明示的に述べられないことは、EVALUATION.absence archetypeを用いて記録できる。\r\n\r\nこのリストを正確に保ち、意思決定支援や情報交換の基盤として安全に使えるようにするには、プロブレムリストを、臨床システムが業務ルールだけで自動的に管理するのではなく、健康記録に責任を持つ医療従事者が精査して管理することが望ましい。\r\n\r\n閉じた臨床システムでは、このプロブレムリストの情報の出所は、本COMPOSITIONとその内容の版管理によって管理でき、さらにシステムによる監査証跡を併用することもできると想定している。\r\n\r\nケア対象者ごとにプロブレムリストが一つだけあるのが理想かもしれない。しかし分散した環境では、一人のケア対象者に複数のプロブレムリストがあり、それぞれが特定の医療従事者、ケアエピソード、その他の文脈に合わせて管理され、優先順位を付けられると考えるのが現実的である。例えば、プライマリケアの医療従事者向けのプロブレムリストは、外科専門医が利用するものや、入院中に参照するものとは、構成が大きく異なることがある。プライマリケアでは、プロブレムや診断がアクティブかインアクティブかでプロブレムリストを整理するのが一般的である。専門医は、自分の専門領域に関わる主病名と、そうでない副病名とに分けて整理された一覧を好むことがある。入院では、当面の看護上の優先事項に関わる課題が加わることがあるが、これらは退院して帰宅すれば関係がなくなる。こうした目的のために、プロブレム・診断archetypeには「状態」SLOT があり、そこに入れるarchetypeを用いると、臨床システムは、システムを使う医療従事者の好みに合わせてプロブレムリストを整理できる。その際、文脈に依存したこれらの状態のラベルを、ほかの臨床場面に持ち込んだり、永続的に保持したりすることはない。\r\n\r\n本archetypeは通常、一覧として永続的に管理する。しかし、エピソード単位のケアの中で一覧を用い、正確に記録するために文脈などの属性を追加する必要がある場合もある。openEHR 参照モデルでは現在、文脈（context）を記録できるのはイベント型の COMPOSITION archetypeだけである。そのため本archetypeは、永続型ではなくイベント型の COMPOSITION としてモデル化し、柔軟に使えるようにしている。これにより、ケアエピソードごとのプロブレムリストを安全に管理する臨床システムもあれば、本COMPOSITION を永続的に振る舞うように実装する臨床システムもあってよい。",
+        "copyright" : "© openEHR Foundation",
         "originalResourceUri" : { },
         "otherDetails" : { }
       }
@@ -252,7 +267,8 @@
           "text" : "jp_problem_list",
           "description" : "Ένας επίμονος και διαχειριζόμενος κατάλογος οποιουδήποτε συνδυασμού διαγνώσεων, προβλημάτων ή / και διαδικασιών που μπορεί να επηρεάσουν τη λήψη κλινικών αποφάσεων και την παροχή φροντίδας για το υποκείμενο της φροντίδας."
         }
-      }
+      },
+      "ja" : { }
     },
     "termBindings" : { },
     "terminologyExtracts" : { },
@@ -278,7 +294,81 @@
       "otherDetails" : {
         "PARENT:MD5-CAM-1.0.1" : "8367D4F2CF2BA5BE59DC4442FD28C085"
       },
-      "details" : { }
+      "details" : {
+        "de" : {
+          "@type" : "RESOURCE_DESCRIPTION_ITEM",
+          "language" : {
+            "terminologyId" : {
+              "value" : "ISO_639-1"
+            },
+            "codeString" : "de"
+          },
+          "purpose" : "Zum Bereitstellen von Rahmen und einer Designanleitung für die konsistente Modellierung von Inhalten in einem Template für eine Problemliste.",
+          "keywords" : [ "Problem", "Diagnose", "Ausschluss", "Fehlen", "Abwesenheit", "bekannt", "Liste", "Diagnosen", "Prozedur" ],
+          "use" : "Verwenden Sie diesen Archetyp, um einen Rahmen und eine Entwurfsanleitung für die konsistente Modellierung von Inhalten in einem Template für eine Problemliste als persistente und verwaltete Liste einer beliebigen Kombination von Diagnosen, Problemen und / oder Prozeduren bereitzustellen. Diese Liste kann einen Einfluss auf die klinische Entscheidungsfindung und die gesundheitliche Versorgung von Patienten haben.\r\n\r\nDieser Archetyp soll in der COMPOSITION.problem_list oder als eine Komponente anderer COMPOSITION-Archetypen verwendet werden. Zum Beispiel: komplexe Dokumente wie ein Entlassungsbericht oder eine Überweisung.\r\n\r\nDiese Liste kann aus drei Arten von Statements bestehen, die jeweils durch bestimmte Archetypen dargestellt werden:\r\n- Positive Aussagen über das Vorhandensein von Problemen, Diagnosen oder vorausgegangenen Prozeduren werden mit den Archetypen EVALUATION.problem_diagnosis und / oder ACTION.procedure dargestellt; \r\nODER\r\n- Positive Aussagen über den Ausschluss von Problemen, Diagnosen oder vorausgegangenen Prozeduren können mit spezifischem Archetyp EVALUATION.exclusion_global dargestellt werden - zum Beispiel: \"Keine relevante Probleme oder Diagnosen\" und / oder \"Keine Vorgeschichte relevanter Operationen oder Prozeduren\"; \r\nODER\r\n- Aussagen, dass keine Informationen verfügbar sind - weder das ein Problem, eine Diagnose oder eine durchgeführte Prozedur vorliegt, noch ein Ausschluss dessen - dies kann mit dem Archetyp EVALUATION.absence dargestellt werden.\r\n\r\nWährend es ideal sein kann, nur eine Problemliste für jeden Patienten zu haben, ist es realistischer zu erwarten, dass in einer verteilten Umgebung mehrere Problemlisten für eine einzelne Person nebeneinander existieren können. Jede Problemliste wird für einen bestimmten Kliniker, eine bestimmte Pflegephase oder einen anderen Kontext verwaltet und priorisiert. Eine Problemliste für einen Hausarzt kann beispielsweise eine ganz andere Konfiguration haben als die, die für einen Facharzt nützlich oder als Referenz während eines stationären Aufenthalts im Krankenhaus geführt ist. In der Grundversorgung ist es üblich, die Problemliste anhand aktiver oder inaktiver Probleme / Diagnosen zu organisieren. Fachärzte ziehen es möglicherweise vor, ihre Liste nach Primärdiagnosen zu ordnen, die sich auf ihr spezifisches Fach beziehen, und nach Sekundärdiagnosen, die dies nicht sind. Eine stationäre Aufnahme kann zusätzliche Probleme im Zusammenhang mit den Prioritäten der unmittelbaren Pflege beinhalten, die bei der Entlassung nach Hause nicht relevant wären. Zu diesem Zweck unterstützt der Archetyp CLUSTER.problem_qualifier, der im SLOT \"Status\" des Archetyps Problem / Diagnose verschachtelt werden kann, die Verwendung von Merkmalen. Die Merkmale unterstützen die klinische Systeme in dem die Problemlisten gemäß den Präferenzen der klinischen Systembenutzer organisiert werden. Die kontextbezogene Statusbezeichnungen für andere klinische Szenarien oder für die Persistenz können dadurch gewechselt werden.\r\n\r\nDamit diese Liste als präzise Grundlage für die Entscheidungsunterstützung und für den Austausch verwendet werden kann, sollte diese Liste idealerweise von einem für die Krankenakte verantwortlichen Arzt erstellt werden und nicht automatisch durch das klinische System mittels Geschäftsregeln generiert werden.",
+          "originalResourceUri" : { },
+          "otherDetails" : { }
+        },
+        "es-ar" : {
+          "@type" : "RESOURCE_DESCRIPTION_ITEM",
+          "language" : {
+            "terminologyId" : {
+              "value" : "ISO_639-1"
+            },
+            "codeString" : "es-ar"
+          },
+          "purpose" : "*To provide a framework and design guidance for consistent modelling of content within a template for a Problem list. (en)",
+          "keywords" : [ "problema", "diagnóstico", "exclusión", "ausencia", "conociudo", "lista" ],
+          "use" : "*Use to provide a framework and design guidance for consistent modelling of content within a template for a Problem list as a persistent and managed list of any combination of diagnoses, problems and/or procedures that may influence clinical decision-making and care provision for the individual.\r\n\r\nThis archetype is intended to be used within the COMPOSITION.problem_list or as one component of other COMPOSITION archetypes. For example: complex documents, such as a discharge summary or referral.\r\n\r\nThis list can be comprised of three types of statements, each represented by specific archetypes:\r\n- statements about the positive presence of problems, diagnoses or previous procedures are recorded using the EVALUATION.problem_diagnosis and/or ACTION.procedure archetypes; OR\r\n- statements about the positive exclusion of problems, diagnoses or previous procedures can be recorded using the specific EVALUATION.exclusion_global archetype - for example: 'No significant problems or diagnoses' and/or 'No history of significant operations or procedures'; OR\r\n- statements about no information being available - neither a positive presence of a problem, diagnosis or procedure performed nor a positive exclusion - can be recorded using the EVALUATION.absence archetype.\r\n\r\nWhile it may be ideal to have only one Problem list for each subject of care, it is more realistic to expect that in a distributed environment, multiple Problem lists for a single individual may coexist, each managed and prioritised for a specific clinician, episode of care or other context. For example, a Problem list for a primary care clinician may be a very different configuration to that which is useful for a specialist surgeon or for reference during a hospital inpatient episode. In primary care it is common to organise the Problem list based on active or inactive problems or diagnoses; specialists may prefer to see their list organised around primary diagnoses which are related to their specific speciality and secondary ones which are not; an inpatient admission may include additional issues related to immediate nursing priorities that would not be relevant once discharged home. For these purposes, the CLUSTER.problem_qualifier archetype, nested within the Status SLOT in the Problem/Diagnosis archetype supports the use of qualifiers that will supprt clinical systems to organise Problem lists according to the preference of the clinical users of the system, without perpetuating these contextual status labels to other clinical scenarios or for persistence.\r\n\r\nIn order for this list to be accurate and safe to use as the basis for decision support activities and for exchange, the content of this Problem List should ideally be curated by a clinician responsible for the health record, rather than managed automatically by the clinical system through business rules alone. (en)",
+          "originalResourceUri" : { },
+          "otherDetails" : { }
+        },
+        "pt-br" : {
+          "@type" : "RESOURCE_DESCRIPTION_ITEM",
+          "language" : {
+            "terminologyId" : {
+              "value" : "ISO_639-1"
+            },
+            "codeString" : "pt-br"
+          },
+          "purpose" : "*To provide a framework and design guidance for consistent modelling of content within a template for a Problem list. (en)",
+          "keywords" : [ "problema", "diagnóstico", "exclusão", "ausência", "conhecido", "lista" ],
+          "use" : "*Use to provide a framework and design guidance for consistent modelling of content within a template for a Problem list as a persistent and managed list of any combination of diagnoses, problems and/or procedures that may influence clinical decision-making and care provision for the individual.\r\n\r\nThis archetype is intended to be used within the COMPOSITION.problem_list or as one component of other COMPOSITION archetypes. For example: complex documents, such as a discharge summary or referral.\r\n\r\nThis list can be comprised of three types of statements, each represented by specific archetypes:\r\n- statements about the positive presence of problems, diagnoses or previous procedures are recorded using the EVALUATION.problem_diagnosis and/or ACTION.procedure archetypes; OR\r\n- statements about the positive exclusion of problems, diagnoses or previous procedures can be recorded using the specific EVALUATION.exclusion_global archetype - for example: 'No significant problems or diagnoses' and/or 'No history of significant operations or procedures'; OR\r\n- statements about no information being available - neither a positive presence of a problem, diagnosis or procedure performed nor a positive exclusion - can be recorded using the EVALUATION.absence archetype.\r\n\r\nWhile it may be ideal to have only one Problem list for each subject of care, it is more realistic to expect that in a distributed environment, multiple Problem lists for a single individual may coexist, each managed and prioritised for a specific clinician, episode of care or other context. For example, a Problem list for a primary care clinician may be a very different configuration to that which is useful for a specialist surgeon or for reference during a hospital inpatient episode. In primary care it is common to organise the Problem list based on active or inactive problems or diagnoses; specialists may prefer to see their list organised around primary diagnoses which are related to their specific speciality and secondary ones which are not; an inpatient admission may include additional issues related to immediate nursing priorities that would not be relevant once discharged home. For these purposes, the CLUSTER.problem_qualifier archetype, nested within the Status SLOT in the Problem/Diagnosis archetype supports the use of qualifiers that will supprt clinical systems to organise Problem lists according to the preference of the clinical users of the system, without perpetuating these contextual status labels to other clinical scenarios or for persistence.\r\n\r\nIn order for this list to be accurate and safe to use as the basis for decision support activities and for exchange, the content of this Problem List should ideally be curated by a clinician responsible for the health record, rather than managed automatically by the clinical system through business rules alone. (en)",
+          "copyright" : "© openEHR Foundation",
+          "originalResourceUri" : { },
+          "otherDetails" : { }
+        },
+        "ja" : {
+          "@type" : "RESOURCE_DESCRIPTION_ITEM",
+          "language" : {
+            "terminologyId" : {
+              "value" : "ISO_639-1"
+            },
+            "codeString" : "ja"
+          },
+          "purpose" : "テンプレート内でプロブレムリストの内容を一貫してモデル化するための枠組みと設計の指針を提供するため。",
+          "keywords" : [ "プロブレム", "診断", "除外", "欠如", "既知", "リスト", "診断名", "処置", "プロブレムリスト", "病名" ],
+          "use" : "テンプレート内でプロブレムリストの内容を一貫してモデル化するための枠組みと設計の指針を提供するために用いる。ここでいうプロブレムリストは、個人に対する臨床上の意思決定やケアの提供に影響することがある診断、プロブレム、処置を任意に組み合わせ、永続的に管理する一覧である。\r\n\r\n本archetypeは、COMPOSITION.problem_list の中で、または他の COMPOSITION archetypeの構成要素の一つとして用いることを意図している。例：退院時サマリーや紹介状のような複合的な文書。\r\n\r\nこの一覧は、次の3種類の記述で構成できる。それぞれを特定のarchetypeで表す。\r\n- プロブレム、診断、過去の処置があることを肯定的に述べる記述は、EVALUATION.problem_diagnosis archetype、ACTION.procedure archetypeの一方または両方を用いて記録する。または\r\n- プロブレム、診断、過去の処置が除外されることを明示的に述べる記述は、EVALUATION.exclusion_global archetypeを用いて記録できる。例：「重要なプロブレムや診断なし」「重要な手術や処置の既往なし」。または\r\n- 情報が得られないこと、つまり、プロブレム、診断、実施した処置があるとも、ないとも明示的に述べられないことは、EVALUATION.absence archetypeを用いて記録できる。\r\n\r\nケア対象者ごとにプロブレムリストが一つだけあるのが理想かもしれない。しかし分散した環境では、一人の個人に複数のプロブレムリストが並存し、それぞれが特定の医療従事者、ケアエピソード、その他の文脈に合わせて管理され、優先順位を付けられると考えるのが現実的である。例えば、プライマリケアの医療従事者向けのプロブレムリストは、外科専門医が利用するものや、入院中に参照するものとは、構成が大きく異なることがある。プライマリケアでは、プロブレムや診断がアクティブかインアクティブかでプロブレムリストを整理するのが一般的である。専門医は、自分の専門領域に関わる主病名と、そうでない副病名とに分けて整理された一覧を好むことがある。入院では、当面の看護上の優先事項に関わる課題が加わることがあるが、これらは退院して帰宅すれば関係がなくなる。こうした目的のために、プロブレム・診断archetypeの「状態」SLOT に入れ子にする CLUSTER.problem_qualifier archetypeが、修飾子を使えるようにしている。修飾子を用いると、臨床システムは、システムを使う医療従事者の好みに合わせてプロブレムリストを整理できる。その際、文脈に依存したこれらの状態のラベルを、ほかの臨床場面に持ち込んだり、永続的に保持したりすることはない。\r\n\r\nこのリストを正確に保ち、意思決定支援や情報交換の基盤として安全に使えるようにするには、プロブレムリストの内容を、臨床システムが業務ルールだけで自動的に管理するのではなく、健康記録に責任を持つ医療従事者が精査して管理することが望ましい。",
+          "copyright" : "© openEHR Foundation",
+          "originalResourceUri" : { },
+          "otherDetails" : { }
+        },
+        "en" : {
+          "@type" : "RESOURCE_DESCRIPTION_ITEM",
+          "language" : {
+            "terminologyId" : {
+              "value" : "ISO_639-1"
+            },
+            "codeString" : "en"
+          },
+          "purpose" : "To provide a framework and design guidance for consistent modelling of content within a template for a Problem list.",
+          "keywords" : [ "problem", "diagnosis", "exclusion", "absence", "known", "list", "diagnoses", "procedure" ],
+          "use" : "Use to provide a framework and design guidance for consistent modelling of content within a template for a Problem list as a persistent and managed list of any combination of diagnoses, problems and/or procedures that may influence clinical decision-making and care provision for the individual.\r\n\r\nThis archetype is intended to be used within the COMPOSITION.problem_list or as one component of other COMPOSITION archetypes. For example: complex documents, such as a discharge summary or referral.\r\n\r\nThis list can be comprised of three types of statements, each represented by specific archetypes:\r\n- statements about the positive presence of problems, diagnoses or previous procedures are recorded using the EVALUATION.problem_diagnosis and/or ACTION.procedure archetypes; OR\r\n- statements about the positive exclusion of problems, diagnoses or previous procedures can be recorded using the specific EVALUATION.exclusion_global archetype - for example: 'No significant problems or diagnoses' and/or 'No history of significant operations or procedures'; OR\r\n- statements about no information being available - neither a positive presence of a problem, diagnosis or procedure performed nor a positive exclusion - can be recorded using the EVALUATION.absence archetype.\r\n\r\nWhile it may be ideal to have only one Problem list for each subject of care, it is more realistic to expect that in a distributed environment, multiple Problem lists for a single individual may coexist, each managed and prioritised for a specific clinician, episode of care or other context. For example, a Problem list for a primary care clinician may be a very different configuration to that which is useful for a specialist surgeon or for reference during a hospital inpatient episode. In primary care it is common to organise the Problem list based on active or inactive problems or diagnoses; specialists may prefer to see their list organised around primary diagnoses which are related to their specific speciality and secondary ones which are not; an inpatient admission may include additional issues related to immediate nursing priorities that would not be relevant once discharged home. For these purposes, the CLUSTER.problem_qualifier archetype, nested within the Status SLOT in the Problem/Diagnosis archetype supports the use of qualifiers that will supprt clinical systems to organise Problem lists according to the preference of the clinical users of the system, without perpetuating these contextual status labels to other clinical scenarios or for persistence.\r\n\r\nIn order for this list to be accurate and safe to use as the basis for decision support activities and for exchange, the content of this Problem List should ideally be curated by a clinician responsible for the health record, rather than managed automatically by the clinical system through business rules alone.",
+          "copyright" : "© openEHR Foundation",
+          "originalResourceUri" : { },
+          "otherDetails" : { }
+        }
+      }
     },
     "parentArchetypeId" : "openEHR-EHR-SECTION.problem_list.v0",
     "differential" : true,
@@ -313,7 +403,8 @@
         "en" : { },
         "pt-br" : { },
         "es-ar" : { },
-        "de" : { }
+        "de" : { },
+        "ja" : { }
       },
       "termBindings" : { },
       "terminologyExtracts" : { },
@@ -375,6 +466,20 @@
       },
       "accreditation" : "Hospital Alemão Oswaldo Cruz (HAOC)",
       "otherDetails" : { }
+    }, {
+      "@type" : "TRANSLATION_DETAILS",
+      "language" : {
+        "terminologyId" : {
+          "value" : "ISO_639-1"
+        },
+        "codeString" : "ja"
+      },
+      "author" : {
+        "name" : "Shinji KOBAYASHI",
+        "organisation" : "NPO openEHR Japan",
+        "email" : "skoba@moss.gr.jp"
+      },
+      "otherDetails" : { }
     } ]
   }, {
     "@type" : "TEMPLATE_OVERLAY",
@@ -389,7 +494,271 @@
       "otherDetails" : {
         "PARENT:MD5-CAM-1.0.1" : "3784CDA20920BF84035159DDC43A4D62"
       },
-      "details" : { }
+      "details" : {
+        "de" : {
+          "@type" : "RESOURCE_DESCRIPTION_ITEM",
+          "language" : {
+            "terminologyId" : {
+              "value" : "ISO_639-1"
+            },
+            "codeString" : "de"
+          },
+          "purpose" : "Zur Darstellung von Details über ein einzelnes identifiziertes gesundheitliches Problem oder eine Diagnose.\r\n\r\nDer angestrebte Anwendungsbereich eines gesundheitlichen Problems wurde im Rahmen der medizinischen Dokumentation bewusst breit gehalten, um die reale und wahrgenommene Beeinträchtigungen, die auf das Wohlbefinden eines Individuums nachteilig auswirken könnten, zu erfassen. Ein gesundheitliches Problem kann durch das Individuum selber, durch einen Betreuer oder eine medizinische Fachkraft festgestellt werden. Im Gegensatz dazu wird eine Diagnose zusätzlich durch objektive klinische Kriterien definiert und wird normalerweise nur durch eine medizinische Fachkraft festgestellt.",
+          "keywords" : [ "Sachverhalt", "Beschwerde", "Problem", "Diagnose", "Befinden", "Verletzung", "Klinisches Bild" ],
+          "use" : "Zur Dokumentation eines einzelnen identifizierten gesundheitlichen Problems bzw. einer Diagnose.\r\n\r\nKlare Definitionen, welche eine eindeutige Abgrenzung zwischen einem 'Problem' und einer 'Diagnose' zulassen würden, sind in der praktischen Anwendung nahezu unmöglich - wir können nicht verlässlich festlegen, wann ein Problem als Diagnose angesehen werden sollte. Wenn Diagnose- oder Klassifizierungskriterien zutreffen, können wir einen Gesundheitszustand mit Bestimmtheit als Diagnose bezeichnen. Jedoch kann, auch wenn diese Kriterien noch nicht zutreffen, die Bezeichnung 'Diagnose' zutreffend sein. Die Menge an unterstützenden Hinweisen, die für die Bezeichnung 'Diagnose' notwendig ist, ist nicht einfach festzulegen und variiert in Wirklichkeit wohl abhängig vom Gesundheitszustand. Viele Normungsgremien haben sich mit dieser Definitionsproblematik seit Jahren befasst, ohne zu einem eindeutigen Ergebnis zu kommen.\r\n\r\nFür den Zweck der klinischen Dokumentation im Zuge dieses Archetyps werden Problem und Diagnose als Kontinuum betrachtet, wobei ein zunehmender Detaillierungsgrad und unterstützende Beweise in der Regel dem Label der 'Diagnose' Gewicht verleihen. In diesem Archetyp ist es nicht notwendig eine Zuordnung des Gesundheitszustandes als 'Problem' oder 'Diagnose' vorzunehmen. Die Datenanforderungen zur Unterstützung der beiden sind identisch, wobei eine zusätzliche Datenstruktur erforderlich ist, um die Einbeziehung der Nachweise zu unterstützen, wenn und sobald sie verfügbar sind. Beispiele von Problemen beinhalten: Der vom Individuum geäußerte Wunsch, Gewicht zu verlieren, ohne die formale Diagnose der Fettleibigkeit; oder ein Beziehungsproblem mit einem Familienmitglied. Beispiele formaler Diagnosen beinhalten: Krebs, welcher durch historische Information gestützt wird; Untersuchungsergebnisse; histopathologische Ergebnisse; radiologische Befunde - Diese erfüllen die Anforderungen an diagnostische Kriterien. In der Realität sind Probleme und Diagnosen nicht eindeutig einem der beiden Extreme des Problem-Diagnose-Spektrums zuzuordnen, sondern irgendwo dazwischen.\r\n\r\nDieser Archetyp kann in verschiedenen Zusammenhängen verwendet werden. Zum Beispiel: Dokumentation eines Problems oder einer Diagnose während einer klinischen Beratung; Ausfüllen einer persistenten Problemliste; Zusammenfassende Aussage in einem Entlassungsdokument.\r\n\r\nIn der Praxis verwenden Kliniker viele kontextspezifische Merkmale wie Vergangenheit/Gegenwart, Primär/Sekundär, Aktiv/Inaktiv, Aufnahme/Entlassung etc. Die Zusammenhänge können orts-, spezialisierungs-, episoden- oder workflowspezifisch sein, was zu Verwirrung oder gar potenziellen Sicherheitsproblemen führen kann, wenn die Merkmale in Problemlisten fortbestehen oder in Dokumenten geteilt werden, die außerhalb des ursprünglichen Kontextes liegen. Diese Merkmale können separat archetypisiert und in den Slot 'Status' aufgenommen werden, da ihre Verwendung unter verschiedenen Bedingungen variiert. Es wird erwartet, dass diese meist im entsprechenden Kontext verwendet und nicht ohne klares Verständnis der möglichen Folgen aus diesem Kontext heraus geteilt werden. So kann beispielsweise eine Primärdiagnose des einen Arztes eine Sekundärdiagnose für einen anderen Spezialisten darstellen; ein aktives Problem kann inaktiv werden (oder umgekehrt) und dies kann sich auf die sichere Verwendung der klinischen Entscheidungshilfe auswirken. Die Problem/Diagnose Merkmale sollen generell an die Kontexte der lokalen klinischen Systeme angepasst werden und in der Praxis sollte der jeweilige Status von Klinikern manuell kuratiert werden, um sicherzustellen, dass die Listen der aktuellen/vergangenen, aktiven/inaktiven oder primären/sekundären Probleme klinisch korrekt sind.\r\n\r\nDieser Archetyp wird als Komponente im Sinne des von Larry Weed beschriebenen 'Problem Oriented Medical Record' verwendet. Zusätzliche Archetypen, die klinische Konzepte wie z.B. die Erkrankung als übergreifender Organisator für Diagnosen usw. repräsentieren, müssen entwickelt werden, um diesen Ansatz zu unterstützen.\r\n\r\nIn einigen Situationen könnte angenommen werden, dass die Identifizierung einer Diagnose nur innerhalb der Expertise von Ärzten liegt, aber das ist nicht die Absicht dieses Archetyps. Diagnosen können mit diesem Archetyp von jedem Angehörigen der Gesundheitsberufe erfasst werden.",
+          "misuse" : "Nicht zur Dokumentation von Symptomen, welche vom Individuum beschrieben werden. Verwenden Sie den Archetyp CLUSTER.symptom, normalerweise innerhalb des OBSERVATION.story Archetyps.\r\n\r\nNicht zur Dokumentation von Untersuchungsergebnissen. Verwenden Sie untersuchungsbezogene CLUSTER Archetypen, normalerweise verschachtelt innerhalb des OBSERVATION.exam Archetyps.\r\n\r\nNicht zur Dokumentation von Laborergebnissen oder verwandten Diagnosen. Verwenden Sie einen geeigneten Archetyp aus der Familie der Labor-OBSERVATION Archetypen.\r\n\r\nNicht zur Dokumentation von Ergebnissen aus bildgebenden Verfahren. Verwenden Sie einen geeigneten Archetyp aus der Famile der Bildgebung-OBSERVATION Archetypen.\r\n\r\nNicht zur Dokumentation von Differentialdiagnosen. Verwenden Sie den Archetyp EVALUATION.differential_diagnosis.\r\n\r\nNicht zur Dokumentation von 'Grund für Kontakt' oder 'Bestehende Beschwerden'. Verwenden Sie den Archetyp EVALUATION.reason_for_encounter.\r\n\r\nNicht zur Dokumentation von Prozeduren. Verwenden Sie den Archetyp ACTION.procedure.\r\n\r\nNicht zur Dokumentation von Details über Schwangerschaft. Verwenden Sie die Archetypen EVALUATION.pregnancy_bf_status und EVALUATION.pregnancy sowie verwandte Archetypen.\r\n\r\nNicht zur Dokumentation von Aussagen über Gesundheitsrisiken oder potentielle Gesundheitsprobleme. Verwenden Sie den Archetyp EVALUATION.health_risk.\r\n\r\nNicht zur Dokumentation von Aussagen über Nebenwirkungen, Allergien oder Intoleranzen. Verwenden Sie den Archetyp EVALUATION.adverse_reaction.\r\n\r\nNicht zur Dokumentation einer expliziten Abwesenheit oder Nicht-Anwesenheit eines Problems oder einer Diagnose, wie zum Beispiel 'Kein bekanntes Problem bzw. Diagnose' oder 'Kein Diabetes festgestellt'. Verwenden Sie den Archetyp EVALUATION.exclusion-problem_diagnosis um eine postitive Aussage über den Ausschluss eines Problems oder einer Diagnose zu treffen.",
+          "copyright" : "© openEHR Foundation",
+          "originalResourceUri" : { },
+          "otherDetails" : { }
+        },
+        "fi" : {
+          "@type" : "RESOURCE_DESCRIPTION_ITEM",
+          "language" : {
+            "terminologyId" : {
+              "value" : "ISO_639-1"
+            },
+            "codeString" : "fi"
+          },
+          "purpose" : "*For recording details about a single, identified health problem or diagnosis. \r\n\r\nThe intended scope of a health problem is deliberately kept loose in the context of clinical documentation, so as to capture any real or perceived concerns that may adversely affect an individual's wellbeing to any degree. A health problem may be identified by the individual, a carer or a healthcare professional. However, a diagnosis is additionally defined based on objective clinical criteria, and usually determined only by a healthcare professional.(en)",
+          "keywords" : [ "*issue(en)", "*condition(en)", "*problem(en)", "*diagnosis(en)", "*concern(en)", "*injury(en)", "*clinical impression(en)" ],
+          "use" : "*Use for recording details about a single, identified health problem or diagnosis. \r\n\r\nClear definitions that enable differentiation between a 'problem' and a 'diagnosis' are almost impossible in practice - we cannot reliably tell when a problem should be regarded as a diagnosis. When diagnostic or classification criteria are successfully met, then we can confidently call the condition a formal diagnosis, but prior to these conditions being met and while there is supportive evidence available, it can also be valid to use the term 'diagnosis'. The amount of supportive evidence required for the label of diagnosis is not easy to define and in reality probably varies from condition to condition. Many standards committees have grappled with this definitional conundrum for years without clear resolution.\r\n\r\nFor the purposes of clinical documentation with this archetype, problem and diagnosis are regarded as a continuum, with increasing levels of detail and supportive evidence usually providing weight towards the label of 'diagnosis'. In this archetype it is not neccessary to classify the condition as a 'problem' or 'diagnosis'. The data requirements to support documentation of either are identical, with additional data structure required to support inclusion of the evidence if and when it becomes available. Examples of problems include: the individual's expressed desire to lose weight, but without a formal diagnosis of Obesity; or a relationship problem with a family member. Examples of formal diagnoses would include a cancer that is supported by historical information, examination findings, histopathological findings, radiological findings and meets all requirements for known diagnostic criteria. In practice, most problems or diagnoses do not sit at either end of the problem-diagnosis spectrum, but somewhere in between.\r\n\r\nThis archetype can be used within many contexts. For example, recording a problem or a clinical diagnosis during a clinical consultation; populating a persistent Problem List; or to provide a summary statement within a Discharge Summary document.\r\n\r\nIn practice, clinicians use many context-specific qualifiers such as past/present, primary/secondary, active/inactive, admission/discharge etc. The contexts can be location-, specialisation-, episode- or workflow-specific, and these can cause confusion or even potential safety issues if perpetuated in Problem Lists or shared in documents that are outside of the original context. These qualifiers can be archetyped separately and included in the ‘Status’ slot, because their use varies in different settings. It is expected that these will be used mostly within the appropriate context and not shared out of that context without clear understanding of potential consequences. For example, a primary diagnosis to one clinician may be a secondary one to another specialist; an active problem can become inactive (or vice versa) and this can impact the safe use of clinical decision support. In general these qualifiers should be applied locally within the context of the clinical system, and in practice these statuses should be manually curated by clinicians to ensure that lists of Current/Past, Active/Inactive or Primary/Secondary Problems are clinically accurate. \r\n\r\nThis archetype will be used as a component within the Problem Oriented Medical Record as described by Larry Weed. Additional archetypes, representing clinical concepts such as condition as an overarching organiser for diagnoses etc, will need to be developed to support this approach.\r\n\r\nIn some situations, it may be assumed that identification of a diagnosis fits only within the expertise of physicians, but this is not the intent for this archetype. Diagnoses can be recorded using this archetype by any healthcare professional.(en)",
+          "misuse" : "*Not to be used to record symptoms as described by the individual - use the CLUSTER.symptom archetype, usually within the OBSERVATION.story archetype.\r\n\r\nNot to be used to record examination findings - use the family of examination-related CLUSTER archetypes, usually nested within the OBSERVATION.exam archetype.\r\n\r\nNot to be used to record laboratory test results or related diagnoses, for example pathological diagnoses - use an appropriate archetype from the laboratory family of OBSERVATION archetypes.\r\n\r\nNot to be used to record imaging examination results or imaging diagnoses - use an appropriate archetype from the imaging family of OBSERVATION archetypes.\r\n\r\nNot to be used to record 'Differential Diagnoses' - use the EVALUATION.differential_diagnosis archetype.\r\n\r\nNot to be used to record 'Reason for Encounter' or 'Presenting Complaint' - use the EVALUATION.reason_for_encounter archetype.\r\n\r\nNot to be used to record procedures - use the ACTION.procedure archetype.\r\n\r\nNot to be used to record details about pregnancy - use the EVALUATION.pregnancy_bf_status and EVALUATION.pregnancy and related archetypes.\r\n\r\nNot to be used to record statements about health risk or potential problems - use the EVALUATION.health_risk archetype.\r\n\r\nNot to be used to record statements about adverse reactions, allergies or intolerances - use the EVALUATION.adverse_reaction archetype.\r\n\r\nNot to be used for the explicit recording of an absence (or negative presence) of a problem or diagnosis, for example ‘No known problem or diagnoses’ or ‘No known diabetes’. Use the EVALUATION.exclusion-problem_diagnosis archetype to express a positive statement about exclusion of a problem or diagnosis.(en)",
+          "originalResourceUri" : { },
+          "otherDetails" : { }
+        },
+        "sv" : {
+          "@type" : "RESOURCE_DESCRIPTION_ITEM",
+          "language" : {
+            "terminologyId" : {
+              "value" : "ISO_639-1"
+            },
+            "codeString" : "sv"
+          },
+          "purpose" : "Att dokumentera detaljer om ett hälsoproblem eller en diagnos.\r\n\r\nHälsoproblem har en bred betydelse för att fånga alla objektiva eller upplevda hälsobesvär som i någon omfattning kan påverka en individs välbefinnande negativt. Ett hälsoproblem kan identifieras av individen, en anhörigvårdare eller hälso- och sjukvårdspersonal. En diagnos definieras däremot endast baserat på objektiva kliniska kriterier, och fastställs vanligen av hälso- och sjukvårdspersonal.\r\n",
+          "keywords" : [ "bekymmer", "tillstånd", "problem", "diagnos", "oro", "skada", "klinisk tolkning" ],
+          "use" : "Används för att dokumentera detaljer om ett identifierat hälsoproblem eller en diagnos.\r\n\r\nI praktiken ligger ”problem” och ”diagnos” på ett spektrum där tydliga gränser sällan är möjliga, och samma datafält i arketypen stöder båda. Med hjälp av CLUSTER-arketyper kan ytterligare information om hälsoproblemet eller diagnosen lagras allteftersom den blir tillgänglig. Typiska användningsområden är att dokumentera problem under ett vårdbesök, upprätthålla en problemlista eller sammanfatta tillstånd vid utskrivning.\r\n\r\nStatusmarkörer (exempelvis tidigare eller nuvarande, primär eller sekundär, aktiv eller inaktiv, inläggning eller utskrivning) ska modelleras separat i SLOT för Status. Deras innebörd är kontextberoende och kan variera mellan sammanhang och vårdspecialitet så de måste konfigureras manuellt för att förbli kliniskt korrekta, dvs tillämpas lokalt.\r\n\r\nRegistreringen är inte begränsad till läkare; all hälso- och sjukvårdspersonal kan registrera diagnos eller hälsoproblem.\r\n\r\nArketypen passar in i Larry Weeds problemorienterade journal (POMR); ytterligare organiserande arketyper kan behövas.\r\n\r\nBakgrund och fördjupning:\r\n\r\nTydliga definitioner som möjliggör en säker åtskillnad mellan ett problem och en diagnos är i praktiken nästan omöjliga att fastställa. När diagnostiska eller klassificerande kriterier är uppfyllda kan tillståndet betraktas som en formell diagnos. Innan dess, när det finns stödjande information men ännu inte fullständigt underlag, kan det ändå vara rimligt att använda termen diagnos. Hur mycket stödjande evidens som krävs varierar sannolikt mellan olika tillstånd och har länge varit föremål för diskussion inom standardiseringsarbete.\r\n\r\nFör denna arketyp betraktas därför problem och diagnos som ett kontinuum. Ökad detaljering och mer stödjande evidens ger vanligtvis större tyngd åt benämningen diagnos, men det är inte nödvändigt att klassificera tillståndet som det ena eller det andra. Datakraven för dokumentation är desamma, medan ytterligare strukturer kan användas för att dokumentera underliggande evidens när sådan finns tillgänglig.\r\n\r\nExempel på problem kan vara en individs uttryckta önskan att gå ned i vikt utan att kriterierna för obesitas är uppfyllda, eller ett relationsproblem med en familjemedlem. Exempel på formella diagnoser är cancer som stöds av anamnes, kliniska fynd, histopatologiska undersökningar, radiologiska fynd och etablerade diagnostiska kriterier. De flesta tillstånd befinner sig i praktiken någonstans mellan dessa ytterligheter.\r\n\r\nStatusmarkörer som primär eller sekundär, eller aktiv eller inaktiv kan få olika innebörd beroende på vårdkontext, specialitet eller vårdepisod. Om sådana markeringar delas utanför sitt ursprungliga sammanhang finns risk för missförstånd eller patientsäkerhetsproblem. Exempelvis kan en primär diagnos för en kliniker vara sekundär för en annan specialist, och ett aktivt problem kan senare bli inaktivt. Därför bör dessa kvalificerare hanteras separat och användas med förståelse för den kontext där de skapades.\r\n\r\nFör att fullt ut stödja ett problemorienterat arbetssätt kan ytterligare organiserande arketyper behöva utvecklas, exempelvis för att representera tillstånd som överordnande struktur för relaterade diagnoser.",
+          "misuse" : "Ska inte användas för att dokumentera symtom som beskrivs av individen. Använd istället arketypen OBSERVATION.story med extension CLUSTER.symptom_sign.\r\n\r\nSka inte användas för att dokumentera undersökningsfynd. Använd istället någon OBSERVATION-arketyp med en undersökningsrelaterad CLUSTER-arketyp som extension.\r\n\r\nSka inte användas för att dokumentera laboratorieresultat eller för relaterade diagnoser, exempelvis patologiska diagnoser. Använd istället en laboratorierelaterad OBSERVATION-arketyp.\r\n\r\nSka inte användas för att dokumentera undersökningsfynd från bildmedia eller genom bilddiagnostik. Använd istället en bildmediarelaterad OBSERVATION-arketyp.\r\n\r\nSka inte användas för att dokumentera differentialdiagnoser. Använd istället arketypen EVALUATION.differential_diagnosis.\r\n\r\nSka inte användas för att dokumentera kontaktorsak eller aktuella besvär. Använd istället arketypen EVALUATION.reason_for_encounter.\r\n\r\nSka inte användas för att dokumentera åtgärder. Använd istället arketypen ACTION.procedure.\r\n\r\nSka inte användas för att dokumentera uppgifter om graviditet. Använd istället arketyperna EVALUATION.pregnancy_bf_status och EVALUATION.pregnancy och relaterade arketyper.\r\n\r\nSka inte användas för att dokumentera hälsoriskbedömningar eller potentiella problem. Använd istället arketypen EVALUATION.health_risk.\r\n\r\nSka inte användas för att dokumentera bedömningar om biverkningar, allergier eller intoleranser. Använd istället arketypen EVALUATION.adverse_reaction.\r\n\r\nSka inte användas för att registrera frånvaro (eller negativ närvaro) av ett problem eller en diagnos, exempelvis \"Inget känt problem eller diagnos\" eller \"Ingen känd diabetes\". Använd istället någon av arketyperna EVALUATION.exclusion.",
+          "originalResourceUri" : { },
+          "otherDetails" : { }
+        },
+        "ko" : {
+          "@type" : "RESOURCE_DESCRIPTION_ITEM",
+          "language" : {
+            "terminologyId" : {
+              "value" : "ISO_639-1"
+            },
+            "codeString" : "ko"
+          },
+          "purpose" : "단일한 확인된 건강 문제 또는 진단에 대한 상세내역을 기록하기 위함.\r\n\r\n의도된 건강 문제의 범위는 어느 정도로 개인의 웰빙에 좋지않은 방향으로 영향을 주는 모든 실제 또는 인지된 걱정(concern)를 획득하기 위해 궁극적으로 임상 문서의 문맥에서 느슨하게 유지됨. 건강 문제는 해당 개인, 또는 보호자, 헬스케어 전문가에 의해 확인될 수도 있음. 그러나 진단은 객관적인 임상적 기준에 근거하여 추가적으로 정의되며, 일반적으로 헬스케어 전문가들에 의해서만 결정됨.",
+          "keywords" : [ "이슈", "상태", "진단", "걱정", "상해", "임상소견" ],
+          "use" : "단일한 확인된 건강 문제 또는 진단에 대한 상세내역을 기록하기 위함.\r\n\r\n'문제(problem)'와 '진단(diagnosis)' 간의 차이를 구분할 수 있는 명확한 정의는 실무에서 거의 불가능함 - 우리는 문제가 언제 진단으로 간주되어야 하는지를 신뢰성있게 구별할 수 없음. 진단 또는 분류 기준이 성공적으로 만족될 때, 우리는 상태(condition)를 정규적인 진단으로 확실하게 말할 수 있지만, 이런 상태를 만족하기 이전에, 지지할 수 있는 증거를 이용가능하다면 '진단'이라는 용어를 또한 사용하는 것이 유효할 수 있음. 진단이라는 표시를 위해 필요한 지지할 수 있는 증거의 양은 정의하기 쉽지 않고 실제로 상태에 따라 다양할 수 있음. 많은 표준 기구는 수 년 동안 명확한 해결책없이 이러한 정의적인 문제로 가득 차 있음. \r\n\r\n이 아키타입을 통한 임상 문서의 목적을 위해서, 증가하는 상세내용의 수준과 일반적으로 '진단'의 표시에 대한 무게감을 제공하는 지지할 수 있는 증거를 가지고, 문제와 진단은 연속된 것(a continuum)으로 간주됨. 이 아키타입 내에서 상태를 '문제' 또는 '진단'로 분류할 필요는 없음. 두 가지의 문서화를 보조하기 위한 데이터 요구사항은 동일하며, 증거가 이용가능하거나/이용가능할 때 이 증거의 포함(inclusion)을 지원하는 데 필요한 추가적인 데이터 구조를 가지고 있음. 문제의 예는 다음을 포함함 : 체중을 줄이고 싶다는 개인의 표현, 그러나 비만의 정규적인 진단은 없음. 또는 가정 구성원과의 관계 문제. 정규적인 진단의 예는 과거 정보와 검사 소견, 조직병리학적 소견, 영상의학적 소견에 의해 지지되고 알려진 진단적 기준을 위한 모든 요구사항을 만족하는 암이 포함됨. 실무에서 대부분의 문제와 진단은 문제-진단 스펙트럼의 양 끝에 있지 않지만 그 사이 어딘가에 있음.\r\n\r\n이 아키타입은 많은 문맥 내에서 사용될 수 있음. 예를 들어, 임상 자문 동안 문제 또는 임상적 진단를 기록하는 것; 영속적인 문제 목록(persistent Problem List)을 채우는 것; 또는 퇴원 요약 문서(Dischatge Summary document) 내에 요약 문장(summary statement)을 제공하는 것.\r\n\r\n실무에서 임상의는 과거/현재(Present/Past), 일차/이차(Primary/Secondary), 활성/비활성(Active/Inactive), 입원/퇴원(Admission/Discharge) 등 많은 문맥-특징적인 한정자(qualifiers)를 사용함. 문맥은 위치-, 세부전공-, 에피소드-, 워크플로우-특징적 이며 이러한 것들은 원래 문맥에서 벗어난 문제 목록에서 유지되거나 문서 내에서 공유된다면 혼란 또는 심어서 잠재적인 안전 이슈를 발생시킬 수 있음. 이러한 한정자의 이용이 잠재적인 결과에 대한 명확한 이해없이 문맥에 따라 다양하기 때문에, 한정자는 구분되어 아키타입화될 수 있고 'Status' slot에 포함될 수 있음. 예를 들어, 어떤 한 임상의의 일차 진단은 다른 전문의에게는 이차 진단일 수 있음; 현재 활성화된(active) 진단은 비활성화될 수 있음 (또는 그 반대) 그리고 이것은 안전한 임상의사결정의 사용에 영향을 줄 수 있음. 일반적으로 이러한 한정자는 임상 시스템의 문맥 내에서 그 부분에서 적용되어야 하고, 실무에서 이러한 상태는, 현재/과거 또는 활성/비활성, 일차/이차 문제의 목록은 임상적으로 정확하다는 것을 보장하기위해서 임상의에 의해 수기로 조정될 수 있음.\r\n\r\n이 아키타입은 Larry Weed가 기술한 문제지향의무기록(Problem Oriented Medical Record) 내에서 컴포넌트로 사용될 것임. 상태와 같은 임상 개념을 진단을 위한 포괄적인 구성자(organizer)로 표현하는 추가적인 아키타입은 이러한 접근방식을 지원하기 위해 개발될 필요가 있을 것임.\r\n\r\n몇몇 상황에서, 진단의 확인은 임상의의 전문성 안에서만 적용한다는 가정이 될 수 있지만 이것은 이 아카타입이 의도하는 바는 아님. 모든 헬스케어 전문가가 이 아키타입을 이용해 진단을 기록할 수 있음.",
+          "misuse" : "개인에 의해 기술된 증상을 기록하는데 사용하지 않아야 함 - 보통 OBSERVATION.story archetype 내에서 CLUSTER.symptom archetype을 사용해야 함.\r\n\r\n검사 소견을 기록하는데 사용하지 않아야 함 - 보통 OBSERVATION.exam archetype 내에 중첩되어, examination-related CLUSTER archetypes 계열을 사용해야 함.\r\n\r\n검사실 검사 결과 또는 병리학적 검사와 같은 관련된 진단을 기록하는데 사용하지 않아야 함 - 보통 검사실 계열의 OBSERVATION archetype에서 적당한 archetype을 사용해야 함.\r\n\r\n이미지 검사 결과 또는 이미지 진단을 기록하는데 사용하지 않아야 함 - 이미지 계열의 OBSERVATION archetype에서 적당한 archetype을 사용해야 함.\r\n\r\n'감별 진단'을 기록하는데 사용하지 않아야 함 - EVALUATION.differential_diagnosis archetype을 사용해야 함.\r\n\r\n'내원의 이유(Reason for Encounter)' 또는 '주호소(Presenting Complaint)'를 기록하는데 사용지 않아야 함 - EVALUATION.reason_for_encounter archetype을 사용해야 함.\r\n\r\n'처치(procedure)'를 기록하는데 사용하지 않아야 함 - ACTION.procedure archetype를 사용해야 함.\r\n\r\n임신에 대한 상세내용을 기록하는데 사용하지 않아야 함 - EVALUATION.pregnancy_bf_status와 EVALUATION.pregnancy 그리고 관련된 archetypes를 사용해야 함.\r\n\r\n건강 위험요소(health risk) 및 잠재적인 문제에 대한 진술문을 기록하는데 사용하지 않아야 함 - EVALUATION.health_risk archetype을 사용해야 함.\r\n\r\n이상반응(adverse reactions), 알레르기(allergies) 또는 불내성(intolerances)에 대한 진술문을 기록하는데 사용하지 않아야 함 - EVALUATION.adverse_reaction archetype을 사용해야 함.\r\n\r\n'알려진 문제 또는 진단 없음' 또는 '알려진 당뇨병 없음' 등과 같은 문제와 진단의 부재(absence (or negative presence))을 명시적으로 기록하는데 사용하지 않아야 함 - 문제 또는 진단의 배제(exclusion)에 대한 긍정 진술문(positive statement)을 표현하는데 EVALUATION.exclusion-problem_diagnosis archetype을 사용해야 함.",
+          "originalResourceUri" : { },
+          "otherDetails" : { }
+        },
+        "pt-br" : {
+          "@type" : "RESOURCE_DESCRIPTION_ITEM",
+          "language" : {
+            "terminologyId" : {
+              "value" : "ISO_639-1"
+            },
+            "codeString" : "pt-br"
+          },
+          "purpose" : "Para gravar detalhes sobre um único problema de saúde ou diagnóstico identificado.\r\n\r\nO escopo pretendido de um problema de saúde é deliberadamente mantido livre no contexto da documentação clínica, de forma a captar quaisquer preocupações reais ou percebidas que podem afetar adversamente, em qualquer grau, o bem-estar de um indivíduo. Um problema de saúde pode ser identificado pela o indivíduo, um prestador de cuidados ou de um profissional de saúde. No entanto, o diagnóstico é adicionalmente definido com base em critérios clínicos objetivos, e, geralmente, determinado apenas por um profissional de saúde.",
+          "keywords" : [ "caso", "condição", "problema", "diagnóstico", "preocupação", "prejuízo", "impressão clínica" ],
+          "use" : "Para gravar detalhes sobre um único problema de saúde ou diagnóstico identificado.\r\n\r\nDefinições claras que permitem a diferenciação entre um \"problema\" e um \"diagnóstico\" são quase impossíveis na prática - não podemos dizer de forma segura quando um problema deve ser considerado como um diagnóstico. Quando o diagnóstico ou os critérios de classificação são cumpridos com sucesso, então com confiança podemos chamar a condição de um diagnóstico formal, mas antes que essas condições sejam cumpridas e enquanto houver evidências para tanto, também pode ser válido usar o termo \"diagnóstico\". A quantidade de evidências de apoio requerida para a indicação de diagnóstico não é fácil de ser definida e na realidade, provavelmente varia de condição para condição. Muitos comitês de padrões têm, por anos, se confrontado com esse dilema de definição sem resolução clara. \r\n\r\nEste arquétipo pode ser utilizado em muitos contextos. Por exemplo, na gravação de um problema ou um diagnóstico durante uma consulta clínica; preencher uma lista de problema persistente; ou para fornecer uma declaração de resumo de um documento Sumário de Alta.\r\n\r\nNa prática, os clínicos usam muitos qualificadores de contexto específico, como passado / presente, primário / secundário, ativo / inativo, admissão / alta, etc. Os contextos podem ser: localização, especialização, episódio ou específicos de fluxo de trabalho, e estes podem causar confusão ou até mesmo potenciais problemas de segurança se persistido nas listas de problemas ou compartilhados em documentos que estão fora do contexto original. Estes qualificadores podem ser arquetipados separadamente e incluídos no slot 'Estado', porque seu uso varia em diferentes contextos. Espera-se que estes serão utilizados em sua maioria dentro do contexto apropriado e não compartilhados fora desse contexto, sem compreensão clara das consequências potenciais. Por exemplo, um diagnóstico primário para um clínico pode ser um secundário para outro especialista; um problema ativo pode se tornar inativo (ou vice-versa) e isso pode impactar no uso seguro do apoio à decisão clínica. Em geral, estes qualificadores devem ser aplicados localmente dentro do contexto do sistema clínico e na prática, esses estados devem ser criados manualmente pelos clínicos para assegurar que as listas de problemas: Presente / Passado, ativo / inativo ou primário / secundário são clinicamente precisas.\r\n\r\nEste arquétipo será usado como um componente dentro do Registro Clínico Orientado à Problemas, tal como descrito por Larry Weed. Arquétipos adicionais, que representam conceitos clínicos, tais como: condição como um organizador abrangente para diagnósticos etc, terão de ser desenvolvidos para apoiar esta abordagem.\r\n\r\nEm algumas situações, pode ser assumido que a identificação de um diagnóstico só se encaixa dentro da expertise do médico, mas esta não é a intenção para este arquétipo. Os diagnósticos podem ser gravados utilizando esse arquétipo por qualquer profissional de saúde.",
+          "misuse" : "Não deve ser usado para registrar os sintomas descritos pelo indivíduo, para isso, use o arquétipo CLUSTER.symptom, geralmente dentro do arquétipo OBSERVATION.story.\r\n\r\nNão deve ser usado para registrar achados do exame, use o CLUSTER da família de arquétipos relacionadas ao exame, geralmente aninhados dentro do arquétipo OBSERVATION.exam.\r\n\r\nNão deve ser usado para registrar os resultados dos testes de laboratório ou diagnósticos relacionados, por exemplo, em diagnósticos patológicos use um arquétipo apropriado da família de laboratório dos arquétipos OBSERVATION.\r\n\r\nNão deve ser usado para registrar os resultados dos exames de imagem ou de diagnóstico por imagem, use um arquétipo apropriado a partir da família de imagem dos arquétipos OBSERVATION.\r\n\r\nNão deve ser usado para gravar 'diagnósticos diferenciais', use o arquétipo EVALUATION.differential_diagnosis.\r\n\r\nNão deve ser usado para gravar 'Motivo do Encontro \"ou\" queixa apresentada', use o arquétipo EVALUATION.reason_for_encounter.\r\n\r\nNão deve ser usado para gravar procedimentos, use o arquétipo ACTION.procedure.\r\n\r\nNão deve ser usado para registrar detalhes sobre a gravidez, use o EVALUATION.pregnancy_bf_status e EVALUATION.pregnancy e os arquétipos relacionados.\r\n\r\nNão deve ser usado para gravar o estadiamento sobre o risco ou os problemas de saúde potenciais, use o arquétipo risco EVALUATION.health.\r\n\r\nNão deve ser usado para gravar declarações sobre reações adversas, alergias ou intolerâncias, use o arquétipo EVALUATION.adverse_reaction.\r\n\r\nNão deve ser usado para a gravação de uma ausência explícita (ou presença negativa) de um problema ou diagnóstico, por exemplo: \"sem problema ou diagnósticos conhecido\" ou \"diabetes não conhecido\". Use o arquétipo EVALUATION.exclusion-problem_diagnosis para expressar uma declaração positiva sobre a exclusão de um problema ou diagnóstico.",
+          "copyright" : "© openEHR Foundation",
+          "originalResourceUri" : { },
+          "otherDetails" : { }
+        },
+        "en" : {
+          "@type" : "RESOURCE_DESCRIPTION_ITEM",
+          "language" : {
+            "terminologyId" : {
+              "value" : "ISO_639-1"
+            },
+            "codeString" : "en"
+          },
+          "purpose" : "For recording details about a single, identified health problem or diagnosis. \r\n\r\nThe intended scope of a health problem is deliberately kept loose in the context of clinical documentation, so as to capture any real or perceived concerns that may adversely affect an individual's wellbeing to any degree. A health problem may be identified by the individual, a carer or a healthcare professional. However, a diagnosis is additionally defined based on objective clinical criteria, and usually determined only by a healthcare professional.",
+          "keywords" : [ "issue", "condition", "problem", "diagnosis", "concern", "injury", "clinical impression" ],
+          "use" : "Use for recording details about a single, identified health problem or diagnosis. \r\n\r\nClear definitions that enable differentiation between a 'problem' and a 'diagnosis' are almost impossible in practice - we cannot reliably tell when a problem should be regarded as a diagnosis. When diagnostic or classification criteria are successfully met, then we can confidently call the condition a formal diagnosis, but prior to these conditions being met and while there is supportive evidence available, it can also be valid to use the term 'diagnosis'. The amount of supportive evidence required for the label of diagnosis is not easy to define and in reality probably varies from condition to condition. Many standards committees have grappled with this definitional conundrum for years without clear resolution.\r\n\r\nFor the purposes of clinical documentation with this archetype, problem and diagnosis are regarded as a continuum, with increasing levels of detail and supportive evidence usually providing weight towards the label of 'diagnosis'. In this archetype it is not neccessary to classify the condition as a 'problem' or 'diagnosis'. The data requirements to support documentation of either are identical, with additional data structure required to support inclusion of the evidence if and when it becomes available. Examples of problems include: the individual's expressed desire to lose weight, but without a formal diagnosis of Obesity; or a relationship problem with a family member. Examples of formal diagnoses would include a cancer that is supported by historical information, examination findings, histopathological findings, radiological findings and meets all requirements for known diagnostic criteria. In practice, most problems or diagnoses do not sit at either end of the problem-diagnosis spectrum, but somewhere in between.\r\n\r\nThis archetype can be used within many contexts. For example, recording a problem or a clinical diagnosis during a clinical consultation; populating a persistent Problem List; or to provide a summary statement within a Discharge Summary document.\r\n\r\nIn practice, clinicians use many context-specific qualifiers such as past/present, primary/secondary, active/inactive, admission/discharge etc. The contexts can be location-, specialisation-, episode- or workflow-specific, and these can cause confusion or even potential safety issues if perpetuated in Problem Lists or shared in documents that are outside of the original context. These qualifiers can be archetyped separately and included in the ‘Status’ slot, because their use varies in different settings. It is expected that these will be used mostly within the appropriate context and not shared out of that context without clear understanding of potential consequences. For example, a primary diagnosis to one clinician may be a secondary one to another specialist; an active problem can become inactive (or vice versa) and this can impact the safe use of clinical decision support. In general these qualifiers should be applied locally within the context of the clinical system, and in practice these statuses should be manually curated by clinicians to ensure that lists of Current/Past, Active/Inactive or Primary/Secondary Problems are clinically accurate. \r\n\r\nThis archetype will be used as a component within the Problem Oriented Medical Record as described by Larry Weed. Additional archetypes, representing clinical concepts such as condition as an overarching organiser for diagnoses etc, will need to be developed to support this approach.\r\n\r\nIn some situations, it may be assumed that identification of a diagnosis fits only within the expertise of physicians, but this is not the intent for this archetype. Diagnoses can be recorded using this archetype by any healthcare professional.",
+          "misuse" : "Not to be used to record symptoms as described by the individual - use the CLUSTER.symptom archetype, usually within the OBSERVATION.story archetype.\r\n\r\nNot to be used to record examination findings - use the family of examination-related CLUSTER archetypes, usually nested within the OBSERVATION.exam archetype.\r\n\r\nNot to be used to record laboratory test results or related diagnoses, for example pathological diagnoses - use an appropriate archetype from the laboratory family of OBSERVATION archetypes.\r\n\r\nNot to be used to record imaging examination results or imaging diagnoses - use an appropriate archetype from the imaging family of OBSERVATION archetypes.\r\n\r\nNot to be used to record 'Differential Diagnoses' - use the EVALUATION.differential_diagnosis archetype.\r\n\r\nNot to be used to record 'Reason for Encounter' or 'Presenting Complaint' - use the EVALUATION.reason_for_encounter archetype.\r\n\r\nNot to be used to record procedures - use the ACTION.procedure archetype.\r\n\r\nNot to be used to record details about pregnancy - use the EVALUATION.pregnancy_bf_status and EVALUATION.pregnancy and related archetypes.\r\n\r\nNot to be used to record statements about health risk or potential problems - use the EVALUATION.health_risk archetype.\r\n\r\nNot to be used to record statements about adverse reactions, allergies or intolerances - use the EVALUATION.adverse_reaction archetype.\r\n\r\nNot to be used for the explicit recording of an absence (or negative presence) of a problem or diagnosis, for example ‘No known problem or diagnoses’ or ‘No known diabetes’. Use the EVALUATION.exclusion-problem_diagnosis archetype to express a positive statement about exclusion of a problem or diagnosis.",
+          "copyright" : "© openEHR Foundation",
+          "originalResourceUri" : { },
+          "otherDetails" : { }
+        },
+        "ar-sy" : {
+          "@type" : "RESOURCE_DESCRIPTION_ITEM",
+          "language" : {
+            "terminologyId" : {
+              "value" : "ISO_639-1"
+            },
+            "codeString" : "ar-sy"
+          },
+          "purpose" : "لتسجيل تفاصيل حول قضية أو عقبة تؤثر على السلامة البدنية, العقلية و/أو الاجتماعية لشخص ما",
+          "keywords" : [ "القضية", "الظرف الصحي", "المشكلة", "العقبة" ],
+          "use" : "يستخدم لتسجيل المعلومات العامة حول المشكلات المتعلقة بالصحة.\r\nيحتوي النموذج على معلومات متعددة,و يمكن استخدامه في تسجيل المشكلات الحاضرة و السابقة.\r\nو يمكن تحديد المشكلة بواسطة المريض نفسه أو من يقوم بتقديم الرعاية الصحية.\r\nبعض الأمثلة تتضمن ما يلي:\r\n- بعض الأعراض التي لا تزال تحت الملاحظة و لكنها تمثل تشخيصات مبدأية\r\n- الرغبة لفقد الوزن دون تشخيص مؤكد بالسمنة\r\n- الرغبة بالإقلاع عن التدخين بواسطة الشخص\r\n- مشكلة في العلاقة مع أحد أفراد العائلة",
+          "misuse" : "لا يستخدم لتسجيل التشخيصات المؤكدة. استخدم بدلا من ذلك النموذج المخصص من هذا النموذج, تقييم.المشكلة - التشخيص",
+          "copyright" : "© openEHR Foundation",
+          "originalResourceUri" : { },
+          "otherDetails" : { }
+        },
+        "it" : {
+          "@type" : "RESOURCE_DESCRIPTION_ITEM",
+          "language" : {
+            "terminologyId" : {
+              "value" : "ISO_639-1"
+            },
+            "codeString" : "it"
+          },
+          "purpose" : "Registrare i dettagli di un singolo problema di salute identificato o di una diagnosi. \r\n\r\nL'ambito previsto di un problema di salute viene deliberatamente lasciato libero nel contesto della documentazione clinica, in modo da catturare qualsiasi preoccupazione reale o percepita che possa influire negativamente sul benessere di un individuo in qualsiasi misura. Un problema di salute può essere identificato dall'individuo, da un caregiver o da un operatore sanitario. Tuttavia, una diagnosi viene definita in aggiunta sulla base di criteri clinici oggettivi e solitamente determinata solo da un professionista sanitario.",
+          "keywords" : [ "problema, condizione, diagnosi, preoccupazione, lesione, impressione clinica" ],
+          "use" : "Usato per registrare i dettagli di un singolo problema di salute identificato o di una diagnosi. \r\n\r\nDefinizioni chiare che consentono di distinguere tra un \"problema\" e una \"diagnosi\" sono quasi impossibili nella pratica - non possiamo dire in modo affidabile quando un problema deve essere considerato una diagnosi. Quando i criteri diagnostici o di classificazione sono soddisfatti con successo, allora possiamo tranquillamente definire la condizione come una diagnosi formale, ma prima che queste condizioni siano soddisfatte e mentre ci sono prove di supporto disponibili, può anche essere valido l'uso del termine \"diagnosi\". La quantità delle prove di supporto richieste per la classificazione della diagnosi non è facile da definire e in realtà probabilmente varia da una condizione all'altra. Molti comitati di standardizzazione si sono trovati alle prese con questo enigma di definizione per anni senza una chiara risoluzione.\r\n\r\nAi fini della documentazione clinica con questo archetipo, il problema e la diagnosi sono considerati un continuum, con livelli crescenti di dettaglio e prove di supporto che di solito fanno propendere verso all'etichetta di \"diagnosi\". In questo archetipo non è necessario classificare la condizione come \"problema\" o \"diagnosi\". I requisiti dei dati a supporto della documentazione di entrambi sono identici, con una struttura di dati aggiuntivi necessari per supportare l'inclusione dell'evidenza se e quando essa diventa disponibile. Esempi di problemi sono: il desiderio espresso dall'individuo di perdere peso, ma senza una diagnosi formale di obesità; o un problema di relazione con un membro della famiglia. Esempi di diagnosi formali includono un cancro che è supportato da informazioni storiche, risultati di esami, risultati istopatologici, risultati radiologici e soddisfa tutti i requisiti per i criteri diagnostici noti. In pratica, la maggior parte dei problemi o delle diagnosi non si colloca ad una delle due estremità dello spettro diagnostico del problema, ma da qualche parte nel mezzo.\r\n\r\nQuesto archetipo può essere utilizzato in molti contesti. Per esempio, la registrazione di un problema o di una diagnosi clinica durante un consulto clinico; la compilazione di un Elenco dei Problemi persistente; o per fornire una dichiarazione riassuntiva all'interno di un documento di Riepilogo delle dimissioni.\r\n\r\nIn pratica, i clinici usano molte qualificazioni specifiche del contesto, come passato/presente, primario/secondario, attivo/inattivo, ricovero/dimissione, ecc. I contesti possono essere specifici per il luogo, la specializzazione, l'episodio o il flusso di lavoro, e questi possono causare confusione o anche potenziali problemi di sicurezza se vengono riportati in elenchi di problemi o condivisi in documenti che sono al di fuori del contesto originale. Questi qualificatori possono essere archetipizzati separatamente e inclusi nello slot \"Status\", perché il loro uso varia in diverse configurazioni. Ci si aspetta che questi vengano usati per lo più all'interno del contesto appropriato e che non vengano condivisi al di fuori di tale contesto senza una chiara comprensione delle potenziali conseguenze. Per esempio, una diagnosi primaria per un clinico può essere secondaria per un altro specialista; un problema attivo può diventare inattivo (o viceversa) e questo può avere un impatto sull'uso sicuro del supporto decisionale clinico. In generale queste qualificazioni dovrebbero essere applicate localmente nel contesto del sistema clinico, e in pratica questi stati dovrebbero essere gestiti manualmente dai clinici per assicurare che le liste dei problemi attuali/passivi, attivi/inattivi o primari/secondari siano clinicamente accurate. \r\n\r\nQuesto archetipo sarà utilizzato come componente all'interno della cartella clinica orientata ai problemi, come descritto da Larry Weed. Ulteriori archetipi - che rappresentano concetti clinici come la condizione come un organizzatore generale per le diagnosi, ecc. - dovrà essere sviluppato per sostenere questo approccio.\r\n\r\nIn alcune situazioni, si può presumere che l'identificazione di una diagnosi rientri solo nelle competenze dei medici, ma questo non è l'intento di questo archetipo. Le diagnosi possono essere registrate utilizzando questo archetipo da qualsiasi professionista sanitario.",
+          "misuse" : "Da non utilizzare per registrare i sintomi come descritto dall'individuo - utilizzare l'archetipo di CLUSTER.symptom, di solito all'interno dell'archetipo di OBSERVATION.story.\r\n\r\nDa non utilizzare per registrare i risultati dell'esame - utilizzare la famiglia di archetipi CLUSTER.symptom, di solito annidati all'interno dell'archetipo di OBSERVATION.exam.\r\n\r\nDa non utilizzare per registrare i risultati di esami di laboratorio o diagnosi correlate, ad esempio diagnosi patologiche - utilizzare un archetipo appropriato della famiglia di archetipi di OBSERVATION.exam.\r\n\r\nDa non utilizzare per registrare i risultati degli esami di imaging o le diagnosi di imaging - utilizzare un archetipo appropriato della famiglia di archetipi di imaging dell'OBSERVATION.\r\n\r\nDa non utilizzare per registrare le \"diagnosi differenziali\" - utilizzare l'archetipo EVALUATION.differential_diagnosis.\r\n\r\nDa non utilizzare per registrare \"Motivo dell'incontro\" o \"Presentazione di un reclamo\" - utilizzare l'archetipo EVALUATION.reason_for_encounter.\r\n\r\nDa non utilizzare per registrare le procedure - utilizzare l'archetipo ACTION.procedure.\r\n\r\nDa non utilizzare per registrare i dettagli sulla gravidanza - utilizzare lo stato di EVALUATION.pregnancy_bf_status e EVALUATION.pregnancy e i relativi archetipi.\r\n\r\nDa non utilizzare per registrare dichiarazioni sul rischio per la salute o su potenziali problemi - utilizzare l'archetipo EVALUATION.health_risk.\r\n\r\nDa non utilizzare per registrare dichiarazioni su reazioni avverse, allergie o intolleranze - utilizzare l'archetipo EVALUATION.adverse_reaction.\r\n\r\nDa non utilizzare per la registrazione esplicita di un'assenza (o presenza negativa) di un problema o di una diagnosi, ad esempio \"Nessun problema o diagnosi nota\" o \"Nessun diabete noto\". Utilizzare l'archetipo EVALUATION.exclusion-problem_diagnosis per esprimere una dichiarazione positiva sull'esclusione di un problema o di una diagnosi.",
+          "originalResourceUri" : { },
+          "otherDetails" : { }
+        },
+        "fr" : {
+          "@type" : "RESOURCE_DESCRIPTION_ITEM",
+          "language" : {
+            "terminologyId" : {
+              "value" : "ISO_639-1"
+            },
+            "codeString" : "fr"
+          },
+          "purpose" : "Pour enregistrer des informations détaillées sur un problème de santé spécifique identifié ou sur un diagnostic particulier.\r\n\r\nLa définition d’un problème de santé est délibérément laissée ouverte dans le contexte de la documentation clinique, afin de recenser toute préoccupation, réelle ou perçue, susceptible d’affecter négativement, à quelque degré que ce soit, le bien-être d’une personne. Un problème de santé peut être identifié par la personne concernée, un proche ou un professionnel de santé. En revanche, un diagnostic est défini de manière plus précise sur la base de critères cliniques objectifs et n’est généralement établi que par un professionnel de santé.",
+          "keywords" : [ "problématique", "affection", "problème", "diagnostic", "préoccupation", "blessure", "impression clinique" ],
+          "use" : "À utiliser pour enregistrer des informations détaillées sur un problème de santé spécifique identifié ou sur un diagnostic particulier. \r\n\r\nIl est pratiquement impossible, dans la réalité, d’établir des définitions claires permettant de différencier un « problème » d’un « diagnostic » : nous ne pouvons pas déterminer de manière fiable à quel moment un problème doit être considéré comme un diagnostic. Lorsque les critères de diagnostic ou de classification sont remplis, on peut alors qualifier en toute confiance la condition de « diagnostic formel » ; mais avant que ces conditions ne soient remplies et tant qu’il existe des éléments probants à l’appui, il peut également être valable d’utiliser le terme « diagnostic ». La quantité d’éléments probants requise pour attribuer l’étiquette de « diagnostic » n’est pas facile à définir et, en réalité, varie probablement d’une condition à l’autre. De nombreux comités de normalisation se penchent depuis des années sur ce casse-tête définitionnel sans parvenir à une résolution claire.\r\n\r\nAux fins de la documentation clinique avec cet archétype, le « problème » et le « diagnostic » sont considérés comme un continuum, les niveaux croissants de détail et de preuves à l’appui conférant généralement plus de poids à l’étiquette de « diagnostic ». Dans cet archétype, il n’est pas nécessaire de classer l’affection comme un « problème » ou un « diagnostic ». Les exigences en matière de données pour justifier l'un ou l'autre sont identiques, une structure de données supplémentaire étant requise pour permettre l’intégration des preuves si et quand celles-ci deviennent disponibles. Parmi les exemples de problèmes, on peut citer : le souhait exprimé par la personne de perdre du poids, sans pour autant qu’il y ait de diagnostic formel d’obésité ; ou un problème relationnel avec un membre de la famille. Parmi les exemples de diagnostics formels, on peut citer un cancer soutenu par des antécédents médicaux, des résultats d’examen, des résultats histopathologiques et radiologiques, et qui répond à toutes les exigences des critères diagnostiques connus. Dans la pratique, la plupart des problèmes ou des diagnostics ne se situent pas à l’une ou l’autre extrémité du spectre problème-diagnostic, mais quelque part entre les deux.\r\n\r\nCet archétype peut être utilisé dans de nombreux contextes. Par exemple, pour enregistrer un problème ou un diagnostic clinique lors d’une consultation ; pour alimenter une liste de problèmes persistants ; ou pour fournir un résumé dans un document de compte rendu de sortie.\r\n\r\nDans la pratique, les cliniciens utilisent de nombreux qualificatifs spécifiques au contexte, tels que passé/présent, primaire/secondaire, actif/inactif, admission/sortie, etc. Les contextes peuvent être spécifiques à un lieu, à une spécialité, à un épisode ou à un flux de travail, et cela peut être source de confusion, voire poser des problèmes de sécurité s’ils sont reproduits dans des listes de problèmes ou partagés dans des documents hors du contexte d’origine. Ces qualificatifs peuvent être définis dans des archétypes distincts et être inclus dans le slot « Statut », car leur utilisation varie selon les contextes. On s’attend à ce qu’ils soient principalement utilisés dans le contexte approprié et qu’ils ne soient pas partagés en dehors de ce contexte sans une compréhension claire des conséquences potentielles. Par exemple, un diagnostic principal pour un clinicien peut être un diagnostic secondaire pour un autre spécialiste ; un problème actif peut devenir inactif (ou inversement), ce qui peut avoir un impact sur l’utilisation sûre de l’aide à la décision clinique. En général, ces qualificatifs doivent être appliqués localement dans le contexte du système clinique, et dans la pratique, ces statuts doivent être gérés manuellement par les cliniciens afin de garantir que les listes de problèmes « actuels/passés », « actifs/inactifs » ou « principaux/secondaires » soient cliniquement exactes. \r\n\r\nCet archétype sera utilisé comme composant au sein du dossier médical axés sur les problèmes (Problem Oriented Medical Record), tel que décrit par Larry Weed. D’autres archétypes, représentant des concepts cliniques tels que l’« état pathologique » en tant qu’organisateur global des diagnostics, etc., devront être développés pour soutenir cette approche.\r\n\r\nDans certaines situations, on peut supposer que l’identification d’un diagnostic relève exclusivement de l’expertise des médecins, mais ce n’est pas l’objectif de cet archétype. Les diagnostics peuvent être enregistrés à l’aide de cet archétype par n’importe quel professionnel de santé.",
+          "misuse" : "À ne pas utiliser pour enregister les symptômes tels que décrits par la personne concernée — utiliser l’archétype CLUSTER.symptom, généralement au sein de l’archétype OBSERVATION.story.\r\n\r\nÀ ne pas utiliser pour enregistrer les résultats d’examens — utiliser la famille d’archétypes CLUSTER liés aux examens, généralement imbriqués dans l’archétype OBSERVATION.exam.\r\n\r\nÀ ne pas utiliser pour enregistrer les résultats d’analyses de laboratoire ou les diagnostics associés, par exemple les diagnostics pathologiques — utilisez un archétype approprié de la famille des archétypes OBSERVATION relatifs au laboratoire.\r\n\r\nÀ ne pas utiliser pour enregistrer les résultats d’examens d’imagerie ou les diagnostics d’imagerie — utilisez un archétype approprié de la famille des archétypes OBSERVATION relatifs à l’imagerie.\r\n\r\nÀ ne pas utiliser pour enregister des « diagnostics différentiels » : utilisez l’archétype EVALUATION.differential_diagnosis.\r\n\r\nÀ ne pas utiliser pour enregistrer le « motif de la consultation » ou la « plainte principale » : utilisez l’archétype EVALUATION.reason_for_encounter.\r\n\r\nÀ ne pas utiliser pour enregistrer des interventions : utilisez l’archétype ACTION.procedure.\r\n\r\nÀ ne pas utiliser pour enregister des informations relatives à la grossesse — utilisez les archétypes EVALUATION.pregnancy_bf_status, EVALUATION.pregnancy et les archétypes associés.\r\n\r\nÀ ne pas utiliser pour enregister des informations concernant des risques pour la santé ou des problèmes potentiels — utilisez l’archétype EVALUATION.health_risk.\r\n\r\nÀ ne pas utiliser pour enregister des déclarations concernant des effets indésirables, des allergies ou des intolérances — utilisez l’archétype EVALUATION.adverse_reaction.\r\n\r\nÀ ne pas utiliser pour enregister l’absence (ou la présence négative) d’un problème ou d’un diagnostic, par exemple « Aucun problème ou diagnostic connu » ou « Aucun diabète connu ». Utilisez l’archétype EVALUATION.exclusion-problem_diagnosis pour exprimer une affirmation positive concernant l’exclusion d’un problème ou d’un diagnostic.",
+          "originalResourceUri" : { },
+          "otherDetails" : { }
+        },
+        "zh-cn" : {
+          "@type" : "RESOURCE_DESCRIPTION_ITEM",
+          "language" : {
+            "terminologyId" : {
+              "value" : "ISO_639-1"
+            },
+            "codeString" : "zh-cn"
+          },
+          "purpose" : "旨在用于记录关于单个已明确的健康问题或诊断的详情。\r\n\r\n在临床文档记录的背景下，健康问题故意保持了宽松的预定适用范围，以便采集任何可能对个人健康产生任何程度不利影响的真实或所感知到的担忧/关注事项（concern）。健康问题可能是由个人（患者本人）、[非正规]照护人员或医疗保健专业人员来确定。然而，诊断则另外还依据客观的临床评判标准进行了定义，且通常仅仅是由医疗保健专业人员来确定。",
+          "keywords" : [ "事宜", "事项", "情况", "健康状况", "病情", "问题", "诊断", "关注事项", "担心事项", "担忧", "损伤", "临床印象" ],
+          "use" : "旨在用于记录关于单个已明确的健康问题或诊断的详情。\r\n\r\n在实践当中，几乎不可能做出明确的定义来区分“问题”（problem）与“诊断”（diagnosis）——我们无法可靠地判断究竟何时才应该将问题视为诊断。当诊断或分类标准得以成功满足时，我们可以自信地将相应的情况/病情（condition）称为正式的诊断，但在满足此类的评判标准/条件之前，且存在可用的支持性证据之时，也可以有效合理地采用“诊断”一词。诊断标签所需支持性证据的数量并不容易定义，实际上很可能还会因情况而异。多年来，许多标准委员会一直在努力解决这个定义难题，但目前还没有明确的解决办法。\r\n\r\n对于利用本原始型的临床文档记录目的来说，在此会将问题与诊断视为统一的连续体系，且由问题到诊断，不断增加的细节水平和支持性证据通常会为“诊断”标签带来更大的权重。在本原始型当中，没有必要将情况/健康状况/病情归类为“问题”还是“诊断”。支持两者文档记录工作的数据需求完全相同，当证据变得可用之时，就需要额外的数据结构来支持收纳相应的证据。关于问题的例子包括：在没有关于肥胖的正式诊断的情况下，个人所表达的关于减肥的愿望；或者是与特定家庭成员的关系问题。关于正式诊断的示例包括拥有历史/病史信息、检查结果、组织病理学发现、放射医学发现支持并满足已知诊断标准所有要求的癌症。在实践当中，大多数的问题或诊断并不处于问题—诊断连续体系的两端，而是介于两者之间。\r\n\r\n本原始型可用于很多的上下文背景。例如，在临床就诊咨询/会诊期间对问题或临床诊断的记录；填写持续存在/更新的问题清单；或者是提供出院摘要文档之中总结性陈述。\r\n\r\n在实践当中，临床医务人员/临床医生会使用许多上下文特异性的限定词（context-specific qualifier），如过去/现在、主要/次要、现行有效/无效、入院/出院等等。上下文背景可以针对的是位置/场所、专业、服务节段（episode）或工作流，如果将此类的限定词长久存储在问题清单当中，或者是在原始上下文背景之外的文档当中加以共享，则可能会导致混淆/困惑甚至潜在的安全问题。可以单独对此类的限定词进行原始型化，并将其收纳在状态槽位'Status'之中，因为它们的用法在不同的场所环境下会有所不同。期望将此类的限定词/状态主要用于合适的上下文背景，而不是在没有清楚地了解潜在后果的情况下在相应的上下文背景之外共享。例如，一位临床医生的初步诊断可能是另一位专科医生的次要诊断；现行有效的问题可能会变为无效状态（反之亦然），而这种情况可能会影响临床决策支持（CDS）措施的安全使用。一般来说，应该在本地将这些状态应用于相应临床系统的上下文背景，而在实践当中，则应该由临床医务人员/临床医生来手动管理这些状态，以确保当前/过去、现行有效/无效或主要/次要的问题的列表在临床上是准确的。\r\n\r\n正如拉里·维德（Larry Weed）所描述的那样，在面向问题的病历（Problem Oriented Medical Record）当中，本原始型将会作为一种组件来使用。为了支持这种方法，需要开发其他原始型，以便将情况/健康状况/病情（condition）之类的临床概念表示为诊断的总体组织手段等。\r\n\r\n在某些情况下，可能会假定认为诊断的确定仅仅属于是医生的专长，但这一点并不是本原始型的意图。任何的医疗保健专业人员都可以利用本原始型来记录诊断。",
+          "misuse" : "并非旨在用于记录个人（患者本人）所描述的症状 - 对此，请采用群簇型症状原始型 CLUSTER.symptom 来记录，且通常会将后者放在观察型主观临床病史原始型 OBSERVATION.story 之中。\r\n\r\n并非旨在用于记录检查发现/所见 - 对此，请采用与检查相关的群簇型原始型系列，且通常会将后者嵌套在观察型检查原始型 OBSERVATION.exam 当中。\r\n\r\n并非旨在用于记录实验室检验结果或相关的诊断，如病理诊断 - 对此，请选用观察型实验室[检验]原始型系列之中合适的原始型。\r\n\r\n并非旨在用于记录成像检查结果或成像诊断 - 对此，请选用观察型成像/影像学原始型系列之中合适的原始型。\r\n\r\n并非旨在用于记录鉴别诊断（Differential Diagnosis） - 对此，请采用评价型鉴别诊断原始型 EVALUATION.differential_diagnosis。\r\n\r\n并非旨在用于记录就医/就诊原因（Reason for Encounter）或当前主诉（Present Complaint） - 对此，请采用评价型就医/就诊原因原始型 EVALUATION.reason_for_encounter。\r\n\r\n并非旨在用于记录操作[项目] - 对此，请采用行动型操作[项目]原始型 ACTION.procedure。\r\n\r\n并非旨在用于记录关于妊娠的详情 - 对此，请采用评价型妊娠【bf: 哺乳?】状态原始型 EVALUATION.pregnancy_bf_status 和评价型妊娠原始型 EVALUATION.pregnancy 以及相关的原始型。\r\n\r\n并非旨在用于记录关于健康风险或潜在问题的陈述 - 对此，请采用评价型健康风险原始型 EVALUATION.health_risk。\r\n\r\n并非旨在用于记录关于不良反应、过敏/变态反应或不耐的陈述 - 对此，请采用评价型不良反应原始型 EVALUATION.adverse_reaction。\r\n\r\n并非旨在用于明确记录关于并不存在（或否定存在）特定问题或诊断的情况，如“无已知问题或诊断”或“无已知糖尿病”。对此，请采用评价型除外问题/诊断原始型 EVALUATION.exclusion-problem_diagnosis 来表达关于排除特定问题或诊断的明确陈述。\r\n\r\n",
+          "originalResourceUri" : { },
+          "otherDetails" : { }
+        },
+        "es" : {
+          "@type" : "RESOURCE_DESCRIPTION_ITEM",
+          "language" : {
+            "terminologyId" : {
+              "value" : "ISO_639-1"
+            },
+            "codeString" : "es"
+          },
+          "purpose" : "Este arquetipo se utilizará para registrar un único problema de salud o diagnóstico identificado para el paciente.\r\n\r\nEl alcance del arquetipo se dejó deliberadamente abierto, para poder capturar cualquier inquietud real o percibida que afecte en cualquier grado la salud de un paciente. Independientemente de quién detecte el problema, el diagnóstico debe ser definido basado en criterios clínicos objetivos, determinados por un profesional clínico.",
+          "keywords" : [ "asunto", "condición", "problema", "diagnóstico", "preocupación", "lesión", "impresión clínica" ],
+          "use" : "Este arquetipo se utilizará para registrar un único problema de salud o diagnóstico identificado para el paciente.\r\n\r\nLas definiciones claras que permitan diferenciar entre un \"problema\" y un \"diagnóstico\" son casi imposibles en la práctica: no podemos decir con certeza cuándo un problema debe considerarse como un diagnóstico. Cuando se cumplen con éxito los criterios de diagnóstico o clasificación, podemos llamar con seguridad a la afección un diagnóstico formal, pero antes de que se cumplan estas condiciones y mientras haya evidencia disponible que lo respalde, también puede ser válido utilizar el término \"diagnóstico\". La cantidad de evidencia que respalda la etiqueta de diagnóstico no es fácil de definir y en realidad probablemente varía de una condición a otra. Muchos comités de normas han lidiado con este enigma de definición durante años sin una resolución clara.\r\n\r\nA efectos de la documentación clínica con este arquetipo, el problema y el diagnóstico se consideran un continuo, con niveles crecientes de detalle y evidencia de apoyo que generalmente aportan peso a la etiqueta de \"diagnóstico\". En este arquetipo no es necesario clasificar la condición como \"problema\" o \"diagnóstico\". Los requisitos de datos para respaldar la documentación de cualquiera de los dos son idénticos, con una estructura de datos adicional requerida para respaldar la inclusión de la evidencia cuando esté disponible. Ejemplos de problemas incluyen: el deseo expresado por el individuo de perder peso, pero sin un diagnóstico formal de obesidad; o un problema de relación con un miembro de la familia. Ejemplos de diagnósticos formales incluirían un cáncer que esté respaldado por información histórica, hallazgos de exámenes, hallazgos histopatológicos, hallazgos radiológicos y que cumpla con todos los requisitos de los criterios de diagnóstico conocidos. En la práctica, la mayoría de los problemas o diagnósticos no se encuentran en ninguno de los extremos del espectro de diagnóstico de problemas, sino en algún punto intermedio.\r\n\r\nEste arquetipo se puede utilizar en muchos contextos. Por ejemplo, registrar un problema o un diagnóstico clínico durante una consulta clínica; completar una Lista de Problemas persistente; o para proporcionar un resumen dentro de un Documento de Alta Médica.\r\n\r\nEn la práctica, los médicos utilizan muchos calificadores específicos según el contexto, como pasado/presente, primario/secundario, activo/inactivo, admisión/alta, etc. Los contextos pueden ser específicos de la ubicación, la especialización, el episodio o el flujo de trabajo, y estos pueden causar confusión o incluso posibles problemas de seguridad si se perpetúan en Listas de Problemas o se comparten en documentos que están fuera del contexto original. Estos calificadores se pueden arquetipar por separado e incluir en el hueco \"Estado\", porque su uso varía en diferentes entornos. Se espera que estos se utilicen principalmente dentro del contexto apropiado y no se compartan fuera de ese contexto sin una comprensión clara de las posibles consecuencias. Por ejemplo, un diagnóstico primario para un médico puede ser secundario para otro especialista; un problema activo puede volverse inactivo (o viceversa) y esto puede afectar el uso seguro del apoyo a las decisiones clínicas. En general, estos calificadores deben aplicarse localmente dentro del contexto del sistema clínico y, en la práctica, estos estados deben ser seleccionados manualmente por los médicos para garantizar que las listas de problemas actuales/pasados, activos/inactivos o primarios/secundarios sean clínicamente precisas.\r\n\r\nEste arquetipo se utilizará como componente dentro del Registro Médico Orientado a Problemas tal como lo describe Larry Weed. Será necesario desarrollar arquetipos adicionales, que representen conceptos clínicos como la condición como organizador general de diagnósticos, etc., para respaldar este enfoque.\r\n\r\nEn algunas situaciones, se puede suponer que la identificación de un diagnóstico sólo se ajusta a la experiencia de los médicos, pero ésta no es la intención de este arquetipo. Cualquier profesional sanitario puede registrar los diagnósticos utilizando este arquetipo.",
+          "misuse" : "No se debe utilizar para registrar síntomas descritos por el paciente; para eso, utilizar el arquetipo CLUSTER.symtom, generalmente dentro del arquetipo OBSERVATION.story.\r\n\r\nNo se debe utilizar para registrar hallazgos; para eso, utilizar arquetipos CLUSTER relacionados con la examinación, usualmente relacionados con el arquetipo OBSERVATION.exam.\r\n\r\nNo se debe utilizar para registrar resultados de pruebas de laboratorio o diagnósticos relacionados, por ejemplo, diagnósticos patológicos; para eso, utilizar un arquetipo apropiado de la familia de arquetipos OBSERVATION de laboratorio.\r\n\r\nNo se debe utilizar para registrar resultados de exámenes de imágenes o diagnósticos de imágenes; para eso, utilizar un arquetipo apropiado de la familia de imágenes de tipo OBSERVATION.\r\n\r\nNo se debe utilizar para registrar 'Diagnósticos Diferenciales'; para eso, utilizar el arquetipo EVALUATION.differential_diagnosis.\r\n\r\nNo se debe utilizar para registrar el motivo de consulta o problema presentado por el paciente; para eso, utilizar el arquetipo EVALUATION.reason_for_encounter.\r\n\r\nNo se debe utilizar para registrar procedimientos; para eso, utilizar el arquetipo ACTION.procedure.\r\n\r\nNo se debe utilizar para registrar detalles sobre el embarazo; para eso, utilizar los arquetipos EVALUATION.pregnancy_bf_status y EVALUATION.pregnancy, o arquetipos relacionados.\r\n\r\nNo se debe utilizar para registrar riesgos o problemas potenciales; para eso, utilizar el arquetipo EVALUATION.health_risk.\r\n\r\nNo se debe utilizar para registrar declaraciones sobre reacciones adversas, alergias o intolerancias; para eso, utilizar el arquetipo EVALUATION.adverse_reaction.\r\n\r\nNo se debe utilizar para el registro explícito de una ausencia (o presencia negativa) de un problema o diagnóstico, por ejemplo, \"No se conocen problemas o diagnósticos\" o \"No se conoce diabetes\". Utilice el arquetipo EVALUATION.exclusion-problem_diagnosis para expresar una afirmación positiva sobre la exclusión de un problema o diagnóstico.",
+          "copyright" : "© openEHR Foundation",
+          "originalResourceUri" : { },
+          "otherDetails" : { }
+        },
+        "zh" : {
+          "@type" : "RESOURCE_DESCRIPTION_ITEM",
+          "language" : {
+            "terminologyId" : {
+              "value" : "ISO_639-1"
+            },
+            "codeString" : "zh"
+          },
+          "purpose" : "For recording details about a single, identified health problem or diagnosis. \r\n\r\nThe intended scope of a health problem is deliberately kept loose in the context of clinical documentation, so as to capture any real or perceived concerns that may adversely affect an individual's wellbeing to any degree. A health problem may be identified by the individual, a carer or a healthcare professional. However, a diagnosis is additionally defined based on objective clinical criteria, and usually determined only by a healthcare professional.",
+          "keywords" : [ ],
+          "originalResourceUri" : { },
+          "otherDetails" : {
+            "notes" : "Generated automatically by Adl Designer"
+          }
+        },
+        "nb" : {
+          "@type" : "RESOURCE_DESCRIPTION_ITEM",
+          "language" : {
+            "terminologyId" : {
+              "value" : "ISO_639-1"
+            },
+            "codeString" : "nb"
+          },
+          "purpose" : "For å registrere detaljer om ett identifisert helseproblem eller en diagnose.\r\n\r\nOmfanget for et helseproblem er med vilje løst definert, for å kunne registrere en reell eller selvoppfattet bekymring som i større eller mindre grad kan påvirke et individs velvære negativt. Et helseproblem kan identifiseres av individet selv, en omsorgsperson eller av helsepersonell. En diagnose er derimot definert basert på objektive kliniske kriterier, og stilles som regel bare av helsepersonell.",
+          "keywords" : [ "emne", "problem", "tilstand", "hindring", "diagnose", "helseproblem", "bekymring", "funn", "helsetilstand", "konflikt", "utfordring", "klinisk bilde" ],
+          "use" : "Brukes til å registrere detaljer om ett identifisert helseproblem eller en diagnose. \r\n\r\nÅ klart definere skillet mellom et \"problem\" og en \"diagnose\" er i praksis nesten umulig, og vi kan ikke på en pålitelig måte si når et problem skal ses på som en diagnose. Når diagnostiske- eller klassifikasjonskriterier er innfridd kan vi trygt kalle tilstanden en formell diagnose, men før disse kriteriene er møtt kan det dersom det finnes støttende funn også være riktig å kalle den en diagnose. Mengden støttende funn som kreves for å sette merkelappen \"diagnose\" er ikke lett å definere, og varierer sannsynligvis i praksis fra tilstand til tilstand. Mange standardiseringskomiteer har arbeidet med dette definisjonsproblemet i årevis uten å komme til noen klar konklusjon.\r\n\r\nNår det gjelder klinisk dokumentasjon med denne arketypen må problemer og diagnoser ses på som deler av et spektrum der økende detaljgrad og mengde støttende funn som regel gir vekt mot merkelappen \"diagnose\". I denne arketypen er det ikke nødvendig å klassifisere tilstanden som enten et problem eller en diagnose. Datastrukturen for å dokumentere dem er identisk, med tilleggsstrukturer som støtter inklusjon av nye funn når eller hvis de blir tilgjengelige. Eksempler på problemer kan være et individs uttrykte ønske om å gå ned i vekt uten en formell diagnose av fedme, eller problemer i forholdet til et familiemedlem. Eksempler på formelle diagnoser kan være en kreftsvulst der diagnosen er støttet av historisk informasjon, undersøkelsesfunn, histologiske funn, radiologiske funn, og som møter alle diagnosekriterier. I praksis er de fleste problemer eller diagnoser ikke i hver sin ende av problem/diagnose-spektrumet, men et sted mellom.\r\n\r\nDenne arketypen kan brukes i mange sammenhenger. Eksempler kan være å registrere et problem eller en klinisk diagnose under en klinisk konsultasjon, fylle en persistent problemliste, eller for å gi oppsummerende informasjon i en epikrise.\r\n\r\nI praksis bruker klinikere mange kvalifikatorer som nåværende/tidligere, hoved/bidiagnose, aktiv/inaktiv, innleggelse/utskriving, etc. Sammenhengene kan være steds-, spesialiserings-, episode- eller arbeidsflytspesifikke, og disse kan forårsake forvirring eller til og med mulige sikkerhetsrisikoer dersom de videreføres i problemlister eller deles i dokumenter utenfor sin opprinnelige sammenheng. Disse kvalifikatorene kan arketypes separat og inkluderes i \"Status\"-SLOTet, fordi bruken varierer i ulike settinger. Disse vil sannsynligvis hovedsakelig brukes i passende sammenhenger, og ikke deles utenfor sammenhengen uten en klar forståelse av mulige konsekvenser. For eksempel kan en hoveddiagnose for en kliniker være en bidiagnose for en annen spesialist, et aktivt problem kan bli inaktivt (og omvendt), og dette kan ha innvirkning på sikkerhet og beslutningsstøtte. Generelt burde disse kvalifikatorene brukes lokalt og innenfor kontekst i det kliniske systemet, og i praksis bør de manuelt administreres av klinikere for å sikre at lister over nåværende/tidligere, aktiv/inaktiv eller hoved/bidiagnoser er klinisk presise.\r\n\r\nDenne arketypen vil bli brukt som en komponent i den problemorienterte journalen som beskrevet av Larry Weed. Tilleggsarketyper som representerer kliniske konsepter som f.eks. \"tilstand\" som en overbygning for diagnoser etc, vil måtte utvikles for å støtte dette.\r\n\r\nI noen situasjoner antas det at å stille en diagnose ligger fullstendig innenfor legers domene, men dette er ikke hensikten med denne arketypen. Diagnoser kan registreres av alt helsepersonell ved hjelp av denne arketypen.",
+          "misuse" : "Brukes ikke til å registrere symptomer slik de beskrives av individet. Til dette brukes CLUSTER.symptom-arketypen, som regel innenfor OBSERVATION.story-arketypen.\r\n\r\nBrukes ikke til å registrere funn ved klinisk undersøkelse. Til dette brukes gruppen av undersøkelsesrelaterte CLUSTER-arketyper, som regel innenfor OBSERVATION.exam-arketypen.\r\n\r\nBrukes ikke til å registrere laboratoriesvar eller relaterte diagnoser for eksempel patologiske diagnoser. Til dette brukes en passende arketype fra laboratoriefamilien av OBSERVATION-arketyper.\r\n\r\nBrukes ikke til å registrere billeddiagnostiske svar eller diagnoser. Til dette brukes en passende arketype fra billeddiagnostikkfamilien av OBSERVATION-arketyper.\r\n\r\nBrukes ikke til å registrere differensialdiagnoser. Til dette brukes EVALUATION.differential_diagnosis-arketypen.\r\n\r\nBrukes ikke til å registrere kontaktårsak eller klinisk problemstilling ved kontakt. Til dette brukes EVALUATION.reason_for_encounter-arketypen.\r\n\r\nBrukes ikke til å registrere prosedyrer, til dette brukes ACTION.procedure-arketypen.\r\n\r\nBrukes ikke til å registrere detaljer om graviditet utover diagnoser. Til dette brukes EVALUATION.pregnancy_bf_status og EVALUATION.pregnancy, samt relaterte arketyper.\r\n\r\nBrukes ikke til å registrere vurderinger av potensiale og sannsynlighet for fremtidige problemer, diagnoser eller andre uønskede helseeffekter, til dette brukes EVALUATION.health_risk-arketypen.\r\n\r\nBrukes ikke til å registrere utsagn om uønskede reaksjoner, allergier eller intoleranser - bruk EVALUATION.adverse_reaction-arketypen.\r\n\r\nBrukes ikke til å registrere et eksplisitt fravær (eller negativ tilstedeværelse) av et problem eller en diagnose, f.eks. \"ingen kjente problemer eller diagnoser\" eller \"ingen kjent diabetes\". Bruk EVALUATION.exclusion-problem_diagnosis for å uttrykke fravær av et problem eller en diagnose.\r\n\r\nBrukes ikke til å registrere pasientens tilgjengelige ressurser for egenomsorg - bruk egne EVALUATION-arketyper for dette formålet.",
+          "copyright" : "© openEHR Foundation",
+          "originalResourceUri" : { },
+          "otherDetails" : { }
+        },
+        "es-ar" : {
+          "@type" : "RESOURCE_DESCRIPTION_ITEM",
+          "language" : {
+            "terminologyId" : {
+              "value" : "ISO_639-1"
+            },
+            "codeString" : "es-ar"
+          },
+          "purpose" : "Para el registro de detalles acerca de un único problema de salud o diagnóstico.\r\nEl alcance previsto del problema de salud se mantiene deliberadamente poco definido en el contexto de la documentación clínica, de modo tal que pueda representarse cualquier problema, real o percibido, que pueda afectar al bienestar de un individuo en cualquier grado. Un problema de salud puede ser identificado por un individuo, un cuidador, o un profesional de la salud. Para la definición de un diagnóstico se require además de criterios clínicos objetivos, habitualmente determinados por un profesional de la salud.",
+          "keywords" : [ "asunto", "condición", "problema", "diagnóstico", "preocupación", "lesión", "impresión clínica" ],
+          "use" : "Utilícese para registrar detalles acerca de un único problema de salud o diagnóstico.\r\n\r\nUna definición clara que permita diferenciar un \"problema\" de un \"diagnóstico\" es casi imposible en la práctica - no podemos determinar en forma confiable cuando un problema debería ser considerado un diagnóstico. Cuando se cumplen con éxito determinados criterios diagnósticos o de clasificación es posible denominar una condición como un diagnóstico formal, pero previo al cumplimiento de dichos criterios y en tanto exista evidencia clínica que lo sustente, también puede ser válido el uso del término \"diagnóstico\". La cantidad de evidencia de apoyo varía de caso en caso. Muchos comités de estándares han lidiado con este problema por años sin lograr una resolución clara.\r\n\r\nA los fines de la documentación clínica mediante este arquetipo, problema y diagnóstico son considerados como un continuo, donde el incremento de los niveles de detalle y sustento en la evidencia inclinan la balanza hacia la etiqueta de \"diagnóstico\". Los requerimientos de datos que sustentan la documentación de ambos son idénticos, siendo necesarias estructuras de datos adicionales para sustentar la inclusión de la evidencia cuando esta exista y se encuentre disponible. Los ejemplos de problemas incluyen: la expresión del deseo de bajar de peso por parte de un individuo sin la existencia de un diagnóstico formal de obesidad, o un problema de relación con un familiar. Los ejemplos de diagnósticos formales incluyen un cáncer fundamentado en información histórica, los hallazgos de un examen, los hallazgos histopatológicos, los hallazgos radiológicos, y que cumplen todos los criterios diagnósticos. En la práctica, la mayoría de los problemas o diagnósticos no se encuentran en los extremos del espectro problema-diagnóstico sino que se ubican en alguna posición intermedia.\r\n\r\nEste arquetipo puede ser utilizado en diversos contextos. Por ejemplo, para registrar un problema o diagnóstico clínico durante una consulta clínica, para la elaboración de una Lista de Problemas persistente, o para proveer una afirmación sumaria dentro de un documento de Resumen de Alta.\r\n\r\nEn la práctica, los clínicos utilizan muchos calificadores dependientes del contexto, tales como pasado/actual, primario/secundario, activo/inactivo, admisión/egreso, etc. Estos contextos pueden ser relativos a la localización, la especialización, el episodio, o a un instancia de un proceso, pudiendo entonces generar confusión o riesgos potenciales de seguridad para el paciente si son incluidos en Listas de Problemas o documentos compartidos que carecen del contexto original. Estos contextos pueden ser arquetipados en forma separada e incluidos en el slot de \"Estado\", dado que su uso varía en diferentes escenarios. Su uso mayormente pretendido debe darse en el contexto apropiado y no debería ser compartido fuera de dicho contexto sin una clara comprensión de sus consecuencias potenciales. Por ejemplo: un diagnóstico primario podría ser un diagnóstico secundario para otro especialista; un problema activo puede tornarse inactivo (o viceversa) e impactar en la seguridad de una decisión clínica. En general, estos calificadores deberían aplicarse localmente dentro del contexto del sistema clínico y en la práctica estos estados deberían ser manualmente mantenidos por clínicos a fin de asegurar que las listas de problemas, actuales o pasados, activos o inactivos o primarios y secundarios, sean clínicamente exactos.\r\n\r\nEste arquetipo será utilizado como un componente del Registro Médico Orientado al Problema descripto por Larry Weed. Se requerirá del desarrollo de arquetipos adicionales para la representación de conceptos clínicos tales como una condición para un organizador general de diagnósticos, etc.\r\n\r\nEn algunas situaciones puede asumirse que la identificación de un diagnóstico solo se ajusta a la experticia del médico, pero no es el propósito de este arquetipo. Los diagnósticos pueden ser registrados mediante este arquetipo por parte de cualquier profesional.\r\n",
+          "misuse" : "No debe ser utilizado para registrar síntomas tal cual fueron descriptos por el individuo; para ello se debe utilizar el arquetipo CLUSTER.symptom, habitualmente dentro del contexto del arquetipo OBSERVATION.story.\r\n\r\nNo debe ser utilizado para registrar hallazgo de exámenes, para ello se debe utilizar la familia de arquetipos relacionados a exámenes, habitualmente contenidos dentro del arquetipo OBSERVATION.exam.\r\n\r\nNo debe ser utilizado para registrar hallazgos de pruebas de laboratorio o diagnósticos relacionados (como por ejemplo diagnósticos patológicos); para ello se debe utilizar un arquetipo apropiado de la familia de arquetipos del tipo OBSERVATION.\r\n\r\nNo debe ser utilizado para registrar resultados de exámenes por imágenes o diagnósticos imagenológicos; para ello se debe utilizar un arquetipo apropiado de la familia de arquetipos del tipo OBSERVATION.\r\n\r\nNo debe ser utilizado para registrar diagnósticos diferenciales; para ello se debe utilizar el arquetipo EVALUATION.differential_diagnosis.\r\n\r\nNo debe ser utilizado para registrar \"Motivos de Consulta\"; para ello se debe utilizar el arquetipo EVALUATION.reason_for_encounter.\r\n\r\nNo debe ser utilizado para registrar procedimientos; para ello se debe utilizar el arquetipo ACTION.procedure.\r\n\r\nNo debe ser utilizado para registrar detalles acerca del embarazo; para ello se debe utilizar los arquetipos EVALUATION.pregnancy_bf_status, EVALUATION.pregnancy y los arquetipos relacionados.\r\n\r\nNo debe ser utilizado para registrar aseveraciones acerca de riesgos para la salud o problemas potenciales; para ello se debe utilizar el arquetipo EVALUATION.health_risk.\r\n\r\nNo debe ser utilizado para registrar aseveraciones acerca de reacciones adversas, alergias o intolerancias; para ello se debe utilizar el arquetipo EVALUATION.adverse_reaction.\r\n\r\n\r\nNo debe ser utilizado para registrar la ausencia explícita (o presencia negativa) de un problema o diagnóstico (como por ejemplo \"sin diagnósticos o problemas conocidos\" o \"sin diabetes conocida\"); para expresar una aseveración positiva acerca de la exclusión de un problema o diagnóstico se debe utilizar el arquetipo EVALUATION.exclusion-problem_diagnosis.",
+          "copyright" : "© openEHR Foundation",
+          "originalResourceUri" : { },
+          "otherDetails" : { }
+        },
+        "ja" : {
+          "@type" : "RESOURCE_DESCRIPTION_ITEM",
+          "language" : {
+            "terminologyId" : {
+              "value" : "ISO_639-1"
+            },
+            "codeString" : "ja"
+          },
+          "purpose" : "特定された単一の健康上のプロブレムや診断に関する詳細を記録するためのものである。\r\n\r\n臨床記録の文脈において、「健康上のプロブレム」の範囲は意図的に広く定義されている。これは、個人のウェルビーイング（心身の健康や幸福）に何らかの形で悪影響を及ぼし得る懸念事項を、それが客観的な事実であるか主観的な認識であるかを問わず、すべて捉えるためである。健康上のプロブレムは、本人、介護者、または医療従事者によって特定され得る。一方、「診断」は客観的な臨床基準に基づいて定義されるものであり、通常は医療従事者のみが下す判断となる。",
+          "keywords" : [ "課題", "病態", "問題", "プロブレム", "診断", "懸念", "外傷", "臨床的印象", "傷病名", "病名" ],
+          "use" : "特定された単一の健康上のプロブレムや診断に関する詳細を記録するために使用される。\r\n\r\n「プロブレム（problem）」と「診断（diagnosis）」を区別する明確な定義を実務上で定めることはほぼ不可能である。ある「プロブレム」をいつ「診断」とみなすべきかを確実に判断することはできない。診断基準や分類基準を完全に満たせば、その状態を正式な「診断」と呼ぶことができるが、基準を満たす前であっても、それを裏付ける証拠があれば「診断」という用語を使用することが妥当な場合もある。「診断」と呼ぶために必要な証拠の量は定義が難しく、実際には疾患や状態によって異なるだろう。多くの標準化委員会が長年にわたり、この定義上の難問に取り組んできたが、明確な解決には至っていない。\r\n\r\nこのarchetypeを用いた臨床記録においては、「プロブレム」と「診断」は連続したもの（スペクトラム）として扱われる。詳細情報や裏付けとなる証拠が増えるにつれて、通常は「診断」というラベルが適用される方向へと重み付けがなされる。このarchetypeでは、対象となる状態を「プロブレム」か「診断」のいずれかに分類する必要はない。どちらを記録する場合でも必要なデータ要件は同じであり、証拠が利用可能になった際にそれを追加するためのデータ構造が用意されている。「プロブレム」の例としては、肥満の正式な診断はなされていないものの、本人が減量を希望している場合や、家族との人間関係の問題などが挙げられる。一方、正式な「診断」の例としては、病歴、診察所見、組織病理学的所見、画像診断所見によって裏付けられ、既知の診断基準の要件をすべて満たす癌などが挙げられる。実際には、多くの「プロブレム」や「診断」は、「プロブレム」と「診断」というスペクトラムの両端のどちらかにあるわけではなく、その中間のどこかに位置している。\r\n\r\nこのarchetypeは、さまざまな状況で使用できる。例えば、診療中の「プロブレム」や臨床的な「診断」の記録、継続的な「プロブレムリスト（Problem List）」への記載、あるいは退院時サマリーにおける概要の記述などが挙げられる。\r\n\r\n臨床現場では、過去／現在、主／副（プライマリ／セカンダリ）、active/inactive、入院時／退院時など、状況に応じた多くの修飾語（qualifier）が使用される。これらの状況は、場所、専門分野、診療エピソード、あるいはワークフローによって異なる。こうした修飾語が「プロブレムリスト」にそのまま残されたり、元の文脈とは異なる文書で共有されたりすると、混乱や安全上の問題を引き起こす可能性がある。これらの修飾語の使用法は設定によって異なるため、個別のarchetypeとして定義し、「ステータス（Status）」スロットに組み込むことが可能である。これらは主に適切な文脈で使用されることが想定されており、潜在的な影響を明確に理解することなく、その文脈から切り離して共有されるべきではない。例えば、ある医療従事者にとっては「主病名（primary diagnosis）」であっても、別の専門医にとっては「副病名（secondary diagnosis）」となる場合がある。また、activeな問題がinactiveに変わる（あるいはその逆）こともあり、こうした変化は臨床意思決定支援システムの安全な利用に影響を及ぼし得る。一般に、これらの修飾語は臨床システムの文脈内でローカルに適用されるべきであり、実際には、現病／既往、アクティブ／インアクティブ、あるいは主／副といったプロブレムのリストが臨床的に正確であることを保証するために、医療従事者が手動で状態を管理・調整する必要がある。\r\n\r\nこのarchetypeは、Larry Weedが提唱した「プロブレム志向型診療録（Problem Oriented Medical Record）」の構成要素として使用される。このアプローチを支援するためには、診断などを包括的にまとめる概念である「病態（condition）」といった臨床概念を表す、追加のarchetypeを開発する必要がある。\r\n\r\n診断の特定は医師の専門領域にのみ属すると見なされる場合もあるが、本archetypeはそのような意図で設計されたものではない。本archetypeを使用すれば、あらゆる医療従事者が診断を記録することが可能である。\r\n\r\nProblemの日本語訳出には「問題」「課題」なども考えたが、既に広く「プロブレムリスト」として用語が普及していることから、「プロブレム」を訳語として採用することとした。",
+          "misuse" : "本人から聞き取った症状を記録するために使用してはならない。代わりに、通常は OBSERVATION.story archetype内で CLUSTER.symptom archetypeを使用すること。\r\n\r\n診察所見を記録するために使用してはならない。代わりに、通常は OBSERVATION.exam archetype内にネストされた、診察(examination)関連の CLUSTER archetype群を使用すること。\r\n\r\n臨床検査結果や関連する診断（病理診断など）を記録するために使用してはならない。代わりに、OBSERVATION archetypeの臨床検査関連(laboratory family)グループから適切なarchetypeを使用すること。\r\n\r\n画像検査結果や画像診断を記録するために使用してはならない。代わりに、OBSERVATION archetypeの画像検査関連グループ(imaging family)から適切なarchetypeを使用すること。\r\n\r\n「鑑別診断」を記録するために使用してはならない。代わりに EVALUATION.differential_diagnosis archetypeを使用すること。\r\n\r\n「受診理由」や「主訴」を記録するために使用してはならない。代わりに EVALUATION.reason_for_encounter archetypeを使用すること。\r\n\r\n処置や手技を記録するために使用してはならない。代わりに ACTION.procedure archetypeを使用すること。\r\n\r\n妊娠に関する詳細を記録するために使用してはならない。代わりに EVALUATION.pregnancy_bf_status、EVALUATION.pregnancy、および関連するarchetypeを使用すること。\r\n\r\n健康リスクや潜在的な問題に関する記述を記録するために使用してはならない。代わりに EVALUATION.health_risk archetypeを使用すること。\r\n\r\n有害反応、アレルギー、または不耐症に関する記述を記録するために使用してはならない。代わりに EVALUATION.adverse_reaction archetypeを使用すること。\r\n\r\nプロブレムや診断が存在しないこと（または陰性であること）を明示的に記録するために使用してはならない（例：「既知のプロブレムや診断なし」、「既知の糖尿病なし」など）。プロブレムや診断を除外する旨を肯定的に記述するには、EVALUATION.exclusion-problem_diagnosis archetypeを使用すること。",
+          "copyright" : "© openEHR Foundation",
+          "originalResourceUri" : { },
+          "otherDetails" : { }
+        },
+        "nl" : {
+          "@type" : "RESOURCE_DESCRIPTION_ITEM",
+          "language" : {
+            "terminologyId" : {
+              "value" : "ISO_639-1"
+            },
+            "codeString" : "nl"
+          },
+          "purpose" : "*For recording details about a single, identified health problem or diagnosis. \r\n\r\nThe intended scope of a health problem is deliberately kept loose in the context of clinical documentation, so as to capture any real or perceived concerns that may adversely affect an individual's wellbeing to any degree. A health problem may be identified by the individual, a carer or a healthcare professional. However, a diagnosis is additionally defined based on objective clinical criteria, and usually determined only by a healthcare professional.(en)",
+          "keywords" : [ "*issue(en)", "*condition(en)", "*problem(en)", "*diagnosis(en)", "*concern(en)", "*injury(en)", "*clinical impression(en)" ],
+          "use" : "*Use for recording details about a single, identified health problem or diagnosis. \r\n\r\nClear definitions that enable differentiation between a 'problem' and a 'diagnosis' are almost impossible in practice - we cannot reliably tell when a problem should be regarded as a diagnosis. When diagnostic or classification criteria are successfully met, then we can confidently call the condition a formal diagnosis, but prior to these conditions being met and while there is supportive evidence available, it can also be valid to use the term 'diagnosis'. The amount of supportive evidence required for the label of diagnosis is not easy to define and in reality probably varies from condition to condition. Many standards committees have grappled with this definitional conundrum for years without clear resolution.\r\n\r\nFor the purposes of clinical documentation with this archetype, problem and diagnosis are regarded as a continuum, with increasing levels of detail and supportive evidence usually providing weight towards the label of 'diagnosis'. In this archetype it is not neccessary to classify the condition as a 'problem' or 'diagnosis'. The data requirements to support documentation of either are identical, with additional data structure required to support inclusion of the evidence if and when it becomes available. Examples of problems include: the individual's expressed desire to lose weight, but without a formal diagnosis of Obesity; or a relationship problem with a family member. Examples of formal diagnoses would include a cancer that is supported by historical information, examination findings, histopathological findings, radiological findings and meets all requirements for known diagnostic criteria. In practice, most problems or diagnoses do not sit at either end of the problem-diagnosis spectrum, but somewhere in between.\r\n\r\nThis archetype can be used within many contexts. For example, recording a problem or a clinical diagnosis during a clinical consultation; populating a persistent Problem List; or to provide a summary statement within a Discharge Summary document.\r\n\r\nIn practice, clinicians use many context-specific qualifiers such as past/present, primary/secondary, active/inactive, admission/discharge etc. The contexts can be location-, specialisation-, episode- or workflow-specific, and these can cause confusion or even potential safety issues if perpetuated in Problem Lists or shared in documents that are outside of the original context. These qualifiers can be archetyped separately and included in the ‘Status’ slot, because their use varies in different settings. It is expected that these will be used mostly within the appropriate context and not shared out of that context without clear understanding of potential consequences. For example, a primary diagnosis to one clinician may be a secondary one to another specialist; an active problem can become inactive (or vice versa) and this can impact the safe use of clinical decision support. In general these qualifiers should be applied locally within the context of the clinical system, and in practice these statuses should be manually curated by clinicians to ensure that lists of Current/Past, Active/Inactive or Primary/Secondary Problems are clinically accurate. \r\n\r\nThis archetype will be used as a component within the Problem Oriented Medical Record as described by Larry Weed. Additional archetypes, representing clinical concepts such as condition as an overarching organiser for diagnoses etc, will need to be developed to support this approach.\r\n\r\nIn some situations, it may be assumed that identification of a diagnosis fits only within the expertise of physicians, but this is not the intent for this archetype. Diagnoses can be recorded using this archetype by any healthcare professional.(en)",
+          "misuse" : "*Not to be used to record symptoms as described by the individual - use the CLUSTER.symptom archetype, usually within the OBSERVATION.story archetype.\r\n\r\nNot to be used to record examination findings - use the family of examination-related CLUSTER archetypes, usually nested within the OBSERVATION.exam archetype.\r\n\r\nNot to be used to record laboratory test results or related diagnoses, for example pathological diagnoses - use an appropriate archetype from the laboratory family of OBSERVATION archetypes.\r\n\r\nNot to be used to record imaging examination results or imaging diagnoses - use an appropriate archetype from the imaging family of OBSERVATION archetypes.\r\n\r\nNot to be used to record 'Differential Diagnoses' - use the EVALUATION.differential_diagnosis archetype.\r\n\r\nNot to be used to record 'Reason for Encounter' or 'Presenting Complaint' - use the EVALUATION.reason_for_encounter archetype.\r\n\r\nNot to be used to record procedures - use the ACTION.procedure archetype.\r\n\r\nNot to be used to record details about pregnancy - use the EVALUATION.pregnancy_bf_status and EVALUATION.pregnancy and related archetypes.\r\n\r\nNot to be used to record statements about health risk or potential problems - use the EVALUATION.health_risk archetype.\r\n\r\nNot to be used to record statements about adverse reactions, allergies or intolerances - use the EVALUATION.adverse_reaction archetype.\r\n\r\nNot to be used for the explicit recording of an absence (or negative presence) of a problem or diagnosis, for example ‘No known problem or diagnoses’ or ‘No known diabetes’. Use the EVALUATION.exclusion-problem_diagnosis archetype to express a positive statement about exclusion of a problem or diagnosis.(en)",
+          "originalResourceUri" : { },
+          "otherDetails" : { }
+        },
+        "ca" : {
+          "@type" : "RESOURCE_DESCRIPTION_ITEM",
+          "language" : {
+            "terminologyId" : {
+              "value" : "ISO_639-1"
+            },
+            "codeString" : "ca"
+          },
+          "purpose" : "Registrar dades sobre un únic problema de salut o diagnòstic identificat. \r\n\r\nEn el context d’una documentació clínica, l’envergadura d’un problema relacionat amb la salut té deliberadament pocs detalls, amb el fi de captar qualsevol preocupació real o percebuda que pugui afectar negativament a la salut de la persona en qualsevol grau. Un problema de salut pot ser identificat per la persona, per un cuidador o per un professional sanitari. No obstant això, un diagnòstic es defineix addicionalment basat en criteris clínics objectius, i determinat, en general, només per un professional sanitari.\r\n\r\n",
+          "keywords" : [ "Malaltia", "condició", "problema", "diagnòstic", "preocupació", "lesió", "impressió clínica" ],
+          "use" : "Registrar dades sobre un únic problema de salut o diagnòstic identificat. \r\n\r\nLes definicions evidents que permeten la diferenciació entre un «problema» i un «diagnòstic» són quasi impossibles en la pràctica: no podem, d’una manera fiable, constatar quan un problema de salut s’ha de considerar un diagnòstic. Quan un criteri de diagnòstic o de classificació es compleixen, podem constatar amb confiança l’afecció com a diagnòstic formal, però abans que aquestes condicions es compleixin i mentre que existí una evidència, també pot ser vàlid utilitzar el terme «diagnòstic». La quantitat d’evidències d’ajuda necessàries per a l’etiqueta de diagnòstic no és fàcil de definir i, en realitat, probablement variarà segons una malaltia o altra. Molts comitès de normalització han intentat solucionar aquest problema semàntic durant molts anys i no han trobat una resposta. \r\n\r\nPer la documentació clínica amb aquest arquetip, el problema i el diagnòstic es veuen com un continu, amb uns nivells de detall i d’evidència d’ajuda que sol donar pes a l’etiqueta de diagnòstic. En aquest arquetip no és necessari classificar la condició com un «problema» o «diagnòstic». Les dades per raspallar la documentació de qualsevol d’aquests són idèntics, ja que és necessari l’estructura de dades addicionals requerides per suportar la inclusió d’una evidència sempre que estiguin disponibles. Exemples de problemes: la persona expressa desig en perdre pes, però sense un diagnòstic formal d’Obesitat; o un problema de relació amb un membre de la família. Entre els exemples de diagnòstics formals es poden incloure un càncer raspallat per l’historial, troballes en l’exploració, troballes histopatològics, troballes radiològiques i que compleixin tots els requisits dels criteris diagnòstics coneguts. En la pràctica, molts problemes o diagnòstics no se situen en cap dels extrems de l’espectre problema-diagnòstic, sinó en qualsevol punt de la línia. \r\n\r\nAquest arquetip pot utilitzar-se en molts contextos. Per exemple, per a registrar un problema o un diagnòstic clínic durant una consulta clínica; per a omplir una Llista de Problemes persistents; o per a proporcionar una declaració resumida en un document de Resum d’Alta. \r\n\r\nEn la pràctica, molts mèdics utilitzen uns qualificatius o altres depenent del context, com passat/present, primari/secundari/, actiu/inactiu, admissió/alta, etc. Els contexts poden ser específics de la zona, especialització, episodi o flux de treball específic, i aquests poden crear confusió o inclús possibles problemes de seguretat si es perpetuen en les Llistes de problemes o es comparteixen en documents fora del context original. Aquests qualificadors poden arquetipar-se per separat i poden incloure a la casella «Estat», perquè el seu ús varia en funció del seu context. S’espera que s’utilitzin principalment dins d’un context apropiat i no es comparteixin fora d’aquest context sense una clara comprensió de les possibles conseqüències. Per exemple, un diagnòstic primari per un clínic pot ser secundari per a un altre especialista; un problema actiu pot convertir-se en inactiu (o viceversa) i això pot repercutir en l’ús segur de l’ajuda de la presa de decisions clíniques. En general, aquests classificadors deuen aplicar-se localment en el context del sistema clínic i, en la pràctica, aquests estats s’han de solucionar manualment pels clínics per a garantir que les llistes de Problemes Actuals/Passats, Actius/Inactius o Primaris/Secundaris siguin clínicament precisos. \r\n\r\nAquest arquetip s’utilitzarà com un component sense el qual l’història clínica orientada a problemes descrits per Larry Weed. Per ajudar a aquest enfocament, serà necessari desenvolupar arquetips addicionals que representen conceptes clínics, com un organitzador global per a diagnòstics, etc., que necessitarà ser desenvolupat. \r\n\r\nEn algunes situacions, es pot pressuposar que la identificació d’un diagnòstic sols és competència dels metges, però aquesta no és la intenció d’aquest arquetip. Qualsevol professional sanitari pot registrar diagnòstics utilitzant aquest arquetip.\r\n",
+          "misuse" : "No utilitzar per a registrar els símptomes descrits per la persona. Utilitzar l’arquetip CLUSTER.symptom, normalment dins de l’arquetip OBSERVATION.story. \r\n\r\nNo utilitzar per a registrar els resultats dels exàmens. Utilitzar la família d’arquetips d’examinació CLUSTER, normalment trobats dins de l’arquetip OBSERVATION.exam. \r\n\r\nNo utilitzar per a registrar els resultats de tests de laboratori o diagnòstics relacionats. Per exemple, diagnòstics patològics. Utilitzar un arquetip apropiat des de la família de laboratoris d’arquetip OBSERVATION. \r\n\r\nNo utilitzar per a registrar els escanejos dels resultats dels exàmens o diagnòstics. Utilitzar un arquetip apropiat des de la família d’escanejos d’arquetip OBSERVATION. \r\n\r\nNo registrar per a registrar «Diagnòstics diferencials»: utilitzar l’arquetip EVALUATION.differential_diagnosis. \r\n\r\nNo utilitzar per a registrar «Motiu de l'encontre» o «Queixa actual». Utilitzar l’arquetip EVALUATION.reason_for_encounter. \r\n\r\nNo utilitzar per registrar procediments. Utilitzar ACTION.procedure. \r\n\r\nNo utilitzar per a registrar dades sobre l’embaràs. Utilitzar EVALUATION.pregnancy_bf_status i EVALUATION.pregnancy. \r\n\r\nNo utilitzar per a registrar declaracions sobre riscos per la salut o problemes potencials. Utilitzar l’arquetip EVALUATION.health_risk.\r\n\r\nNo utilitzar per a registrar declaracions sobre reaccions adverses, al·lèrgies o intoleràncies. Utilitzar l’arquetip \r\n\r\nEVALUATION.adverse_reaction. \r\n\r\nNo utilitzar per registrar explícitament l’absència o (presència negativa) d’un problema o diagnòstic, per exemple, «Cap diabetis coneguda». Utilitzar l’arquetip EVALUATION.exclusion-problem_diagnosis per expressar una declaració positiva sobre l'exclusió d’un problema o diagnòstic.",
+          "originalResourceUri" : { },
+          "otherDetails" : { }
+        }
+      }
     },
     "parentArchetypeId" : "openEHR-EHR-EVALUATION.problem_diagnosis.v1",
     "differential" : true,
@@ -443,6 +812,86 @@
               "@type" : "C_COMPLEX_OBJECT",
               "rmTypeName" : "ELEMENT",
               "occurrences" : "0..0",
+              "nodeId" : "at0077.1",
+              "attributes" : [ {
+                "@type" : "C_ATTRIBUTE",
+                "rmAttributeName" : "value",
+                "children" : [ {
+                  "@type" : "C_COMPLEX_OBJECT",
+                  "rmTypeName" : "DV_DATE_TIME",
+                  "attributes" : [ ],
+                  "attributeTuples" : [ ]
+                } ]
+              } ],
+              "attributeTuples" : [ ]
+            }, {
+              "@type" : "C_COMPLEX_OBJECT",
+              "rmTypeName" : "ELEMENT",
+              "occurrences" : "0..0",
+              "nodeId" : "at0003.1",
+              "attributes" : [ {
+                "@type" : "C_ATTRIBUTE",
+                "rmAttributeName" : "value",
+                "children" : [ {
+                  "@type" : "C_COMPLEX_OBJECT",
+                  "rmTypeName" : "DV_DATE_TIME",
+                  "attributes" : [ ],
+                  "attributeTuples" : [ ]
+                } ]
+              } ],
+              "attributeTuples" : [ ]
+            }, {
+              "@type" : "C_COMPLEX_OBJECT",
+              "rmTypeName" : "ELEMENT",
+              "occurrences" : "0..0",
+              "nodeId" : "at0005.1",
+              "attributes" : [ {
+                "@type" : "C_ATTRIBUTE",
+                "rmAttributeName" : "value",
+                "children" : [ {
+                  "@type" : "C_COMPLEX_OBJECT",
+                  "rmTypeName" : "DV_CODED_TEXT",
+                  "attributes" : [ {
+                    "@type" : "C_ATTRIBUTE",
+                    "rmAttributeName" : "defining_code",
+                    "children" : [ {
+                      "@type" : "C_TERMINOLOGY_CODE",
+                      "rmTypeName" : "TERMINOLOGY_CODE",
+                      "occurrences" : "1..1",
+                      "terminologyId" : {
+                        "value" : "local"
+                      },
+                      "constraint" : [ "ac0.1" ],
+                      "selectedTerminologies" : [ ]
+                    } ]
+                  } ],
+                  "attributeTuples" : [ ]
+                }, {
+                  "@type" : "C_COMPLEX_OBJECT",
+                  "rmTypeName" : "DV_TEXT",
+                  "attributes" : [ ],
+                  "attributeTuples" : [ ]
+                } ]
+              } ],
+              "attributeTuples" : [ ]
+            }, {
+              "@type" : "C_COMPLEX_OBJECT",
+              "rmTypeName" : "ELEMENT",
+              "occurrences" : "0..0",
+              "nodeId" : "at0080.1",
+              "attributes" : [ ],
+              "attributeTuples" : [ ]
+            }, {
+              "@type" : "C_COMPLEX_OBJECT",
+              "rmTypeName" : "ELEMENT",
+              "occurrences" : "0..0",
+              "nodeId" : "at0072.1",
+              "attributes" : [ ],
+              "attributeTuples" : [ ]
+            }, {
+              "@type" : "C_COMPLEX_OBJECT",
+              "rmTypeName" : "ELEMENT",
+              "occurrences" : "0..0",
               "nodeId" : "at0069.1",
               "attributes" : [ ],
               "attributeTuples" : [ ]
@@ -455,6 +904,45 @@
               "attributeTuples" : [ ],
               "archetypeRef" : "openEHR-EHR-CLUSTER.ovl-problem_diagnosis_outcome-001.v0",
               "referenceType" : "archetypeOverlay"
+            }, {
+              "@type" : "C_ARCHETYPE_ROOT",
+              "rmTypeName" : "CLUSTER",
+              "occurrences" : "0..1",
+              "nodeId" : "at0043.2",
+              "attributes" : [ ],
+              "attributeTuples" : [ ],
+              "archetypeRef" : "openEHR-EHR-CLUSTER.ovl-applicable_coverage-001.v0",
+              "referenceType" : "archetypeOverlay"
+            } ]
+          } ],
+          "attributeTuples" : [ ]
+        } ]
+      }, {
+        "@type" : "C_ATTRIBUTE",
+        "rmAttributeName" : "protocol",
+        "children" : [ {
+          "@type" : "C_COMPLEX_OBJECT",
+          "rmTypeName" : "ITEM_TREE",
+          "nodeId" : "at0032",
+          "attributes" : [ {
+            "@type" : "C_ATTRIBUTE",
+            "rmAttributeName" : "items",
+            "children" : [ {
+              "@type" : "C_COMPLEX_OBJECT",
+              "rmTypeName" : "ELEMENT",
+              "occurrences" : "0..0",
+              "nodeId" : "at0070.1",
+              "attributes" : [ {
+                "@type" : "C_ATTRIBUTE",
+                "rmAttributeName" : "value",
+                "children" : [ {
+                  "@type" : "C_COMPLEX_OBJECT",
+                  "rmTypeName" : "DV_DATE_TIME",
+                  "attributes" : [ ],
+                  "attributeTuples" : [ ]
+                } ]
+              } ],
+              "attributeTuples" : [ ]
             } ]
           } ],
           "attributeTuples" : [ ]
@@ -466,27 +954,152 @@
       "@type" : "ARCHETYPE_TERMINOLOGY",
       "conceptCode" : "at0000",
       "termDefinitions" : {
-        "es" : { },
-        "es-ar" : { },
-        "de" : { },
-        "en" : { },
-        "ar-sy" : { },
-        "pt-br" : { },
-        "nb" : { },
-        "sv" : { },
-        "ko" : { },
-        "fi" : { },
-        "it" : { },
-        "nl" : { },
-        "zh" : { },
-        "ca" : { },
-        "zh-cn" : { },
-        "fr" : { },
-        "ja" : { }
+        "es" : {
+          "ac0.1" : {
+            "@type" : "ARCHETYPE_TERM",
+            "text" : "*(Synthesized) (en)",
+            "code" : "ac0.1",
+            "description" : ""
+          }
+        },
+        "es-ar" : {
+          "ac0.1" : {
+            "@type" : "ARCHETYPE_TERM",
+            "text" : "*(Synthesized) (en)",
+            "code" : "ac0.1",
+            "description" : ""
+          }
+        },
+        "de" : {
+          "ac0.1" : {
+            "@type" : "ARCHETYPE_TERM",
+            "text" : "*(Synthesized) (en)",
+            "code" : "ac0.1",
+            "description" : ""
+          }
+        },
+        "en" : {
+          "ac0.1" : {
+            "@type" : "ARCHETYPE_TERM",
+            "text" : "(Synthesized)",
+            "code" : "ac0.1",
+            "description" : ""
+          }
+        },
+        "ar-sy" : {
+          "ac0.1" : {
+            "@type" : "ARCHETYPE_TERM",
+            "text" : "*(Synthesized) (en)",
+            "code" : "ac0.1",
+            "description" : ""
+          }
+        },
+        "pt-br" : {
+          "ac0.1" : {
+            "@type" : "ARCHETYPE_TERM",
+            "text" : "*(Synthesized) (en)",
+            "code" : "ac0.1",
+            "description" : ""
+          }
+        },
+        "nb" : {
+          "ac0.1" : {
+            "@type" : "ARCHETYPE_TERM",
+            "text" : "*(Synthesized) (en)",
+            "code" : "ac0.1",
+            "description" : ""
+          }
+        },
+        "sv" : {
+          "ac0.1" : {
+            "@type" : "ARCHETYPE_TERM",
+            "text" : "*(Synthesized) (en)",
+            "code" : "ac0.1",
+            "description" : ""
+          }
+        },
+        "ko" : {
+          "ac0.1" : {
+            "@type" : "ARCHETYPE_TERM",
+            "text" : "*(Synthesized) (en)",
+            "code" : "ac0.1",
+            "description" : ""
+          }
+        },
+        "fi" : {
+          "ac0.1" : {
+            "@type" : "ARCHETYPE_TERM",
+            "text" : "*(Synthesized) (en)",
+            "code" : "ac0.1",
+            "description" : ""
+          }
+        },
+        "it" : {
+          "ac0.1" : {
+            "@type" : "ARCHETYPE_TERM",
+            "text" : "*(Synthesized) (en)",
+            "code" : "ac0.1",
+            "description" : ""
+          }
+        },
+        "nl" : {
+          "ac0.1" : {
+            "@type" : "ARCHETYPE_TERM",
+            "text" : "*(Synthesized) (en)",
+            "code" : "ac0.1",
+            "description" : ""
+          }
+        },
+        "zh" : {
+          "ac0.1" : {
+            "@type" : "ARCHETYPE_TERM",
+            "text" : "*(Synthesized) (en)",
+            "code" : "ac0.1",
+            "description" : ""
+          }
+        },
+        "ca" : {
+          "ac0.1" : {
+            "@type" : "ARCHETYPE_TERM",
+            "text" : "*(Synthesized) (en)",
+            "code" : "ac0.1",
+            "description" : ""
+          }
+        },
+        "zh-cn" : {
+          "ac0.1" : {
+            "@type" : "ARCHETYPE_TERM",
+            "text" : "*(Synthesized) (en)",
+            "code" : "ac0.1",
+            "description" : ""
+          }
+        },
+        "fr" : {
+          "ac0.1" : {
+            "@type" : "ARCHETYPE_TERM",
+            "text" : "*(Synthesized) (en)",
+            "code" : "ac0.1",
+            "description" : ""
+          }
+        },
+        "ja" : {
+          "ac0.1" : {
+            "@type" : "ARCHETYPE_TERM",
+            "text" : "*(Synthesized) (en)",
+            "code" : "ac0.1",
+            "description" : ""
+          }
+        }
       },
       "termBindings" : { },
       "terminologyExtracts" : { },
-      "valueSets" : { }
+      "valueSets" : {
+        "ac0.1" : {
+          "@type" : "VALUE_SET",
+          "id" : "ac0.1",
+          "members" : [ "at0047", "at0048", "at0049" ]
+        }
+      }
     },
     "adlVersion" : "1.4",
     "buildUid" : "f19a7678-9018-4081-ad5e-51935bd99fa9",
@@ -739,7 +1352,40 @@
       "otherDetails" : {
         "PARENT:MD5-CAM-1.0.1" : "7d56c656b527e36d477fff25c4cb8b07"
       },
-      "details" : { }
+      "details" : {
+        "ja" : {
+          "@type" : "RESOURCE_DESCRIPTION_ITEM",
+          "language" : {
+            "terminologyId" : {
+              "value" : "ISO_639-1"
+            },
+            "codeString" : "ja"
+          },
+          "purpose" : "プロブレムまたは診断と、それに対する医療提供者の診療が、どう終わったかと、対象者またはその診療がどこへ移ったかを記録する。",
+          "keywords" : [ "転帰, 治ゆ, 治癒, 軽快, 寛解, 死亡, 中止, 行き先, 転医, 転院, 退院, 退院先" ],
+          "use" : "EVALUATION.problem_diagnosis の「詳細記録」スロットの中で、プロブレムまたは診断の転帰を記録するために使う。「転帰」には、病気またはその診療がどう決着したか（治ゆ、軽快、死亡、中止など）を記録する。「行き先の区分」と「行き先の詳細」には、転帰とは別に、対象者または診療の責任がどこへ移ったか（自宅等への退院、慢性期の病院への転院など）を記録する。値の並びはあえて広く取っている。保険請求の転帰区分など、場面ごとに要る値にテンプレートで絞る。",
+          "misuse" : "プロブレムまたは診断のいまの臨床的な状態の記録には使わない（CLUSTER.problem_qualifier を使う）。目標とその達成の記録には使わない（EVALUATION.goal を使う）。診療のエピソードや入院全体の転帰・退院先の記録には使わない（ADMIN_ENTRY.episode_institution または ADMIN_ENTRY.transfer_of_care を使う）。死亡の詳細の記録には使わない（CLUSTER.death_details を使う）。",
+          "copyright" : "© openEHR Foundation",
+          "originalResourceUri" : { },
+          "otherDetails" : { }
+        },
+        "en" : {
+          "@type" : "RESOURCE_DESCRIPTION_ITEM",
+          "language" : {
+            "terminologyId" : {
+              "value" : "ISO_639-1"
+            },
+            "codeString" : "en"
+          },
+          "purpose" : "To record how a problem or diagnosis, and the care provided for it by a healthcare provider, came to an end, and where the individual or their care went next.",
+          "keywords" : [ "outcome, resolution, cured, improved, remission, died, discontinued, destination, transfer, discharge, disposition" ],
+          "use" : "Use to record the outcome of a problem or diagnosis within the 'Specific details' SLOT of EVALUATION.problem_diagnosis. 'Outcome' records how the condition or its care concluded (for example cured, improved, died, discontinued). 'Destination category' and 'Destination details' record, independently of the outcome, where the individual or the responsibility for their care moved (for example discharge home or transfer to a long-term care hospital). The value sets are deliberately broad; constrain them in templates to the values each use case needs, such as the outcome categories of health insurance claims.",
+          "misuse" : "Not to be used to record the current clinical status of a problem or diagnosis – use CLUSTER.problem_qualifier. Not to be used to record goals and whether they were achieved – use EVALUATION.goal. Not to be used to record the outcome or discharge destination of a whole episode of care or admission – use ADMIN_ENTRY.episode_institution or ADMIN_ENTRY.transfer_of_care. Not to be used to record details of a death – use CLUSTER.death_details.",
+          "copyright" : "© openEHR Foundation",
+          "originalResourceUri" : { },
+          "otherDetails" : { }
+        }
+      }
     },
     "parentArchetypeId" : "openEHR-EHR-CLUSTER.problem_diagnosis_outcome.v0",
     "differential" : true,
@@ -751,19 +1397,195 @@
       "@type" : "C_COMPLEX_OBJECT",
       "rmTypeName" : "CLUSTER",
       "nodeId" : "at0000.1",
-      "attributes" : [ ],
+      "attributes" : [ {
+        "@type" : "C_ATTRIBUTE",
+        "rmAttributeName" : "items",
+        "children" : [ {
+          "@type" : "C_COMPLEX_OBJECT",
+          "rmTypeName" : "ELEMENT",
+          "nodeId" : "at0001.1",
+          "attributes" : [ {
+            "@type" : "C_ATTRIBUTE",
+            "rmAttributeName" : "value",
+            "children" : [ {
+              "@type" : "C_COMPLEX_OBJECT",
+              "rmTypeName" : "DV_CODED_TEXT",
+              "attributes" : [ {
+                "@type" : "C_ATTRIBUTE",
+                "rmAttributeName" : "defining_code",
+                "children" : [ {
+                  "@type" : "C_TERMINOLOGY_CODE",
+                  "rmTypeName" : "TERMINOLOGY_CODE",
+                  "occurrences" : "1..1",
+                  "terminologyId" : {
+                    "value" : "local"
+                  },
+                  "constraint" : [ "ac0.12" ],
+                  "selectedTerminologies" : [ ]
+                } ]
+              } ],
+              "attributeTuples" : [ ]
+            } ]
+          } ],
+          "attributeTuples" : [ ]
+        }, {
+          "@type" : "C_COMPLEX_OBJECT",
+          "rmTypeName" : "ELEMENT",
+          "occurrences" : "1..1",
+          "nodeId" : "at0005.1",
+          "attributes" : [ {
+            "@type" : "C_ATTRIBUTE",
+            "rmAttributeName" : "value",
+            "children" : [ {
+              "@type" : "C_COMPLEX_OBJECT",
+              "rmTypeName" : "DV_DATE_TIME",
+              "attributes" : [ ],
+              "attributeTuples" : [ ]
+            } ]
+          } ],
+          "attributeTuples" : [ ]
+        }, {
+          "@type" : "C_COMPLEX_OBJECT",
+          "rmTypeName" : "ELEMENT",
+          "occurrences" : "0..0",
+          "nodeId" : "at0021.1",
+          "attributes" : [ {
+            "@type" : "C_ATTRIBUTE",
+            "rmAttributeName" : "value",
+            "children" : [ {
+              "@type" : "C_COMPLEX_OBJECT",
+              "rmTypeName" : "DV_TEXT",
+              "attributes" : [ ],
+              "attributeTuples" : [ ]
+            }, {
+              "@type" : "C_COMPLEX_OBJECT",
+              "rmTypeName" : "DV_CODED_TEXT",
+              "attributes" : [ {
+                "@type" : "C_ATTRIBUTE",
+                "rmAttributeName" : "defining_code",
+                "children" : [ {
+                  "@type" : "C_TERMINOLOGY_CODE",
+                  "rmTypeName" : "TERMINOLOGY_CODE",
+                  "occurrences" : "1..1",
+                  "terminologyId" : {
+                    "value" : "local"
+                  },
+                  "constraint" : [ "ac0.1" ],
+                  "selectedTerminologies" : [ ]
+                } ]
+              } ],
+              "attributeTuples" : [ ]
+            } ]
+          } ],
+          "attributeTuples" : [ ]
+        }, {
+          "@type" : "C_COMPLEX_OBJECT",
+          "rmTypeName" : "ELEMENT",
+          "occurrences" : "0..0",
+          "nodeId" : "at0007.1",
+          "attributes" : [ ],
+          "attributeTuples" : [ ]
+        } ]
+      } ],
       "attributeTuples" : [ ]
     },
     "terminology" : {
       "@type" : "ARCHETYPE_TERMINOLOGY",
       "conceptCode" : "at0000",
       "termDefinitions" : {
-        "en" : { },
-        "ja" : { }
+        "en" : {
+          "ac0.1" : {
+            "@type" : "ARCHETYPE_TERM",
+            "text" : "(Synthesized)",
+            "code" : "ac0.1",
+            "description" : ""
+          },
+          "ac0.12" : {
+            "@type" : "ARCHETYPE_TERM",
+            "text" : "(Synthesized)",
+            "code" : "ac0.12",
+            "description" : ""
+          }
+        },
+        "ja" : {
+          "ac0.1" : {
+            "@type" : "ARCHETYPE_TERM",
+            "text" : "*(Synthesized) (en)",
+            "code" : "ac0.1",
+            "description" : ""
+          },
+          "ac0.12" : {
+            "@type" : "ARCHETYPE_TERM",
+            "text" : "*(Synthesized) (en)",
+            "code" : "ac0.12",
+            "description" : ""
+          }
+        }
       },
       "termBindings" : { },
       "terminologyExtracts" : { },
-      "valueSets" : { }
+      "valueSets" : {
+        "ac0.1" : {
+          "@type" : "VALUE_SET",
+          "id" : "ac0.1",
+          "members" : [ "at0034", "at0035", "at0036", "at0037", "at0038", "at0039", "at0040", "at0041" ]
+        },
+        "ac0.2" : {
+          "@type" : "VALUE_SET",
+          "id" : "ac0.2",
+          "members" : [ "at0008", "at0009", "at0010", "at0011", "at0012", "at0013", "at0014", "at0015", "at0016", "at0017", "at0018", "at0019", "at0020" ]
+        },
+        "ac0.3" : {
+          "@type" : "VALUE_SET",
+          "id" : "ac0.3",
+          "members" : [ "at0008", "at0010", "at0011", "at0012", "at0013", "at0014", "at0015", "at0016", "at0017", "at0018", "at0019", "at0020" ]
+        },
+        "ac0.4" : {
+          "@type" : "VALUE_SET",
+          "id" : "ac0.4",
+          "members" : [ "at0008", "at0011", "at0012", "at0013", "at0014", "at0015", "at0016", "at0017", "at0018", "at0019", "at0020" ]
+        },
+        "ac0.5" : {
+          "@type" : "VALUE_SET",
+          "id" : "ac0.5",
+          "members" : [ "at0008", "at0012", "at0013", "at0014", "at0015", "at0016", "at0017", "at0018", "at0019", "at0020" ]
+        },
+        "ac0.6" : {
+          "@type" : "VALUE_SET",
+          "id" : "ac0.6",
+          "members" : [ "at0008", "at0013", "at0014", "at0015", "at0016", "at0017", "at0018", "at0019", "at0020" ]
+        },
+        "ac0.7" : {
+          "@type" : "VALUE_SET",
+          "id" : "ac0.7",
+          "members" : [ "at0008", "at0014", "at0015", "at0016", "at0017", "at0018", "at0019", "at0020" ]
+        },
+        "ac0.8" : {
+          "@type" : "VALUE_SET",
+          "id" : "ac0.8",
+          "members" : [ "at0008", "at0014", "at0015", "at0017", "at0018", "at0019", "at0020" ]
+        },
+        "ac0.9" : {
+          "@type" : "VALUE_SET",
+          "id" : "ac0.9",
+          "members" : [ "at0008", "at0014", "at0015", "at0018", "at0019", "at0020" ]
+        },
+        "ac0.10" : {
+          "@type" : "VALUE_SET",
+          "id" : "ac0.10",
+          "members" : [ "at0008", "at0014", "at0015", "at0019", "at0020" ]
+        },
+        "ac0.11" : {
+          "@type" : "VALUE_SET",
+          "id" : "ac0.11",
+          "members" : [ "at0008", "at0014", "at0015", "at0020" ]
+        },
+        "ac0.12" : {
+          "@type" : "VALUE_SET",
+          "id" : "ac0.12",
+          "members" : [ "at0008", "at0014", "at0015" ]
+        }
+      }
     },
     "adlVersion" : "1.4",
     "buildUid" : "3546b641-4cf2-307c-8f3c-1c729100a554",
@@ -790,6 +1612,224 @@
         "organisation" : "NPO openEHR Japan",
         "email" : "skoba@moss.gr.jp"
       },
+      "otherDetails" : { }
+    } ]
+  }, {
+    "@type" : "TEMPLATE_OVERLAY",
+    "uid" : "9676c824-7b33-4b47-a2e5-a680877ce1d6",
+    "description" : {
+      "@type" : "RESOURCE_DESCRIPTION",
+      "originalAuthor" : { },
+      "otherContributors" : [ ],
+      "ipAcknowledgements" : { },
+      "references" : { },
+      "conversionDetails" : { },
+      "otherDetails" : {
+        "PARENT:MD5-CAM-1.0.1" : "4cff07bc10342f4fd1adb0068bc7661a"
+      },
+      "details" : { }
+    },
+    "parentArchetypeId" : "openEHR-EHR-CLUSTER.applicable_coverage.v0",
+    "differential" : true,
+    "archetypeId" : {
+      "@type" : "ARCHETYPE_HRID",
+      "value" : "openEHR-EHR-CLUSTER.ovl-applicable_coverage-001.v0"
+    },
+    "definition" : {
+      "@type" : "C_COMPLEX_OBJECT",
+      "rmTypeName" : "CLUSTER",
+      "nodeId" : "at0000.1",
+      "attributes" : [ {
+        "@type" : "C_ATTRIBUTE",
+        "rmAttributeName" : "items",
+        "children" : [ {
+          "@type" : "C_COMPLEX_OBJECT",
+          "rmTypeName" : "ELEMENT",
+          "nodeId" : "at0002.1",
+          "attributes" : [ {
+            "@type" : "C_ATTRIBUTE",
+            "rmAttributeName" : "value",
+            "children" : [ {
+              "@type" : "C_COMPLEX_OBJECT",
+              "rmTypeName" : "DV_CODED_TEXT",
+              "attributes" : [ {
+                "@type" : "C_ATTRIBUTE",
+                "rmAttributeName" : "defining_code",
+                "children" : [ {
+                  "@type" : "C_TERMINOLOGY_CODE",
+                  "rmTypeName" : "TERMINOLOGY_CODE",
+                  "occurrences" : "1..1",
+                  "terminologyId" : {
+                    "value" : "local"
+                  },
+                  "constraint" : [ "ac0.1" ],
+                  "selectedTerminologies" : [ ]
+                } ]
+              } ],
+              "attributeTuples" : [ ]
+            } ]
+          } ],
+          "attributeTuples" : [ ]
+        }, {
+          "@type" : "C_COMPLEX_OBJECT",
+          "rmTypeName" : "CLUSTER",
+          "occurrences" : "0..1",
+          "nodeId" : "at0003.1",
+          "attributes" : [ {
+            "@type" : "C_ATTRIBUTE",
+            "rmAttributeName" : "items",
+            "children" : [ {
+              "@type" : "C_COMPLEX_OBJECT",
+              "rmTypeName" : "ELEMENT",
+              "occurrences" : "0..0",
+              "nodeId" : "at0006.1",
+              "attributes" : [ {
+                "@type" : "C_ATTRIBUTE",
+                "rmAttributeName" : "value",
+                "children" : [ {
+                  "@type" : "C_COMPLEX_OBJECT",
+                  "rmTypeName" : "DV_CODED_TEXT",
+                  "attributes" : [ {
+                    "@type" : "C_ATTRIBUTE",
+                    "rmAttributeName" : "defining_code",
+                    "children" : [ {
+                      "@type" : "C_TERMINOLOGY_CODE",
+                      "rmTypeName" : "TERMINOLOGY_CODE",
+                      "occurrences" : "1..1",
+                      "terminologyId" : {
+                        "value" : "local"
+                      },
+                      "constraint" : [ "ac0.2" ],
+                      "selectedTerminologies" : [ ]
+                    } ]
+                  } ],
+                  "attributeTuples" : [ ]
+                }, {
+                  "@type" : "C_COMPLEX_OBJECT",
+                  "rmTypeName" : "DV_TEXT",
+                  "attributes" : [ ],
+                  "attributeTuples" : [ ]
+                } ]
+              } ],
+              "attributeTuples" : [ ]
+            }, {
+              "@type" : "C_COMPLEX_OBJECT",
+              "rmTypeName" : "ELEMENT",
+              "occurrences" : "0..0",
+              "nodeId" : "at0007.1",
+              "attributes" : [ {
+                "@type" : "C_ATTRIBUTE",
+                "rmAttributeName" : "value",
+                "children" : [ {
+                  "@type" : "C_COMPLEX_OBJECT",
+                  "rmTypeName" : "DV_IDENTIFIER",
+                  "defaultValue" : {
+                    "@type" : "DV_IDENTIFIER"
+                  },
+                  "attributes" : [ ],
+                  "attributeTuples" : [ ]
+                } ]
+              } ],
+              "attributeTuples" : [ ]
+            }, {
+              "@type" : "C_COMPLEX_OBJECT",
+              "rmTypeName" : "ELEMENT",
+              "occurrences" : "0..0",
+              "nodeId" : "at0008.1",
+              "attributes" : [ {
+                "@type" : "C_ATTRIBUTE",
+                "rmAttributeName" : "value",
+                "children" : [ {
+                  "@type" : "C_COMPLEX_OBJECT",
+                  "rmTypeName" : "DV_URI",
+                  "attributes" : [ ],
+                  "attributeTuples" : [ ]
+                } ]
+              } ],
+              "attributeTuples" : [ ]
+            } ]
+          } ],
+          "attributeTuples" : [ ]
+        }, {
+          "@type" : "C_COMPLEX_OBJECT",
+          "rmTypeName" : "ELEMENT",
+          "occurrences" : "0..0",
+          "nodeId" : "at0010.1",
+          "attributes" : [ ],
+          "attributeTuples" : [ ]
+        } ]
+      } ],
+      "attributeTuples" : [ ]
+    },
+    "terminology" : {
+      "@type" : "ARCHETYPE_TERMINOLOGY",
+      "conceptCode" : "at0000",
+      "termDefinitions" : {
+        "en" : {
+          "ac0.1" : {
+            "@type" : "ARCHETYPE_TERM",
+            "text" : "(Synthesized)",
+            "code" : "ac0.1",
+            "description" : ""
+          },
+          "ac0.2" : {
+            "@type" : "ARCHETYPE_TERM",
+            "text" : "(Synthesized)",
+            "code" : "ac0.2",
+            "description" : ""
+          }
+        },
+        "ja" : {
+          "ac0.1" : {
+            "@type" : "ARCHETYPE_TERM",
+            "text" : "*(Synthesized) (en)",
+            "code" : "ac0.1",
+            "description" : ""
+          },
+          "ac0.2" : {
+            "@type" : "ARCHETYPE_TERM",
+            "text" : "*(Synthesized) (en)",
+            "code" : "ac0.2",
+            "description" : ""
+          }
+        }
+      },
+      "termBindings" : { },
+      "terminologyExtracts" : { },
+      "valueSets" : {
+        "ac0.1" : {
+          "@type" : "VALUE_SET",
+          "id" : "ac0.1",
+          "members" : [ "at0011", "at0012", "at0013", "at0014", "at0015", "at0016", "at0017" ]
+        },
+        "ac0.2" : {
+          "@type" : "VALUE_SET",
+          "id" : "ac0.2",
+          "members" : [ "at0018", "at0019", "at0020", "at0021" ]
+        }
+      }
+    },
+    "adlVersion" : "1.4",
+    "buildUid" : "e299399a-dc92-3a42-ac84-4008a21879a6",
+    "rmName" : "openehr",
+    "rmRelease" : "1.1.0",
+    "generated" : true,
+    "otherMetaData" : { },
+    "originalLanguage" : {
+      "terminologyId" : {
+        "value" : "ISO_639-1"
+      },
+      "codeString" : "en"
+    },
+    "translations" : [ {
+      "@type" : "TRANSLATION_DETAILS",
+      "language" : {
+        "terminologyId" : {
+          "value" : "ISO_639-1"
+        },
+        "codeString" : "ja"
+      },
+      "author" : { },
       "otherDetails" : { }
     } ]
   } ],
@@ -878,6 +1918,20 @@
       "codeString" : "es"
     },
     "author" : { },
+    "otherDetails" : { }
+  }, {
+    "@type" : "TRANSLATION_DETAILS",
+    "language" : {
+      "terminologyId" : {
+        "value" : "ISO_639-1"
+      },
+      "codeString" : "ja"
+    },
+    "author" : {
+      "name" : "Shinji KOBAYASHI",
+      "organisation" : "NPO openEHR Japan",
+      "email" : "skoba@moss.gr.jp"
+    },
     "otherDetails" : { }
   } ]
 }
