@@ -36,7 +36,7 @@ description
 		["original_namespace"] = <"org.openehr">
 		["original_publisher"] = <"openEHR Foundation">
 		["custodian_namespace"] = <"org.openehr">
-		["MD5-CAM-1.0.1"] = <"ddef56ee6d06dd4fcfb970fa5ffada61">
+		["MD5-CAM-1.0.1"] = <"4cff07bc10342f4fd1adb0068bc7661a">
 		["build_uid"] = <"e299399a-dc92-3a42-ac84-4008a21879a6">
 	>
 
@@ -60,7 +60,7 @@ definition
 					DV_TEXT matches {*}
 				}
 			}
-			CLUSTER[at0003] occurrences matches {0..1} matches {    -- Applied coverage
+			CLUSTER[at0003] occurrences matches {0..*} matches {    -- Applied coverage
 				items cardinality matches {1..*; unordered} matches {
 					ELEMENT[at0005] occurrences matches {0..1} matches {    -- Name
 						value matches {
@@ -234,7 +234,7 @@ ontology
 				>
 				["at0008"] = <
 					text = <"保険情報の記録">
-					description = <"*A link to the coverage record of the individual. (en)">
+					description = <"対象者の保険情報の記録へのリンク。">
 				>
 				["at0009"] = <
 					text = <"職務上の事由">
