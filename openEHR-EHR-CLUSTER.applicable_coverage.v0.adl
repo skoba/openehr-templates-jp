@@ -1,0 +1,172 @@
+archetype (adl_version=1.4; uid=d589c52f-d294-44a6-8cde-72cb845ca878)
+	openEHR-EHR-CLUSTER.applicable_coverage.v0
+
+concept
+	[at0000]
+
+language
+	original_language = <[ISO_639-1::en]>
+	translations = <
+		["ja"] = <
+			language = <[ISO_639-1::ja]>
+			author = <
+			>
+		>
+	>
+
+description
+	original_author = <
+		["date"] = <"2026-12-25">
+	>
+	lifecycle_state = <"unmanaged">
+	details = <
+		["ja"] = <
+			language = <[ISO_639-1::ja]>
+			copyright = <"© openEHR Foundation">
+			use = <"EVALUATION.problem_diagnosis の「詳細記録」スロットで、そのプロブレム・診断に適用する保険・公費を記録するために使う。記録が無い場合は、対象者の有効な保険・公費のすべてが適用されるものとみなす。">
+		>
+		["en"] = <
+			language = <[ISO_639-1::en]>
+			use = <"Use within the 'Specific details' SLOT of EVALUATION.problem_diagnosis to record which coverage applies to that problem or diagnosis. If absent, all currently valid coverage of the individual is assumed to apply.">
+		>
+	>
+	other_details = <
+		["licence"] = <"This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0/.">
+		["custodian_organisation"] = <"openEHR Foundation">
+		["original_namespace"] = <"org.openehr">
+		["original_publisher"] = <"openEHR Foundation">
+		["custodian_namespace"] = <"org.openehr">
+		["MD5-CAM-1.0.1"] = <"79228ae94f1672d47415e476e7104c9d">
+		["build_uid"] = <"e299399a-dc92-3a42-ac84-4008a21879a6">
+	>
+
+definition
+	CLUSTER[at0000] matches {    -- Applicable coverage
+		items cardinality matches {1..*; unordered} matches {
+			ELEMENT[at0002] occurrences matches {0..1} matches {    -- Coverage category
+				value matches {
+					DV_CODED_TEXT matches {*}
+					DV_TEXT matches {*}
+				}
+			}
+			CLUSTER[at0003] occurrences matches {0..1} matches {    -- Applied coverage
+				items cardinality matches {1..*; unordered} matches {
+					ELEMENT[at0005] occurrences matches {0..1} matches {    -- Name
+						value matches {
+							DV_TEXT matches {*}
+						}
+					}
+					ELEMENT[at0006] occurrences matches {0..1} matches {    -- Type
+						value matches {
+							DV_CODED_TEXT matches {*}
+							DV_TEXT matches {*}
+						}
+					}
+					ELEMENT[at0007] occurrences matches {0..1} matches {    -- Identifier
+						value matches {
+							DV_IDENTIFIER matches {*}
+						}
+					}
+					ELEMENT[at0008] occurrences matches {0..1} matches {    -- Coverage record
+						value matches {
+							DV_URI matches {*}
+						}
+					}
+				}
+			}
+			ELEMENT[at0009] occurrences matches {0..1} matches {    -- Occupational causation
+				value matches {
+					DV_CODED_TEXT matches {*}
+				}
+			}
+			ELEMENT[at0010] occurrences matches {0..1} matches {    -- Comment
+				value matches {
+					DV_TEXT matches {*}
+				}
+			}
+		}
+	}
+
+ontology
+	term_definitions = <
+		["en"] = <
+			items = <
+				["at0000"] = <
+					text = <"Applicable coverage">
+					description = <"The insurance and public subsidy that apply to the care of a specific problem or diagnosis.">
+				>
+				["at0002"] = <
+					text = <"Coverage category">
+					description = <"">
+				>
+				["at0003"] = <
+					text = <"Applied coverage">
+					description = <"">
+				>
+				["at0005"] = <
+					text = <"Name">
+					description = <"">
+				>
+				["at0006"] = <
+					text = <"Type">
+					description = <"">
+				>
+				["at0007"] = <
+					text = <"Identifier">
+					description = <"">
+				>
+				["at0008"] = <
+					text = <"Coverage record">
+					description = <"">
+				>
+				["at0009"] = <
+					text = <"Occupational causation">
+					description = <"">
+				>
+				["at0010"] = <
+					text = <"Comment">
+					description = <"">
+				>
+			>
+		>
+		["ja"] = <
+			items = <
+				["at0000"] = <
+					text = <"適用保険">
+					description = <"特定のプロブレム・診断の診療に適用される保険と公費。">
+				>
+				["at0002"] = <
+					text = <"適用の区分">
+					description = <"">
+				>
+				["at0003"] = <
+					text = <"適用する保険・公費">
+					description = <"">
+				>
+				["at0005"] = <
+					text = <"名称">
+					description = <"">
+				>
+				["at0006"] = <
+					text = <"種別">
+					description = <"">
+				>
+				["at0007"] = <
+					text = <"番号">
+					description = <"">
+				>
+				["at0008"] = <
+					text = <"保険情報の記録">
+					description = <"">
+				>
+				["at0009"] = <
+					text = <"職務上の事由">
+					description = <"">
+				>
+				["at0010"] = <
+					text = <"コメント">
+					description = <"">
+				>
+			>
+		>
+	>
