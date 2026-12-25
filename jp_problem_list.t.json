@@ -19,9 +19,9 @@
       "original_namespace" : "",
       "original_publisher" : "",
       "custodian_namespace" : "",
-      "sem_ver" : "0.1.0",
-      "build_uid" : "8dbea4d3-8115-4574-9dc2-e0febab483bd",
-      "MD5-CAM-1.0.1" : "e5e75b9c36025b235750927d3a549f33",
+      "sem_ver" : "0.2.0",
+      "build_uid" : "357a0616-79a0-4a52-92de-e5899965d377",
+      "MD5-CAM-1.0.1" : "92f4aa65afef0c47b8ed403cbc2ab44f",
       "PARENT:MD5-CAM-1.0.1" : "45E854C074D1195F3280B279C265B7C7"
     },
     "details" : {
@@ -386,7 +386,7 @@
         "children" : [ {
           "@type" : "C_ARCHETYPE_ROOT",
           "rmTypeName" : "EVALUATION",
-          "occurrences" : "0..1",
+          "occurrences" : "0..*",
           "nodeId" : "at0001.1",
           "attributes" : [ ],
           "attributeTuples" : [ ],
