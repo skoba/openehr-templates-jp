@@ -36,7 +36,7 @@ description
 		["original_namespace"] = <"org.openehr">
 		["original_publisher"] = <"openEHR Foundation">
 		["custodian_namespace"] = <"org.openehr">
-		["MD5-CAM-1.0.1"] = <"79228ae94f1672d47415e476e7104c9d">
+		["MD5-CAM-1.0.1"] = <"ddef56ee6d06dd4fcfb970fa5ffada61">
 		["build_uid"] = <"e299399a-dc92-3a42-ac84-4008a21879a6">
 	>
 
@@ -45,7 +45,18 @@ definition
 		items cardinality matches {1..*; unordered} matches {
 			ELEMENT[at0002] occurrences matches {0..1} matches {    -- Coverage category
 				value matches {
-					DV_CODED_TEXT matches {*}
+					DV_CODED_TEXT matches {
+						defining_code matches {
+							[local::
+							at0011,    -- Insurance only
+							at0012,    -- Public subsidy only
+							at0013,    -- Insurance with public subsidy
+							at0014,    -- Workers' compensation
+							at0015,    -- Motor vehicle liability insurance
+							at0016,    -- Self-pay (no coverage)
+							at0017]    -- Other
+						}
+					}
 					DV_TEXT matches {*}
 				}
 			}
@@ -58,7 +69,15 @@ definition
 					}
 					ELEMENT[at0006] occurrences matches {0..1} matches {    -- Type
 						value matches {
-							DV_CODED_TEXT matches {*}
+							DV_CODED_TEXT matches {
+								defining_code matches {
+									[local::
+									at0018,    -- Insurance
+									at0019,    -- Public subsidy
+									at0020,    -- Workers' compensation
+									at0021]    -- Motor vehicle liability insurance
+								}
+							}
 							DV_TEXT matches {*}
 						}
 					}
@@ -76,7 +95,13 @@ definition
 			}
 			ELEMENT[at0009] occurrences matches {0..1} matches {    -- Occupational causation
 				value matches {
-					DV_CODED_TEXT matches {*}
+					DV_CODED_TEXT matches {
+						defining_code matches {
+							[local::
+							at0022,    -- Work-related
+							at0023]    -- Not work-related
+						}
+					}
 				}
 			}
 			ELEMENT[at0010] occurrences matches {0..1} matches {    -- Comment
@@ -97,11 +122,11 @@ ontology
 				>
 				["at0002"] = <
 					text = <"Coverage category">
-					description = <"">
+					description = <"The category of coverage under which this problem or diagnosis is treated and billed.">
 				>
 				["at0003"] = <
 					text = <"Applied coverage">
-					description = <"">
+					description = <"An insurance or public subsidy applied to this problem or diagnosis.">
 				>
 				["at0005"] = <
 					text = <"Name">
@@ -113,18 +138,70 @@ ontology
 				>
 				["at0007"] = <
 					text = <"Identifier">
-					description = <"">
+					description = <"The insurer number or public subsidy payer number.">
 				>
 				["at0008"] = <
 					text = <"Coverage record">
-					description = <"">
+					description = <"A link to the coverage record of the individual.">
 				>
 				["at0009"] = <
 					text = <"Occupational causation">
-					description = <"">
+					description = <"Whether the problem or diagnosis arose from work.">
 				>
 				["at0010"] = <
 					text = <"Comment">
+					description = <"">
+				>
+				["at0011"] = <
+					text = <"Insurance only">
+					description = <"">
+				>
+				["at0012"] = <
+					text = <"Public subsidy only">
+					description = <"">
+				>
+				["at0013"] = <
+					text = <"Insurance with public subsidy">
+					description = <"">
+				>
+				["at0014"] = <
+					text = <"Workers' compensation">
+					description = <"">
+				>
+				["at0015"] = <
+					text = <"Motor vehicle liability insurance">
+					description = <"">
+				>
+				["at0016"] = <
+					text = <"Self-pay (no coverage)">
+					description = <"">
+				>
+				["at0017"] = <
+					text = <"Other">
+					description = <"">
+				>
+				["at0018"] = <
+					text = <"Insurance">
+					description = <"">
+				>
+				["at0019"] = <
+					text = <"Public subsidy">
+					description = <"">
+				>
+				["at0020"] = <
+					text = <"Workers' compensation">
+					description = <"">
+				>
+				["at0021"] = <
+					text = <"Motor vehicle liability insurance">
+					description = <"">
+				>
+				["at0022"] = <
+					text = <"Work-related">
+					description = <"">
+				>
+				["at0023"] = <
+					text = <"Not work-related">
 					description = <"">
 				>
 			>
@@ -137,11 +214,11 @@ ontology
 				>
 				["at0002"] = <
 					text = <"適用の区分">
-					description = <"">
+					description = <"このプロブレム・診断の診療と請求に適用する保険・公費の区分">
 				>
 				["at0003"] = <
 					text = <"適用する保険・公費">
-					description = <"">
+					description = <"このプロブレム・診断に適用する保険または公費。">
 				>
 				["at0005"] = <
 					text = <"名称">
@@ -153,18 +230,70 @@ ontology
 				>
 				["at0007"] = <
 					text = <"番号">
-					description = <"">
+					description = <"保険者番号または公費負担者番号。">
 				>
 				["at0008"] = <
 					text = <"保険情報の記録">
-					description = <"">
+					description = <"*A link to the coverage record of the individual. (en)">
 				>
 				["at0009"] = <
 					text = <"職務上の事由">
-					description = <"">
+					description = <"プロブレム・診断が職務に起因するかどうか。">
 				>
 				["at0010"] = <
 					text = <"コメント">
+					description = <"">
+				>
+				["at0011"] = <
+					text = <"保険のみ">
+					description = <"">
+				>
+				["at0012"] = <
+					text = <"公費のみ">
+					description = <"">
+				>
+				["at0013"] = <
+					text = <"保険と公費の併用">
+					description = <"">
+				>
+				["at0014"] = <
+					text = <"労災">
+					description = <"">
+				>
+				["at0015"] = <
+					text = <"自賠責">
+					description = <"">
+				>
+				["at0016"] = <
+					text = <"自費(適用保険なし)">
+					description = <"">
+				>
+				["at0017"] = <
+					text = <"その他">
+					description = <"">
+				>
+				["at0018"] = <
+					text = <"保険">
+					description = <"">
+				>
+				["at0019"] = <
+					text = <"公費">
+					description = <"">
+				>
+				["at0020"] = <
+					text = <"労災">
+					description = <"">
+				>
+				["at0021"] = <
+					text = <"自賠責">
+					description = <"">
+				>
+				["at0022"] = <
+					text = <"職務上">
+					description = <"">
+				>
+				["at0023"] = <
+					text = <"職務外">
 					description = <"">
 				>
 			>
