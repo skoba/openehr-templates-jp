@@ -1,0 +1,178 @@
+archetype (adl_version=1.4; uid=1d7d5615-f0f4-4780-b02e-c28b27d5af44)
+	openEHR-EHR-ADMIN_ENTRY.coverage.v0
+
+concept
+	[at0000]
+
+language
+	original_language = <[ISO_639-1::en]>
+	translations = <
+		["ja"] = <
+			language = <[ISO_639-1::ja]>
+			author = <
+			>
+		>
+	>
+
+description
+	original_author = <
+		["date"] = <"2026-12-25">
+	>
+	lifecycle_state = <"unmanaged">
+	details = <
+		["ja"] = <
+			language = <[ISO_639-1::ja]>
+			copyright = <"© openEHR Foundation">
+		>
+		["en"] = <
+			language = <[ISO_639-1::en]>
+		>
+	>
+	other_details = <
+		["licence"] = <"This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0/.">
+		["custodian_organisation"] = <"openEHR Foundation">
+		["original_namespace"] = <"org.openehr">
+		["original_publisher"] = <"openEHR Foundation">
+		["custodian_namespace"] = <"org.openehr">
+		["build_uid"] = <"d8c1f490-1f9c-3968-ba1e-369e55c8ca75">
+		["MD5-CAM-1.0.1"] = <"a65342e9d97ee0df62e452128b446653">
+	>
+
+definition
+	ADMIN_ENTRY[at0000] matches {    -- coverage
+		data matches {
+			ITEM_TREE[at0001] matches {    -- Item tree
+				items cardinality matches {0..*; unordered} matches {
+					ELEMENT[at0003] occurrences matches {0..1} matches {    -- Coverage category
+						value matches {
+							DV_CODED_TEXT matches {*}
+						}
+					}
+					ELEMENT[at0005] occurrences matches {0..1} matches {    -- Valid from
+						value matches {
+							DV_DATE matches {*}
+						}
+					}
+					ELEMENT[at0006] occurrences matches {0..1} matches {    -- Valid to
+						value matches {
+							DV_DATE matches {*}
+						}
+					}
+					allow_archetype CLUSTER[at0007] occurrences matches {0..*} matches {    -- Insurance
+						include
+							archetype_id/value matches {/.*/}
+					}
+					allow_archetype CLUSTER[at0008] occurrences matches {0..*} matches {    -- Public subsidy
+						include
+							archetype_id/value matches {/.*/}
+					}
+					ELEMENT[at0009] occurrences matches {0..1} matches {    -- Patient cost share
+						value matches {
+							DV_PROPORTION matches {*}
+						}
+					}
+					ELEMENT[at0010] occurrences matches {0..1} matches {    -- Comment
+						value matches {
+							DV_TEXT matches {*}
+						}
+					}
+					allow_archetype CLUSTER[at0011] occurrences matches {0..*} matches {    -- Extension
+						include
+							archetype_id/value matches {/.*/}
+					}
+				}
+			}
+		}
+	}
+
+ontology
+	term_definitions = <
+		["en"] = <
+			items = <
+				["at0000"] = <
+					text = <"coverage">
+					description = <"A combination of insurance and public subsidy that applies to the healthcare of an individual during a specified period.">
+				>
+				["at0001"] = <
+					text = <"Item tree">
+					description = <"@ internal @">
+				>
+				["at0003"] = <
+					text = <"Coverage category">
+					description = <"">
+				>
+				["at0005"] = <
+					text = <"Valid from">
+					description = <"">
+				>
+				["at0006"] = <
+					text = <"Valid to">
+					description = <"">
+				>
+				["at0007"] = <
+					text = <"Insurance">
+					description = <"">
+				>
+				["at0008"] = <
+					text = <"Public subsidy">
+					description = <"Public subsidy (kohi futan iryo in Japan): a publicly funded programme that pays all or part of the cost of healthcare for eligible individuals under a specific law or scheme.">
+				>
+				["at0009"] = <
+					text = <"Patient cost share">
+					description = <"">
+				>
+				["at0010"] = <
+					text = <"Comment">
+					description = <"">
+				>
+				["at0011"] = <
+					text = <"Extension">
+					description = <"">
+				>
+			>
+		>
+		["ja"] = <
+			items = <
+				["at0000"] = <
+					text = <"保険・公費の適用">
+					description = <"特定の期間に、対象者の医療に適用される保険と公費の組み合わせ。">
+				>
+				["at0001"] = <
+					text = <"Item tree">
+					description = <"@ internal @">
+				>
+				["at0003"] = <
+					text = <"適用区分">
+					description = <"">
+				>
+				["at0005"] = <
+					text = <"有効期間の開始日">
+					description = <"">
+				>
+				["at0006"] = <
+					text = <"有効期間の終了日">
+					description = <"">
+				>
+				["at0007"] = <
+					text = <"保険">
+					description = <"">
+				>
+				["at0008"] = <
+					text = <"公費">
+					description = <"公費(公費負担医療)。法律や制度にもとづき、対象者の医療費の全部または一部を公的に負担する仕組み。">
+				>
+				["at0009"] = <
+					text = <"患者負担割合">
+					description = <"">
+				>
+				["at0010"] = <
+					text = <"コメント">
+					description = <"">
+				>
+				["at0011"] = <
+					text = <"Extension">
+					description = <"">
+				>
+			>
+		>
+	>
